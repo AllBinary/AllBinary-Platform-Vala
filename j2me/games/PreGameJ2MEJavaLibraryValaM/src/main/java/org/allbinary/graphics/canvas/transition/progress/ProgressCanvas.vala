@@ -73,7 +73,7 @@ public class ProgressCanvas : RunnableCanvas, PaintableInterface, UpdateMyFontIn
     this.updateMyFontProcessor = new UpdateMyFontProcessor(this);
     this.myFontProcessor = this.updateMyFontProcessor;
     this.allbinaryMidlet = AllBinaryMidlet.getNullInstance();
-    this.value = 0.0;
+    this.value = 0.0f;
     this.text = this.TEXT;
     this.background = true;
     this.paintable = this.GAUGE_PAINTABLE;
@@ -99,6 +99,10 @@ public class ProgressCanvas : RunnableCanvas, PaintableInterface, UpdateMyFontIn
         this.initFieldsProgressCanvas();
         this.backgroundBasicColor = backgroundBasicColor;
         this.gauge = new ABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, ((int32) JMath.toInt32(this.maxValue)), 0, backgroundBasicColor, foregroundBasicColor);
+    }
+
+    public ProgressCanvas.with3(string title, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(title, backgroundBasicColor, foregroundBasicColor);
     }
     
 
@@ -193,13 +197,13 @@ public class ProgressCanvas : RunnableCanvas, PaintableInterface, UpdateMyFontIn
     
 
     public virtual void addEarlyPortion(int32 value, string text, int32 index) {
-        this.setText(new StringMaker().append(text).append(SmallIntegerSingletonFactory.getInstance().getAt(index).toString()).toString());
+        this.setText(new StringMaker().append(text).append(((int32) SmallIntegerSingletonFactory.getInstance().getAt(index)).to_string()).toString());
         this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / ((float) (value)));
     }
     
 
     public virtual void addPortion(int32 value, string text, int32 index) {
-        this.setText(new StringMaker().append(text).append(SmallIntegerSingletonFactory.getInstance().getAt(index).toString()).toString());
+        this.setText(new StringMaker().append(text).append(((int32) SmallIntegerSingletonFactory.getInstance().getAt(index)).to_string()).toString());
         PreLogUtil.put(this.text, this, this.ADD_PORTION);
         this.gauge.setValue(this.gauge.getValue() + this.getMaxValue() / ((float) (value)));
     }

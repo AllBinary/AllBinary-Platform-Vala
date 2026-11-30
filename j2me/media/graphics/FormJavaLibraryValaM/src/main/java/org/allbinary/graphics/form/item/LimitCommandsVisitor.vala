@@ -42,9 +42,9 @@ public class LimitCommandsVisitor : Visitor {
         Command command = ((Command) anyType);
         BooleanFactory booleanFactory = BooleanFactory.getInstance();
         if (this.isNotSmallDisplay || command.getPriority() == 1 || command == GameCommandsFactory.getInstance().EXIT_COMMAND || command == GameCommandsFactory.getInstance().EXIT_WITHOUT_PROGRESS_COMMAND) {
-            return booleanFactory.TRUE_;
+            return JBox.of(booleanFactory.TRUE_);
         } else {
-            return booleanFactory.FALSE_;
+            return JBox.of(booleanFactory.FALSE_);
         }
     }
 }

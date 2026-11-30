@@ -43,6 +43,10 @@ public class LayerPlacer : JObject {
         this.layerInterfaceVisitor = layerInterfaceVisitor;
         this.dimension = dimension;
     }
+
+    public LayerPlacer.with2(LayerInterfaceVisitor layerInterfaceVisitor, GPoint dimension) {
+        this(layerInterfaceVisitor, dimension);
+    }
     
 
     public virtual void processList(BasicArrayList list) {

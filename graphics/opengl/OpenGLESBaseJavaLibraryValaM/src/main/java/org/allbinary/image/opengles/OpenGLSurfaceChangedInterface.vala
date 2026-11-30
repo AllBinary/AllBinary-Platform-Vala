@@ -1,10 +1,10 @@
 // Generated Code Do Not Modify
 // package org.allbinary.image.opengles
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 
 public interface OpenGLSurfaceChangedInterface : JObject {
     
 
-    public abstract void @set(GL gl);
+    public abstract void @set(KhronosGL gl);
 }
 

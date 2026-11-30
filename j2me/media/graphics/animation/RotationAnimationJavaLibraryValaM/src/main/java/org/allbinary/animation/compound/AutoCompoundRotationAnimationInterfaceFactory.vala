@@ -25,6 +25,10 @@ public class AutoCompoundRotationAnimationInterfaceFactory : CompoundAnimationIn
     public AutoCompoundRotationAnimationInterfaceFactory(AnimationInterfaceFactoryInterface[] basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory) {
         base(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
     }
+
+    public AutoCompoundRotationAnimationInterfaceFactory.with2(AnimationInterfaceFactoryInterface[] basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
+    }
     
 
     public override Animation[] createArray(int32 size) {

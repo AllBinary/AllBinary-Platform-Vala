@@ -42,6 +42,10 @@ public class CollidableBaseBehavior : JObject, CollidableInterface, NamedInterfa
         this.initFieldsCollidableBaseBehavior();
         this.collidable = collidable;
     }
+
+    public CollidableBaseBehavior.with1(bool collidable) {
+        this(collidable);
+    }
     
 
     public virtual void update() {

@@ -21,5 +21,9 @@ public class TouchFeature : Feature {
     public TouchFeature(string name) {
         base(name);
     }
+
+    public TouchFeature.with1(string name) {
+        this(name);
+    }
 }
 

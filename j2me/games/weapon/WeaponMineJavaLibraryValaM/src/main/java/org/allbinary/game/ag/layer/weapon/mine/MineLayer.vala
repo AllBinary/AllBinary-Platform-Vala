@@ -40,6 +40,10 @@ public class MineLayer : SimpleWeaponLayer {
         base(MineLayer.NAME, RemoteInfo.REMOTE_INFO, -1, NoMovementFactory.getInstance().getMovmentInstance(), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().@get(MineWeaponResources.getInstance().RESOURCE).getInstance1(0), SimpleWeaponLayer.createDestroyed(), new Rectangle(PointFactory.getInstance().ZERO_ZERO, 10, 10), viewPosition);
         this.initFieldsMineLayer();
     }
+
+    public MineLayer.with1(ViewPositionBase viewPosition) {
+        this(viewPosition);
+    }
     
 
     public override void initXYZ(int32 x, int32 y, int32 z) {

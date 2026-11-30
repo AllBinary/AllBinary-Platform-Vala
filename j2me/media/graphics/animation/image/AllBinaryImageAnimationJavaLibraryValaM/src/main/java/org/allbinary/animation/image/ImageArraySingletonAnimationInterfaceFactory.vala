@@ -27,5 +27,9 @@ public class ImageArraySingletonAnimationInterfaceFactory : SingletonAnimationIn
     public ImageArraySingletonAnimationInterfaceFactory(Image[] imageArray) {
         base(new ImageArrayAnimation(imageArray, AnimationBehavior.getInstance()));
     }
+
+    public ImageArraySingletonAnimationInterfaceFactory.with1(Image[] imageArray) {
+        this(imageArray);
+    }
 }
 

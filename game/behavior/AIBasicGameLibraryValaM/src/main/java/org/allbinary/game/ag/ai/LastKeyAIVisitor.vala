@@ -45,7 +45,7 @@ public class LastKeyAIVisitor : Visitor {
                 basicAI.processKeyAI(key);
             }
         } /* catch (Exception e): a thrown Java exception stops the program */
-        return this.TRUE_;
+        return JBox.of(this.TRUE_);
     }
 }
 

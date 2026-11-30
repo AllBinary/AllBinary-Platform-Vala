@@ -37,6 +37,10 @@ public class PickedUpLayerInterfaceFactory : PickedUpLayerInterfaceFactoryBase {
         this.animationInterface = animationInterface;
         this.iconLayer = iconLayer;
     }
+
+    public PickedUpLayerInterfaceFactory.with3(PickedUpLayerType pickeUpLayerType, IconLayer iconLayer, Animation animationInterface) {
+        this(pickeUpLayerType, iconLayer, animationInterface);
+    }
     
 
     public override AllBinaryLayer getIconLayer() {

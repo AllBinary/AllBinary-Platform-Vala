@@ -17,7 +17,7 @@
 // import javax.microedition.lcdui.Choice
 // import javax.microedition.lcdui.ChoiceGroup
 // import javax.microedition.lcdui.CommandListener
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import javax.microedition.lcdui.NullImage
 // import javax.microedition.lcdui.StringItem
 // import org.allbinary.MIDPUtil
@@ -47,6 +47,10 @@ public class LoadGameForm : CommandForm {
         this.update();
         this.initCommands(commandListener);
     }
+
+    public LoadGameForm.with4(CommandListener commandListener, string title, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor) {
+        this(commandListener, title, backgrounBasicColor, foregroundBasicColor);
+    }
     
 
     public override void initCommands(CommandListener cmdListener) {
@@ -66,7 +70,7 @@ public class LoadGameForm : CommandForm {
             this.add(list, "Select A Saved Game", Choice.EXCLUSIVE);
             this.areChoices = true;
         } else {
-            this.meUtil.appendItem(this, new StringItem("No Saved Games", StringUtil.getInstance().EMPTY_STRING, Item.PLAIN));
+            this.meUtil.appendItem(this, new StringItem.with3("No Saved Games", StringUtil.getInstance().EMPTY_STRING, LcduiItem.PLAIN));
             this.areChoices = false;
         }
         base.update();
@@ -85,7 +89,7 @@ public class LoadGameForm : CommandForm {
     private ChoiceGroup getChoiceGroup(BasicArrayList list, string name, int32 option) {
         string METHOD_NAME = "getChoiceGroup";
         string ADDING_CHOICE = "Adding Choice: ";
-        ChoiceGroup choiceGroup = new ChoiceGroup(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);
+        ChoiceGroup choiceGroup = new ChoiceGroup.with4(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);
         int32 size = list.size();
         for (int32 index = 0; index < size; index++) {
             JObject anyType = list.objectArray[index];
@@ -109,7 +113,7 @@ public class LoadGameForm : CommandForm {
     public virtual int32 getSelectedText() {
         if (this.areChoices) {
             ChoiceGroup choiceGroup = ((ChoiceGroup) this.@get(0));
-            int32 value = (choiceGroup.getString(choiceGroup.getSelectedIndex())).to_string().intValue();
+            int32 value = ((int32) ((int32?) (int32) int.parse(choiceGroup.getString(choiceGroup.getSelectedIndex()))));
             return value;
         } else {
             return -1;

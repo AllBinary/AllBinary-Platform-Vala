@@ -31,6 +31,10 @@ public class MidletExitProcessor : Processor {
         this.initFieldsMidletExitProcessor();
         this.midlet = midlet;
     }
+
+    public MidletExitProcessor.with1(MIDlet midlet) {
+        this(midlet);
+    }
     
 
     public override void process() {

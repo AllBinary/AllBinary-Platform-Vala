@@ -39,6 +39,10 @@ public class LineAnimation : Animation, ColorCompositeInterface, PositionInterfa
         this.initFieldsLineAnimation();
         this.setBasicColorP(basicColor);
     }
+
+    public LineAnimation.with1(BasicColor basicColor) {
+        this(basicColor);
+    }
     
 
     public virtual void init(int32 x, int32 y) {

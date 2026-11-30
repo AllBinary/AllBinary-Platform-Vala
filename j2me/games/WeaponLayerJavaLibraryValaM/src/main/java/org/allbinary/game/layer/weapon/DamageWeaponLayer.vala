@@ -27,5 +27,9 @@ public class DamageWeaponLayer : WeaponLayer {
         base(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
         this.setCollidableInferface(new CollidableDamageWeaponBehavior(true));
     }
+
+    public DamageWeaponLayer.with11(string name, RemoteInfo remoteInfo, Movement movement, Animation animationInterface, Animation destroyedAnimationInterface, Rectangle rectangle, ViewPositionBase viewPosition, string username, int32 actorSessionId, int32 id, int32 multiPlayerType) {
+        this(name, remoteInfo, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition, username, actorSessionId, id, multiPlayerType);
+    }
 }
 

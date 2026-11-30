@@ -36,9 +36,9 @@ public class WeaponLayerArrayLayerCircularStaticPool : JObject {
     private void initFieldsWeaponLayerArrayLayerCircularStaticPool() {
     this.MAX_ = 5;
     this.circularIndexUtil = CircularIndexUtil.createInstance(this.MAX_);
-    this.WEAPONLAYER_ARRAY = null;
-    this.TWO_WEAPONLAYER_ARRAY = null;
-    this.THREE_WEAPONLAYER_ARRAY = null;
+    this.WEAPONLAYER_ARRAY = new WeaponLayer[this.MAX_ * 2, 0];
+    this.TWO_WEAPONLAYER_ARRAY = new WeaponLayer[this.MAX_, 0];
+    this.THREE_WEAPONLAYER_ARRAY = new WeaponLayer[this.MAX_, 0];
     }
 
     public WeaponLayerArrayLayerCircularStaticPool() {
@@ -53,17 +53,14 @@ public class WeaponLayerArrayLayerCircularStaticPool : JObject {
     
 
     public virtual void init() {
-        WeaponLayer[,] WEAPONLAYER_ARRAY = new WeaponLayer[this.MAX_ * 2, 0];
-        WeaponLayer[,] TWO_WEAPONLAYER_ARRAY = new WeaponLayer[this.MAX_, 0];
-        WeaponLayer[,] THREE_WEAPONLAYER_ARRAY = new WeaponLayer[this.MAX_, 0];
         for (int32 index = 0; index < this.MAX_; index++) {
-            WEAPONLAYER_ARRAY[index] = new WeaponLayer[1];
-            TWO_WEAPONLAYER_ARRAY[index] = new WeaponLayer[2];
-            THREE_WEAPONLAYER_ARRAY[index] = new WeaponLayer[3];
+            this.WEAPONLAYER_ARRAY = (WeaponLayer[,]) JArrays.withRowObjects((JObject?[,]) this.WEAPONLAYER_ARRAY, index, 1);
+            this.TWO_WEAPONLAYER_ARRAY = (WeaponLayer[,]) JArrays.withRowObjects((JObject?[,]) this.TWO_WEAPONLAYER_ARRAY, index, 2);
+            this.THREE_WEAPONLAYER_ARRAY = (WeaponLayer[,]) JArrays.withRowObjects((JObject?[,]) this.THREE_WEAPONLAYER_ARRAY, index, 3);
         }
-        this.WEAPONLAYER_ARRAY = WEAPONLAYER_ARRAY;
-        this.TWO_WEAPONLAYER_ARRAY = TWO_WEAPONLAYER_ARRAY;
-        this.THREE_WEAPONLAYER_ARRAY = THREE_WEAPONLAYER_ARRAY;
+        /* Java assigns this.WEAPONLAYER_ARRAY to itself */;
+        /* Java assigns this.TWO_WEAPONLAYER_ARRAY to itself */;
+        /* Java assigns this.THREE_WEAPONLAYER_ARRAY to itself */;
     }
     
 
@@ -80,7 +77,7 @@ public class WeaponLayerArrayLayerCircularStaticPool : JObject {
     
 
     public virtual WeaponLayer[] getInstanceArray(int32 size) {
-        WeaponLayer[] weaponLayerArray = this.getWeaponLayerArrays(size)[this.circularIndexUtil.getIndex()];
+        WeaponLayer[] weaponLayerArray = ((WeaponLayer[]) JArrays.rowObjects((JObject?[,]) this.getWeaponLayerArrays(size), this.circularIndexUtil.getIndex()));
         this.circularIndexUtil.next();
         return weaponLayerArray;
     }

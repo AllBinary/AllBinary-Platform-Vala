@@ -128,6 +128,10 @@ public class GameCommandCanvas : MyCanvas, MenuListener, DisplayChangeEventListe
             } /* catch (Exception e): a thrown Java exception stops the program */
         }
     }
+
+    public GameCommandCanvas.with4(CommandListener cmdListener, string name, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(cmdListener, name, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {
@@ -143,7 +147,7 @@ public class GameCommandCanvas : MyCanvas, MenuListener, DisplayChangeEventListe
     }
     
 
-    public override void onEvent(AllBinaryEventObject eventObject) {
+    public virtual void onEvent(AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
@@ -173,7 +177,7 @@ public class GameCommandCanvas : MyCanvas, MenuListener, DisplayChangeEventListe
     
 
     public virtual ScrollSelectionForm createForm() {
-        ABCustomItem[] items = new CommandTextItemArrayFactory(new AllCommandsVisitor()).getInstance3(this.getCommandStack(), this.backgroundBasicColor, this.foregroundBasicColor);
+        ABCustomItem[] items = new CommandTextItemArrayFactory(new AllCommandsVisitor()).getInstance3(JBox.of(this.getCommandStack()), this.backgroundBasicColor, this.foregroundBasicColor);
         Rectangle rectangle = this.createRectangle(items.length);
         return CommandCurrentSelectionFormFactory.getInstance8(StringUtil.getInstance().EMPTY_STRING, items, rectangle, FormTypeFactory.getInstance().VERTICAL_CENTER_FORM, 15, false, this.backgroundBasicColor, this.foregroundBasicColor);
     }
@@ -209,7 +213,7 @@ public class GameCommandCanvas : MyCanvas, MenuListener, DisplayChangeEventListe
     }
     
 
-    public override int32 getSourceId() {
+    public virtual int32 getSourceId() {
         return GameCommandCanvas.id;
     }
     

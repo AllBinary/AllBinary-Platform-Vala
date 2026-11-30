@@ -32,7 +32,7 @@ public class InGameMenuBehavior : BaseMenuBehavior {
     }
     
 
-    public static InGameMenuBehavior getInstance() {
+    public new static InGameMenuBehavior getInstance() {
         return InGameMenuBehavior.staticGet_instanceC();
     }
     

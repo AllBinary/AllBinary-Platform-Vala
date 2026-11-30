@@ -18,7 +18,7 @@
 // import javax.microedition.lcdui.CommandListener
 // import javax.microedition.lcdui.Font
 // import javax.microedition.lcdui.Graphics
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import javax.microedition.lcdui.NullCommandListener
 // import org.allbinary.AndroidUtil
 // import org.allbinary.J2MEUtil
@@ -329,6 +329,10 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
         this.initSpecialPaint();
         DisplayChangeEventHandler.getInstance().addListenerInterface(this);
     }
+
+    public AllBinaryGameCanvas.with5(CommandListener commandListener, AllBinaryGameLayerManager gameLayerManager, HighScoresFactoryInterface highScoresFactoryInterface, BasicBuildGameInitializerFactory gameInitializationInterfaceFactoryInterface, bool buffered) {
+        this(commandListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {
@@ -363,7 +367,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
     }
     
 
-    public override void onEvent(AllBinaryEventObject eventObject) {
+    public virtual void onEvent(AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
@@ -426,7 +430,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
         FormType formType = FormTypeFactory.getInstance().getFormType();
         GameLimitedCommandTextItemArrayFactory gameLimitedCommandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory.getInstance();
         CommandTextItemArrayFactory commandTextItemArrayFactory = gameLimitedCommandTextItemArrayFactory.getCommandTextItemArrayFactory();
-        ABCustomItem[] items = commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor());
+        ABCustomItem[] items = commandTextItemArrayFactory.getInstance3(JBox.of(this.getCommandStack()), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor());
         Rectangle rectangle = this.formUtil.createFormRectangle();
         this.setMenuForm(CommandCurrentSelectionFormFactory.getInstance8(StringUtil.getInstance().EMPTY_STRING, items, rectangle, formType, 25, false, this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor()));
         ScrollSelectionForm scrollSelectionForm = this.getMenuForm();
@@ -456,7 +460,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
         scrollSelectionForm.deleteAll();
         GameLimitedCommandTextItemArrayFactory gameLimitedCommandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory.getInstance();
         CommandTextItemArrayFactory commandTextItemArrayFactory = gameLimitedCommandTextItemArrayFactory.getCommandTextItemArrayFactory();
-        ABCustomItem[] items = commandTextItemArrayFactory.getInstance3(this.getCommandStack(), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor());
+        ABCustomItem[] items = commandTextItemArrayFactory.getInstance3(JBox.of(this.getCommandStack()), this.gameLayerManager.getBackgroundBasicColor(), this.gameLayerManager.getForegroundBasicColor());
         int32 size = items.length;
         for (int32 index = 0; index < size; index++) {
             scrollSelectionForm.append(items[index]);
@@ -641,8 +645,8 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
     public virtual void initApp(AbeClientInformationInterface abeClientInformation) {
         this.initConfigurable(abeClientInformation);
         this.processorInit();
-        this.sensorGameUpdateProcessor.process(this.gameLayerManager);
-        this.sensorGameUpdateProcessor.sendNotifications(this.gameLayerManager);
+        this.sensorGameUpdateProcessor.process(JBox.of(this.gameLayerManager));
+        this.sensorGameUpdateProcessor.sendNotifications(JBox.of(this.gameLayerManager));
         this.initTouch();
     }
     
@@ -717,7 +721,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
     }
     
 
-    public override void itemStateChanged(Item item) {
+    public virtual void itemStateChanged(LcduiItem item) {
         {
             string itemLabel = item.getLabel();
             this.logUtil.putF(new StringMaker().append(this.commonLabels.ITEM_LABEL).append(itemLabel).toString(), this, "itemStateChanged");
@@ -729,10 +733,10 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
                     gameFeatureUtil.updateMultiple(((ChoiceGroup) item));
                 }
             }
-            this.sensorGameUpdateProcessor.process(this.gameLayerManager);
+            this.sensorGameUpdateProcessor.process(JBox.of(this.gameLayerManager));
             this.updateTouch();
             this.updateScreenButtonPaintable();
-            this.sensorGameUpdateProcessor.sendNotifications(this.gameLayerManager);
+            this.sensorGameUpdateProcessor.sendNotifications(JBox.of(this.gameLayerManager));
         } /* catch (Exception e): a thrown Java exception stops the program */
     }
     
@@ -800,12 +804,12 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
     }
     
 
-    public override GameState getGameState() {
+    public virtual GameState getGameState() {
         return this.gameState;
     }
     
 
-    public override void setGameState(GameState gameState) {
+    public virtual void setGameState(GameState gameState) {
         this.logUtil.putF(new StringMaker().append(this.gameStrings.GAME_STATE).append(this.stringUtil.toString1(gameState)).toString(), this, this.gameStrings.SET_GAME_STATE);
         this.gameState = gameState;
         this.gameStateTimeHelper.setStartTimeTNT();
@@ -972,7 +976,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
         ABHashtable hashtable = this.getLoadStateHashtable();
         if (hashtable != null && hashtable.size() > 0) {
             string levelAsString = JString.unbox(hashtable.@get(((JObject) GameInfo.LEVEL_NAME)));
-            int32 level = JString.ofString(levelAsString).intValue();
+            int32 level = ((int32) ((int32?) (int32) int.parse(levelAsString)));
             GameInfo gameInfo = this.gameLayerManager.getGameInfo();
             gameInfo.setCurrentLevel(level);
         }
@@ -980,7 +984,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
     
 
     public virtual ABHashtable getLoadStateHashtable() {
-        this.logUtil.putF(new StringMaker().append(this.commonLabels.START_LABEL).append(this.stringUtil.toString1(this.hashtable)).toString(), this, "getLoadStateHashtable");
+        this.logUtil.putF(new StringMaker().append(this.commonLabels.START_LABEL).append(this.stringUtil.toString1(JBox.of(this.hashtable))).toString(), this, "getLoadStateHashtable");
         return this.hashtable;
     }
     
@@ -994,7 +998,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
     public virtual ABHashtable getCurrentStateHashtable() {
         ABHashtable hashtable = this.stdUtil.createHashtable();
         int32 level = this.gameLayerManager.getGameInfo().getCurrentLevel();
-        hashtable.put(JString.box(GameInfo.LEVEL_NAME.toString()), JString.box((level).to_string()));
+        hashtable.put(JString.box(GameInfo.LEVEL_NAME), JString.box((level).to_string()));
         this.logUtil.putF(new StringMaker().append("End: ").append(this.stringUtil.toString1(hashtable)).toString(), this, "getCurrentStateHashtable");
         return hashtable;
     }
@@ -1026,7 +1030,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
     }
     
 
-    public override void paintThreed(Graphics graphics) {
+    public virtual void paintThreed(Graphics graphics) {
     }
     
 
@@ -1282,7 +1286,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
     }
     
 
-    public override int32 getSourceId() {
+    public virtual int32 getSourceId() {
         return AllBinaryGameCanvas.id;
     }
     
@@ -1573,7 +1577,7 @@ public class AllBinaryGameCanvas : RunnableCanvas, AllBinaryGameCanvasInterface,
     }
     
 
-    public virtual string getTitle() {
+    public override string getTitle() {
         return base.getTitle();
     }
     

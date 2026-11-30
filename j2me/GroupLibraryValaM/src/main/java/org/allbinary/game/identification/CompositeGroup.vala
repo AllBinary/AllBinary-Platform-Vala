@@ -39,6 +39,10 @@ public class CompositeGroup : JObject {
         this.initFieldsCompositeGroup();
         this.groupInterface = groupInterface;
     }
+
+    public CompositeGroup.with1(Group groupInterface) {
+        this(groupInterface);
+    }
     
 
     public virtual void clear() {
@@ -53,7 +57,7 @@ public class CompositeGroup : JObject {
         stringBuffer.append(groupCommonFactory.ADDING_LABEL);
         stringBuffer.append(groupInterface.toString());
         stringBuffer.append(groupCommonFactory.TO_LABEL);
-        stringBuffer.append(StringUtil.getInstance().toString1(this.groupInterface));
+        stringBuffer.append(StringUtil.getInstance().toString1(JBox.of(this.groupInterface)));
         this.logUtil.putF(stringBuffer.toString(), this, commonStrings.ADD);
         this.list.add(groupInterface);
     }

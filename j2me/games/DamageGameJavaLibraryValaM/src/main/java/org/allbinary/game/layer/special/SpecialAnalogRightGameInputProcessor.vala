@@ -23,6 +23,10 @@ public class SpecialAnalogRightGameInputProcessor : SpecialGameInputProcessor {
     public SpecialAnalogRightGameInputProcessor(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer) {
         base(collidableDestroyableDamageableLayer);
     }
+
+    public SpecialAnalogRightGameInputProcessor.with1(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer) {
+        this(collidableDestroyableDamageableLayer);
+    }
     
 
     public override void processAnalog(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent, int32 xAnalogValue) {

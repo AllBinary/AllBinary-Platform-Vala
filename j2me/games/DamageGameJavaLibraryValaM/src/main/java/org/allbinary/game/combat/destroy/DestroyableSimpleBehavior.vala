@@ -32,6 +32,10 @@ public class DestroyableSimpleBehavior : DestroyableBaseBehavior {
         this.initFieldsDestroyableSimpleBehavior();
         this.ownerLayer = ownerLayer;
     }
+
+    public DestroyableSimpleBehavior.with1(CollidableCompositeLayer ownerLayer) {
+        this(ownerLayer);
+    }
     
 
     public override bool isDestroyed() {

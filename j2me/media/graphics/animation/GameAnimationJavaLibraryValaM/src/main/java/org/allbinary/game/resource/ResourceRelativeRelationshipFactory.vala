@@ -45,7 +45,7 @@ public class ResourceRelativeRelationshipFactory : JObject, ResourceRelativeRela
     
 
     public virtual BasicArrayList getResourceRelativeRelationshipList(string resource) {
-        JObject listCanBeNull = this.hashtable.@get(resource);
+        JObject listCanBeNull = this.hashtable.@get(JString.box(resource));
         if (listCanBeNull == null) {
             return this.basicArrayListUtil.getImmutableInstance();
         }

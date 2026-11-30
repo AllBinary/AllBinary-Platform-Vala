@@ -59,6 +59,10 @@ public class SaveGameForm : CommandForm {
         this.meUtil.appendItem(this, new TextField("Name: ", timeString, 30, TextField.ANY));
         this.initCommands(commandListener);
     }
+
+    public SaveGameForm.with4(CommandListener commandListener, string title, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor) {
+        this(commandListener, title, backgrounBasicColor, foregroundBasicColor);
+    }
     
 
     public override void initCommands(CommandListener cmdListener) {

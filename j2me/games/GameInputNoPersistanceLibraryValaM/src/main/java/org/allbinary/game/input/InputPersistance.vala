@@ -43,6 +43,10 @@ public class InputPersistance : BasicPersitance {
         base(name);
         this.initFieldsInputPersistance();
     }
+
+    public InputPersistance.with1(string name) {
+        this(name);
+    }
     
 
     public virtual void loadAll(AbeClientInformationInterface abeClientInformation) {
@@ -58,7 +62,7 @@ public class InputPersistance : BasicPersitance {
             this.logUtil.putF(stringBuffer.append(this.persistanceStrings.LOADING_ID).appendint(id).toString(), this, this.persistanceStrings.LOAD_ALL);
             hashtable = StdUtil.getInstance().createHashtable();
             this.valueList.add(hashtable);
-            this.idList.add(smallIntegerSingletonFactory.getAt(id));
+            this.idList.add(JBox.of(smallIntegerSingletonFactory.getAt(id)));
         }
         recordStore.closeRecordStore();
     }

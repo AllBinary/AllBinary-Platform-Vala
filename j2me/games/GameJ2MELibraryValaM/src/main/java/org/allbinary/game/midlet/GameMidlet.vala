@@ -179,6 +179,10 @@ public class GameMidlet : ProgressMidlet, CommandListener {
         this.debugInterface = DebugFactory.getInstance();
         this.init();
     }
+
+    public GameMidlet.with1(ClientInformationFactory clientInformationFactory) {
+        this(clientInformationFactory);
+    }
     
 
     public virtual void init() {
@@ -635,7 +639,7 @@ public class GameMidlet : ProgressMidlet, CommandListener {
             JObject key = null;
             while (this.enumerationUtil.hasMoreElements(enumeration)) {
                 key = this.enumerationUtil.nextElement(enumeration);
-                hashtable.put(key, currentHashtable.@get(key));
+                hashtable.put(key, JBox.of(currentHashtable.@get(key)));
             }
         }
         return hashtable;

@@ -35,6 +35,10 @@ public class CustomGravityConstantVelocityMovement : BasicConstantVelocityMoveme
         this.initFieldsCustomGravityConstantVelocityMovement();
         this.customGravity = customGravity;
     }
+
+    public CustomGravityConstantVelocityMovement.with2(BasicDecimal speedBasicDecimal, int32 customGravity) {
+        this(speedBasicDecimal, customGravity);
+    }
     
 
     public override void process(AllBinaryGameLayer layer) {

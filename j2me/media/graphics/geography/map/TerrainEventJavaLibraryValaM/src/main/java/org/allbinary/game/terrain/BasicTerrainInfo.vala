@@ -40,6 +40,10 @@ public class BasicTerrainInfo : JObject {
         this.initFieldsBasicTerrainInfo();
         this.angle = angle;
     }
+
+    public BasicTerrainInfo.with1(Angle angle) {
+        this(angle);
+    }
     
 
     public virtual Angle getAngle() {

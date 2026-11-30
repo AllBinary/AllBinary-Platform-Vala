@@ -22,7 +22,7 @@
 // import org.allbinary.logic.string.StringUtil
 
 public class GameConfiguration : JObject {
-    private static int32?? MIN_VALUE;
+    private static int32? MIN_VALUE;
     private static bool staticSet_MIN_VALUE = false;
     private static int32? staticGet_MIN_VALUE() {
         if (!GameConfiguration.staticSet_MIN_VALUE) {
@@ -58,6 +58,10 @@ public class GameConfiguration : JObject {
         this.setMinValue(minValue);
         this.setMaxValue(maxValue);
         GameConfigurationSingleton.getInstance().getHashtable().put(JString.box(this.getName()), this);
+    }
+
+    public GameConfiguration.with4(string name, int32? defaultValue, int32? minValue, int32? maxValue) {
+        this(name, defaultValue, minValue, maxValue);
     }
     
 

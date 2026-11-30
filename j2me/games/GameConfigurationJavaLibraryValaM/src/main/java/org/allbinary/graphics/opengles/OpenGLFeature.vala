@@ -22,5 +22,9 @@ public class OpenGLFeature : Feature {
     public OpenGLFeature(string name) {
         base(name);
     }
+
+    public OpenGLFeature.with1(string name) {
+        this(name);
+    }
 }
 

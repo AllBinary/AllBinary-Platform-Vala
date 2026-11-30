@@ -21,5 +21,9 @@ public class GraphicsFeature : Feature {
     public GraphicsFeature(string name) {
         base(name);
     }
+
+    public GraphicsFeature.with1(string name) {
+        this(name);
+    }
 }
 

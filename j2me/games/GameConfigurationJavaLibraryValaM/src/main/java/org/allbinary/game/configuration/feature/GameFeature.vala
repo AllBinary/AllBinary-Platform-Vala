@@ -21,5 +21,9 @@ public class GameFeature : Feature {
     public GameFeature(string name) {
         base(name);
     }
+
+    public GameFeature.with1(string name) {
+        this(name);
+    }
 }
 

@@ -51,6 +51,10 @@ public class PacePatrolAI : BasePatrolAI, TrackingEventListenerInterface, EventL
         TrackingEventHandler.getInstance().addListenerInterface(this);
         this.trackingList = new BasicArrayListD();
     }
+
+    public PacePatrolAI.with3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(hashtable, ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

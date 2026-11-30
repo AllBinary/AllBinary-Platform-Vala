@@ -25,6 +25,10 @@ public class AllBinaryEventCircularPool : BaseCircularPool {
         this.OBJECT_ARRAY = new JObject[max];
         this.circularIndexUtil = CircularIndexUtil.createInstance(max);
     }
+
+    public AllBinaryEventCircularPool.with1(int32 max) {
+        this(max);
+    }
     
 
     public virtual void initAllBinaryEventCircularPool(AllBinaryEventObjectFactoryInterface allBinaryEventObjectFactoryInterface) {

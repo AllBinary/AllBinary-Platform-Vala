@@ -25,6 +25,10 @@ public class PopupCommandFormInputProcessor : CommandFormInputProcessor {
     public PopupCommandFormInputProcessor(BasicArrayList gameKeyEventList, int32 playerInputId, MyCanvas gameCanvas, ScrollSelectionForm form, PopupMenuInputProcessor popupMenuInputProcessor) {
         base(gameKeyEventList, playerInputId, gameCanvas, form);
     }
+
+    public PopupCommandFormInputProcessor.with5(BasicArrayList gameKeyEventList, int32 playerInputId, MyCanvas gameCanvas, ScrollSelectionForm form, PopupMenuInputProcessor popupMenuInputProcessor) {
+        this(gameKeyEventList, playerInputId, gameCanvas, form, popupMenuInputProcessor);
+    }
     
 
     public override int32 processInput(int32 key) {

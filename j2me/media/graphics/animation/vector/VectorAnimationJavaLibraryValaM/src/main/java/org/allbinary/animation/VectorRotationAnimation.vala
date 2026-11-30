@@ -27,6 +27,10 @@ public class VectorRotationAnimation : VectorBaseRotationAnimation {
         base(AngleInfo.getInstance1(((int16) ((((int32) (AngleFactory.getInstance().TOTAL_ANGLE)) / currentPoints.length[0])))), currentPoints, basicColor, animationBehavior);
         this.angleInfo.adjustAngle(this.getFrame());
     }
+
+    public VectorRotationAnimation.with3(int32[,,] currentPoints, BasicColor basicColor, AnimationBehavior animationBehavior) {
+        this(currentPoints, basicColor, animationBehavior);
+    }
     
 
     public override void setFrameByDirection(Direction direction) {

@@ -32,6 +32,10 @@ public class MineLayerFactory : JObject, AllBinaryLayerFactoryInterface {
         this.initFieldsMineLayerFactory();
         this.viewPositionFactoryInterface = viewPositionFactoryInterface;
     }
+
+    public MineLayerFactory.with1(ViewPositionFactoryInterface viewPositionFactoryInterface) {
+        this(viewPositionFactoryInterface);
+    }
     
 
     public virtual AllBinaryLayer getInstance() {

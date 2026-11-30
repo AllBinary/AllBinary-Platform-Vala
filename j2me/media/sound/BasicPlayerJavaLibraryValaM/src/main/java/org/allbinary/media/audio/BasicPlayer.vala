@@ -24,7 +24,7 @@
 // import org.allbinary.util.BasicArrayListD
 
 //BasicPlayerJavaLibrary
-public class BasicPlayer : JObject, Player, Controllable2 {
+public class BasicPlayer : JObject, Player, Controllable2, Controllable {
     public static string? CONTROL_TYPE = "ToneControl";
     public CommonStrings commonStrings;
     public BasicArrayList listenersList;

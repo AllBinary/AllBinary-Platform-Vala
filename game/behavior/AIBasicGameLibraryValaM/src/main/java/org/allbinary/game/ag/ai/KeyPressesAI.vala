@@ -42,12 +42,16 @@ public class KeyPressesAI : BasicAI {
             this.keys[index] = JNumber.unboxInt(hashtable.@get(((JObject) objectArray[index])));
         }
     }
+
+    public KeyPressesAI.with3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(hashtable, ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {
         if (this.on) {
             for (int32 index = 0; index < this.keys.length; index++) {
-                base.processKeyAI(this.keys[index].intValue());
+                base.processKeyAI(((int32) this.keys[index]));
             }
         }
     }

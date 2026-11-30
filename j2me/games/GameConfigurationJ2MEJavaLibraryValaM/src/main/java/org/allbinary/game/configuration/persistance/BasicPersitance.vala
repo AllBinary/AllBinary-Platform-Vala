@@ -50,6 +50,10 @@ public class BasicPersitance : JObject {
         this.initFieldsBasicPersitance();
         this.recordId = recordId;
     }
+
+    public BasicPersitance.with1(string recordId) {
+        this(recordId);
+    }
     
 
     public virtual void deleteRecoreStore(AbeClientInformationInterface abeClientInformation) {
@@ -69,12 +73,12 @@ public class BasicPersitance : JObject {
 
     public virtual void @delete(AbeClientInformationInterface abeClientInformation, int32 deleteId) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             this.logUtil.putF(new StringMaker().append(this.persistanceStrings.DELETING_WITH_ID).appendint(deleteId).toString(), this, this.commonStrings.@delete);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             recordStore.deleteRecord(deleteId);
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.commonStrings.@delete);
                 recordStore.closeRecordStore();

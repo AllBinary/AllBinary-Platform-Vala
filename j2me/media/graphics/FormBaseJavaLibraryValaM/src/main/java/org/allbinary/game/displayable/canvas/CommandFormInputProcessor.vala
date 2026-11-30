@@ -70,6 +70,10 @@ public class CommandFormInputProcessor : BasicMenuInputProcessor {
         this.initFieldsCommandFormInputProcessor();
         this.form = form;
     }
+
+    public CommandFormInputProcessor.with4(BasicArrayList gameKeyEventList, int32 playerInputId, MyCanvas gameCanvas, ScrollSelectionForm form) {
+        this(gameKeyEventList, playerInputId, gameCanvas, form);
+    }
     
 
     public virtual int32 processInput(int32 key) {

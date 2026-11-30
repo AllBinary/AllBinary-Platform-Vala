@@ -40,6 +40,10 @@ public class HackRotationSpriteIndexedAnimation : RotationAnimation {
         this.sprite = sprite;
         this.image = image;
     }
+
+    public HackRotationSpriteIndexedAnimation.with4(Sprite sprite, Image image, AngleInfo angleInfo, AnimationBehavior animationBehavior) {
+        this(sprite, image, angleInfo, animationBehavior);
+    }
     
 
     public override int32 getAnimationSize() {

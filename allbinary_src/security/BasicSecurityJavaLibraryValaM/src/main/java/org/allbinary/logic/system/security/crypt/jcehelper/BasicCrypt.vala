@@ -41,6 +41,10 @@ public class BasicCrypt : JObject, CryptInterface {
         } /* catch (Exception e): a thrown Java exception stops the program */
         this.key = key;
     }
+
+    public BasicCrypt.with1(string keyAsString) {
+        this(keyAsString);
+    }
     
 
     public virtual int8[] encrypt(int8[] array) {

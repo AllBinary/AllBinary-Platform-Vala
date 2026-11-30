@@ -37,6 +37,10 @@ public class HorizontalManeuverAI : BasicAI {
         this.initFieldsHorizontalManeuverAI();
         this.currentSpeed = 5;
     }
+
+    public HorizontalManeuverAI.with2(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

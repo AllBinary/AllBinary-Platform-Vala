@@ -46,6 +46,10 @@ public class HighScore : JObject {
         this.score = score;
         this.scoreString = (this.score).to_string();
     }
+
+    public HighScore.with4(int32 id, string name, GameInfo gameInfo, int64 score) {
+        this(id, name, gameInfo, score);
+    }
     
 
     public virtual int32 getId() {

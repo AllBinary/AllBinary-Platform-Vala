@@ -58,7 +58,11 @@ public class HorizontaRotationManeuverAI : BasicAI, ArtificialIntelligenceTransi
         this.velocityInterface = ((VelocityInterface) this.baseVelocityInterface);
         RotationAnimationInterface rotationAnimationInterface = ((RotationAnimationInterface) this.rotationAnimationInterface);
         AngleIncrementInfo angleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo();
-        rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.RIGHT_FRAME.intValue());
+        rotationAnimationInterfaceCompositeInterface.setFrame(((int32) angleIncrementInfo.RIGHT_FRAME));
+    }
+
+    public HorizontaRotationManeuverAI.with2(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(ownerLayerInterface, gameInput);
     }
     
 
@@ -66,7 +70,7 @@ public class HorizontaRotationManeuverAI : BasicAI, ArtificialIntelligenceTransi
         RotationAnimationInterface rotationAnimationInterface = ((RotationAnimationInterface) this.rotationAnimationInterface);
         AngleIncrementInfo angleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo();
         RotationAnimationInterfaceCompositeInterface rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface) this.getOwnerLayerInterface());
-        rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.RIGHT_FRAME.intValue());
+        rotationAnimationInterfaceCompositeInterface.setFrame(((int32) angleIncrementInfo.RIGHT_FRAME));
         AllBinaryLayer allbinaryLayer = this.getOwnerLayerInterface();
         allbinaryLayer.setPosition(allbinaryLayer.getXP(), 1, allbinaryLayer.getZP());
     }
@@ -77,12 +81,12 @@ public class HorizontaRotationManeuverAI : BasicAI, ArtificialIntelligenceTransi
         AngleIncrementInfo angleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo();
         int32 frame = this.rotationAnimationInterface.getFrame();
         AllBinaryLayer ownerLayerInterface = this.getOwnerLayerInterface();
-        if (ownerLayerInterface.getXP() - ownerLayerInterface.getWidth() <= 0 && frame == angleIncrementInfo.LEFT_FRAME.intValue()) {
+        if (ownerLayerInterface.getXP() - ownerLayerInterface.getWidth() <= 0 && frame == ((int32) angleIncrementInfo.LEFT_FRAME)) {
             this.reverse();
             this.drop();
         }
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
-        if (ownerLayerInterface.getX2() + ownerLayerInterface.getWidth() > displayInfo.getLastWidth() && frame == angleIncrementInfo.RIGHT_FRAME.intValue()) {
+        if (ownerLayerInterface.getX2() + ownerLayerInterface.getWidth() > displayInfo.getLastWidth() && frame == ((int32) angleIncrementInfo.RIGHT_FRAME)) {
             this.reverse();
             this.accelerate();
             this.drop();
@@ -93,9 +97,9 @@ public class HorizontaRotationManeuverAI : BasicAI, ArtificialIntelligenceTransi
             this.velocityInterface.limitMaxXYVelocity(this.velocityInterface.getMaxForwardVelocity() / this.currentSpeedDivisor);
         }
         this.circularIndexUtil.next();
-        if (frame == angleIncrementInfo.LEFT_FRAME.intValue()) {
+        if (frame == ((int32) angleIncrementInfo.LEFT_FRAME)) {
             base.processKeyAI(Canvas.KEY_NUM0);
-        } else if (frame == angleIncrementInfo.RIGHT_FRAME.intValue()) {
+        } else if (frame == ((int32) angleIncrementInfo.RIGHT_FRAME)) {
             base.processKeyAI(Canvas.KEY_POUND);
         }
     }
@@ -105,13 +109,13 @@ public class HorizontaRotationManeuverAI : BasicAI, ArtificialIntelligenceTransi
         RotationAnimationInterface rotationAnimationInterface = ((RotationAnimationInterface) this.rotationAnimationInterface);
         AngleIncrementInfo angleIncrementInfo = rotationAnimationInterface.getAngleInfoP().getAngleIncrementInfo();
         int32 frame = this.rotationAnimationInterface.getFrame();
-        if (frame == angleIncrementInfo.LEFT_FRAME.intValue()) {
+        if (frame == ((int32) angleIncrementInfo.LEFT_FRAME)) {
             RotationAnimationInterfaceCompositeInterface rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface) this.getOwnerLayerInterface());
-            rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.RIGHT_FRAME.intValue());
+            rotationAnimationInterfaceCompositeInterface.setFrame(((int32) angleIncrementInfo.RIGHT_FRAME));
             this.baseVelocityInterface.zero();
-        } else if (frame == angleIncrementInfo.RIGHT_FRAME.intValue()) {
+        } else if (frame == ((int32) angleIncrementInfo.RIGHT_FRAME)) {
             RotationAnimationInterfaceCompositeInterface rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface) this.getOwnerLayerInterface());
-            rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.LEFT_FRAME.intValue());
+            rotationAnimationInterfaceCompositeInterface.setFrame(((int32) angleIncrementInfo.LEFT_FRAME));
             this.baseVelocityInterface.zero();
         }
     }

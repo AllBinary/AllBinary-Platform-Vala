@@ -31,6 +31,10 @@ public class ColorFillPaintable : ColorFillBasePaintable {
         base(basicColor);
         this.initFieldsColorFillPaintable();
     }
+
+    public ColorFillPaintable.with1(BasicColor basicColor) {
+        this(basicColor);
+    }
     
 
     public override void paint(Graphics graphics) {

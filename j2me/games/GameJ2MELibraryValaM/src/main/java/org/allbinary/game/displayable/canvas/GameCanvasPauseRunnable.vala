@@ -36,6 +36,10 @@ public class GameCanvasPauseRunnable : GameRunnable {
         this.initFieldsGameCanvasPauseRunnable();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
     }
+
+    public GameCanvasPauseRunnable.with1(AllBinaryGameCanvas allBinaryGameCanvas) {
+        this(allBinaryGameCanvas);
+    }
     
 
     public override void run() {

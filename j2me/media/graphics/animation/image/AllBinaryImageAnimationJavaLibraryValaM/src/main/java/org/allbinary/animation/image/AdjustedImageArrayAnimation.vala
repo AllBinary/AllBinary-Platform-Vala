@@ -34,6 +34,10 @@ public class AdjustedImageArrayAnimation : ImageArrayAnimation {
         this.initFieldsAdjustedImageArrayAnimation();
         this.init(dx, dy);
     }
+
+    public AdjustedImageArrayAnimation.with4(Image[] imageArray, int32 dx, int32 dy, AnimationBehavior animationBehavior) {
+        this(imageArray, dx, dy, animationBehavior);
+    }
     
 
     public virtual void init(int32 dx, int32 dy) {

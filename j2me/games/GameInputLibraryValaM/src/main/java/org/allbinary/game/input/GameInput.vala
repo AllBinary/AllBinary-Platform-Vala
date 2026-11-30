@@ -45,6 +45,10 @@ public class GameInput : JObject {
         this.removalGameKeyEventList = removalGameKeyEventList;
         this.isRemoveDuplicateKeyPresses = Features.getInstance().isFeature(InputFeatureFactory.getInstance().REMOVE_DUPLICATE_KEY_PRESSES);
     }
+
+    public GameInput.with2(BasicArrayList gameKeyEventList, BasicArrayList removalGameKeyEventList) {
+        this(gameKeyEventList, removalGameKeyEventList);
+    }
     
 
     public virtual void add(GameKeyEvent gameKeyEvent) {

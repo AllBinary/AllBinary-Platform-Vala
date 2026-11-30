@@ -97,6 +97,10 @@ public class DiveAndDirectionalTrackingAI : BasicAI, TrackingEventListenerInterf
         DestroyedEventHandler.getInstance().addListenerInterface(this);
         this.init();
     }
+
+    public DiveAndDirectionalTrackingAI.with4(AllBinaryLayer ownerLayerInterface, ArtificialIntelligenceInterface artificialIntelligenceInterface, GameInput gameInput, Visitor visitor) {
+        this(ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {
@@ -330,7 +334,7 @@ public class DiveAndDirectionalTrackingAI : BasicAI, TrackingEventListenerInterf
         StringMaker stringBuffer = new StringMaker();
         stringBuffer.append(base.toString());
         stringBuffer.append(" LastDirection: ");
-        stringBuffer.append(StringUtil.getInstance().toString1(this.getLastDirection()));
+        stringBuffer.append(StringUtil.getInstance().toString1(JBox.of(this.getLastDirection())));
         return stringBuffer.toString();
     }
 }

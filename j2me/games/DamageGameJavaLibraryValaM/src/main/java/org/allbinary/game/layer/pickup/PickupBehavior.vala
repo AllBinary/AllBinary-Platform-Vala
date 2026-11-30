@@ -60,6 +60,10 @@ public class PickupBehavior : JObject, PickupBehaviorInterface {
         this.ownerLayerInterface = ownerLayerInterface;
         this.countedIndex = countedIndex;
     }
+
+    public PickupBehavior.with2(CollidableCompositeLayer ownerLayerInterface, int32 countedIndex) {
+        this(ownerLayerInterface, countedIndex);
+    }
     
 
     public virtual void doPickup(PickupProcessorInterface pickupProcessorInterface) {

@@ -81,6 +81,10 @@ public class PlayerGameNotificationHud : GameNotificationHud, UpdateMyFontInterf
         gameNotificationEventHandler.removeAllListeners();
         gameNotificationEventHandler.addListenerInterface(this);
     }
+
+    public PlayerGameNotificationHud.with4(int32 location, int32 direction, int32 bufferZone, BasicColor basicColor) {
+        this(location, direction, bufferZone, basicColor);
+    }
     
 
     public override void updateMeasurement(Graphics graphics) {

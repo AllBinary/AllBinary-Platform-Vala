@@ -56,7 +56,7 @@ public class ResourceUtil : JObject {
     
 
     public virtual InputStream getResourceAsStream(string resource) {
-        InputStream inputStream = JObject.className(resource).getResourceAsStream(resource);
+        InputStream inputStream = JClass.getResourceAsStream(resource);
         if (inputStream == null) {
             inputStream = this.getResourceAsStreamAtStart(resource, 2);
             if (inputStream == null) {
@@ -65,36 +65,36 @@ public class ResourceUtil : JObject {
                     StringMaker stringMaker = new StringMaker();
                     int32 index = JString.lastIndexOfChar(resource, ((uint16) '/'));
                     string resourcePath = JString.substring(resource, index + 1);
-                    inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+                    inputStream = JClass.getResourceAsStream(resourcePath);
                     if (inputStream == null) {
                         resourcePath = JString.substring(resource, index);
-                        inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+                        inputStream = JClass.getResourceAsStream(resourcePath);
                         if (inputStream == null) {
                             string RES = "res";
                             resourcePath = stringMaker.append(RES).append(JString.substring(resource, index)).toString();
-                            inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+                            inputStream = JClass.getResourceAsStream(resourcePath);
                             if (inputStream == null) {
                                 stringMaker.@delete(0, stringMaker.length());
                                 resourcePath = stringMaker.append("/").append(RES).append(JString.substring(resource, index)).toString();
-                                inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+                                inputStream = JClass.getResourceAsStream(resourcePath);
                                 string COLON = CommonSeps.getInstance().COLON;
                                 if (inputStream == null) {
                                     stringMaker.@delete(0, stringMaker.length());
                                     resourcePath = stringMaker.append(RES).append(COLON).append(JString.substring(resource, index)).toString();
-                                    inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+                                    inputStream = JClass.getResourceAsStream(resourcePath);
                                     if (inputStream == null) {
                                         stringMaker.@delete(0, stringMaker.length());
                                         resourcePath = stringMaker.append(RES).append(COLON).append(JString.substring(resource, index + 1)).toString();
-                                        inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+                                        inputStream = JClass.getResourceAsStream(resourcePath);
                                         if (inputStream == null) {
                                             string RESOURCE_STRING = "resource";
                                             stringMaker.@delete(0, stringMaker.length());
                                             resourcePath = stringMaker.append(RESOURCE_STRING).append(COLON).append(JString.substring(resource, index)).toString();
-                                            inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+                                            inputStream = JClass.getResourceAsStream(resourcePath);
                                             if (inputStream == null) {
                                                 stringMaker.@delete(0, stringMaker.length());
                                                 resourcePath = stringMaker.append(RESOURCE_STRING).append(COLON).append(JString.substring(resource, index + 1)).toString();
-                                                inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+                                                inputStream = JClass.getResourceAsStream(resourcePath);
                                                 if (inputStream == null) {
                                                     stringMaker.@delete(0, stringMaker.length());
                                                     JSystem.fatal(new JException("Exception", stringMaker.append("Unable to obtain: ").append(resource).toString()));
@@ -117,7 +117,7 @@ public class ResourceUtil : JObject {
         new StringMaker();
         int32 index = JString.indexOf(resource, CommonSeps.getInstance().COLON);
         string resourcePath = JString.substring(resource, index + startIndex);
-        InputStream inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+        InputStream inputStream = JClass.getResourceAsStream(resourcePath);
         if (inputStream != null) {
             return inputStream;
         }

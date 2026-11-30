@@ -30,6 +30,10 @@ public class NextUnremoveableProcessor : Processor {
         this.initFieldsNextUnremoveableProcessor();
         this.updateMeasurementProcessor = updateMeasurementProcessor;
     }
+
+    public NextUnremoveableProcessor.with1(PlayerGameNotificationHud updateMeasurementProcessor) {
+        this(updateMeasurementProcessor);
+    }
     
 
     public override void process() {

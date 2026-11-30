@@ -53,8 +53,5 @@ public class OrientationToGameKeyEvent : JObject {
     public virtual void process() {
     }
     
-
-    private void updateGameKeyEvents(Orientation orientation, int32 yaw, int32 pitch, int32 roll) {
-    }
 }
 

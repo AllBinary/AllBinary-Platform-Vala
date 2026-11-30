@@ -118,7 +118,7 @@ public class SimpleFileUtil : JObject {
                     returnLine = 0;
                 }
             }
-            string s = JString.fromChars(byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex));
+            string s = JString.fromBytes(byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex));
             stringList.add(JString.box(s));
             index++;
         }

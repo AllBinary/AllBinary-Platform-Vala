@@ -18,7 +18,7 @@
 // import java.io.InputStream
 // import javax.microedition.lcdui.Form
 // import javax.microedition.lcdui.Image
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import javax.microedition.media.Manager
 // import javax.microedition.media.MediaException
 // import javax.microedition.media.Player
@@ -46,27 +46,27 @@ public class MIDPUtil : JObject {
     
 
     public virtual Image createImageWH(int32 width, int32 height) {
-        return Image.createImage(width, height);
+        return Image.createImageWH(width, height);
     }
     
 
     public virtual Image createImageFromByteArray(int8[] imageData, int32 imageOffset, int32 imageLength) {
-        return Image.createImage(imageData, imageOffset, imageLength);
+        return Image.createImageFromByteArray(imageData, imageOffset, imageLength);
     }
     
 
     public virtual Image createImageFromInputStream(InputStream inputStream) {
-        return Image.createImage(inputStream);
+        return Image.createImageFromInputStream(inputStream);
     }
     
 
     public virtual Player createPlayerFromInputStream(InputStream inputStream, string type) {
-        return Manager.createPlayer(inputStream, type);
+        return Manager.createPlayerFromInputStream(inputStream, type);
     }
     
 
-    public virtual int32 appendItem(Form form, Item item) {
-        return form.append(item);
+    public virtual int32 appendItem(Form form, LcduiItem item) {
+        return form.appendItem(item);
     }
 }
 

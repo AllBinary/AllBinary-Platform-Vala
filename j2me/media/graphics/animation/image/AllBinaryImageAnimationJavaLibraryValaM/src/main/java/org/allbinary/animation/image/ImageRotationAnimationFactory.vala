@@ -38,6 +38,10 @@ public class ImageRotationAnimationFactory : BaseImageAnimationFactory {
         this.animationFactoryInitializationVisitor.dx = dx;
         this.animationFactoryInitializationVisitor.dy = dy;
     }
+
+    public ImageRotationAnimationFactory.with7(Image image, int32 width, int32 height, int32 dx, int32 dy, int16 angleIncrement, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, width, height, dx, dy, angleIncrement, animationBehaviorFactory);
+    }
     
 
     public override Animation getInstance1(int32 instanceId) {

@@ -50,6 +50,10 @@ public class BasicDecimal : JObject {
         this.units = units;
         this.updateScaled();
     }
+
+    public BasicDecimal.with1(int64 units) {
+        this(units);
+    }
     
 
     public virtual void setint(int32 value) {

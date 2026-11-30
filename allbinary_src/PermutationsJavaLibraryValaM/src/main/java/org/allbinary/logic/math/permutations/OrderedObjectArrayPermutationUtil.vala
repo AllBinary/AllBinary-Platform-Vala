@@ -101,7 +101,7 @@ public class OrderedObjectArrayPermutationUtil : JObject {
     }
     
 
-    public static void main(string[] args) {
+    public static void jmain(string[] args) {
         int32 TOTAL = 7;
         JObject[] data = new JObject[TOTAL];
         for (int32 i = 0; i < TOTAL; i++) {
@@ -111,7 +111,7 @@ public class OrderedObjectArrayPermutationUtil : JObject {
         ObjectPermutationVisitor permutationVisitor = new ObjectPermutationVisitor(data);
         string ORIGINAL_DATA_LABEL = "Original Data: ";
         JSystem.println(JString.ofString(ORIGINAL_DATA_LABEL));
-        permutationVisitor.visit(data);
+        permutationVisitor.visit(JArray.boxObjects(data));
         OrderedObjectArrayPermutationUtil.getInstance().generate(data, permutationVisitor);
     }
 }

@@ -34,8 +34,8 @@ public class VirtualKeyboardEventHandler : BasicEventHandler {
 
     // Java field initializers run after the base constructor
     private void initFieldsVirtualKeyboardEventHandler() {
-    this.SHOW_EVENT = new VirtualKeyboardEvent(BooleanFactory.getInstance().TRUE_);
-    this.HIDE_EVENT = new VirtualKeyboardEvent(BooleanFactory.getInstance().FALSE_);
+    this.SHOW_EVENT = new VirtualKeyboardEvent(JBox.of(BooleanFactory.getInstance().TRUE_));
+    this.HIDE_EVENT = new VirtualKeyboardEvent(JBox.of(BooleanFactory.getInstance().FALSE_));
     }
     
 

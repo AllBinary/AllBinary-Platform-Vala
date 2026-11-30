@@ -43,6 +43,10 @@ public class HudGraphicsPosition : JObject {
         this.setAnchor(anchor);
         this.setPoint(point);
     }
+
+    public HudGraphicsPosition.with2(GPoint point, int32 anchor) {
+        this(point, anchor);
+    }
     
 
     public virtual int32 getAnchor() {

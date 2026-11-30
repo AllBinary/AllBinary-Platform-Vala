@@ -143,7 +143,7 @@ public class AllBinaryMidlet : MIDlet, CommandListener {
     
 
     public virtual ABHashtable getStartStateHashtable() {
-        this.logUtil.putF(new StringMaker().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString1(this.hashtable)).toString(), this, "getStartStateHashtable");
+        this.logUtil.putF(new StringMaker().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString1(JBox.of(this.hashtable))).toString(), this, "getStartStateHashtable");
         return this.hashtable;
     }
     
@@ -154,7 +154,7 @@ public class AllBinaryMidlet : MIDlet, CommandListener {
     }
     
 
-    public override void commandAction(Command command, Displayable displayable) {
+    public virtual void commandAction(Command command, Displayable displayable) {
     }
 }
 

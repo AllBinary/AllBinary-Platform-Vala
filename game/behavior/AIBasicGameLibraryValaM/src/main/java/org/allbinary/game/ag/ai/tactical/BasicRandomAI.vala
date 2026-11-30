@@ -47,6 +47,10 @@ public class BasicRandomAI : BasicAI {
         this.inputProbability = inputProbability;
         this.visitor = visitor;
     }
+
+    public BasicRandomAI.with4(AllBinaryLayer ownerLayerInterface, GameInput gameInput, InputProbability inputProbability, Visitor visitor) {
+        this(ownerLayerInterface, gameInput, inputProbability, visitor);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {
@@ -54,7 +58,7 @@ public class BasicRandomAI : BasicAI {
             this.i_random = this.myRandomFactory.getAbsoluteNextInt(this.inputProbability.getMax());
             bool repeat = false;
             int32?[] repeatLikelyhoodIntegerArray = this.inputProbability.getRepeatLikelyhoodIntegerArray();
-            if (this.getLastKey() != -1 && repeatLikelyhoodIntegerArray[this.getLastKey()].intValue() >= this.i_random) {
+            if (this.getLastKey() != -1 && ((int32) repeatLikelyhoodIntegerArray[this.getLastKey()]) >= this.i_random) {
                 repeat = true;
             }
             if (!repeat) {
@@ -64,9 +68,9 @@ public class BasicRandomAI : BasicAI {
                 int32?[] likelyhoodIntegerKeyArray = null;
                 for (int32 index = 0; index < size; index++) {
                     int32 key = this.keyArray[index];
-                    likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key];
+                    likelyhoodIntegerKeyArray = JArrays.rowNullableInt32(likelyhoodIntegerArray, key);
                     if (likelyhoodIntegerArray.length[0] >= key && likelyhoodIntegerKeyArray[0] != null) {
-                        if (this.i_random >= likelyhoodIntegerKeyArray[0].intValue() && this.i_random < likelyhoodIntegerKeyArray[1].intValue()) {
+                        if (this.i_random >= ((int32) likelyhoodIntegerKeyArray[0]) && this.i_random < ((int32) likelyhoodIntegerKeyArray[1])) {
                             this.setLastKey(key);
                             break;
                         }

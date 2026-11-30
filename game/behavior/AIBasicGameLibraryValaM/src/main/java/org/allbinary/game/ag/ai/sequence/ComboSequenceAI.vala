@@ -25,6 +25,10 @@ public class ComboSequenceAI : SequenceAI {
     public ComboSequenceAI(ArtificialIntelligenceInterface[] artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
         base(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
     }
+
+    public ComboSequenceAI.with3(ArtificialIntelligenceInterface[] artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

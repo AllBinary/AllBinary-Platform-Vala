@@ -64,7 +64,7 @@ public class VectorAnimationUtil : JObject {
         for (int32 index = 0; index < size; index++) {
             nextBasicArrayList = ((BasicArrayList) vector.objectArray[index]);
             framePoints = this.toFrameArrayFromPointBasicArrayList(nextBasicArrayList);
-            points[index] = new int32[framePoints.length[0], 2];
+            JArrays.unsupportedRowReplacement();
             for (int32 pointIndex = 0; pointIndex < framePoints.length[0]; pointIndex++) {
                 points[index, pointIndex, 0] = framePoints[pointIndex, 0];
                 points[index, pointIndex, 1] = framePoints[pointIndex, 1];

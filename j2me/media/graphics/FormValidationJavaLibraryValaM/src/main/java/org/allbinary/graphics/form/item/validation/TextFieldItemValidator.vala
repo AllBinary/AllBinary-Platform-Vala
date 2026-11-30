@@ -44,6 +44,10 @@ public class TextFieldItemValidator : ValidatorBase {
         this.max = max;
         this.allowOnEmpty = allowOnEmpty;
     }
+
+    public TextFieldItemValidator.with4(ABTextFieldItem textFieldItem, int32 min, int32 max, bool allowOnEmpty) {
+        this(textFieldItem, min, max, allowOnEmpty);
+    }
     
 
     public override bool isValid() {

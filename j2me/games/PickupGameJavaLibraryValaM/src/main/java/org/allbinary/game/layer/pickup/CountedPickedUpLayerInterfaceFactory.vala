@@ -46,6 +46,10 @@ public class CountedPickedUpLayerInterfaceFactory : PickedUpLayerInterfaceFactor
         this.id = list.size();
         list.add(this);
     }
+
+    public CountedPickedUpLayerInterfaceFactory.with3(PickedUpLayerType pickeUpLayerType, IconLayer iconLayer, Animation animationInterface) {
+        this(pickeUpLayerType, iconLayer, animationInterface);
+    }
     
 
     public virtual AllBinaryLayer getNextInstance(ABHashtable hashtable, int32 x, int32 y, int32 z) {

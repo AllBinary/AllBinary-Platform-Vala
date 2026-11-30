@@ -109,7 +109,7 @@ public class TouchScreenFactory : JObject {
         stringBuffer.append(" Distinct MultiTouch: ");
         stringBuffer.appendboolean(this.isMultiTouchDistinct());
         stringBuffer.append(" TouchScreenType: ");
-        stringBuffer.append(StringUtil.getInstance().toString1(this.getTouchScreenType()));
+        stringBuffer.append(StringUtil.getInstance().toString1(JBox.of(this.getTouchScreenType())));
         return stringBuffer.toString();
     }
 }

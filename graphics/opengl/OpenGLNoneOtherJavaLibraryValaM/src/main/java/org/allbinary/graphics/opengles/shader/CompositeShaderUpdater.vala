@@ -38,7 +38,7 @@ public class CompositeShaderUpdater : ShaderUpdater {
     }
     
 
-    public static CompositeShaderUpdater getInstance() {
+    public new static CompositeShaderUpdater getInstance() {
         return CompositeShaderUpdater.staticGet_instanceC();
     }
     
@@ -47,9 +47,13 @@ public class CompositeShaderUpdater : ShaderUpdater {
         base();
         this.initFieldsCompositeShaderUpdater();
     }
+
+    public CompositeShaderUpdater.with4(string[] uniformBlockArray, string[] uniformArray, string[] attributeArray, int32[] attributeHandleArray) {
+        this(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray);
+    }
     
 
-    public virtual void onSurfaceCreated(GL10 gl, EGLConfig eglConfig, int32 programHandle) {
+    public new virtual void onSurfaceCreated(GL10 gl, EGLConfig eglConfig, int32 programHandle) {
     }
     
 

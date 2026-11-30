@@ -49,6 +49,10 @@ public class BufferedGameCanvasPaintHelper : ProcessPaintable {
         this.initFieldsBufferedGameCanvasPaintHelper();
         JSystem.fatal(new JException("Exception", "No Longer Used"));
     }
+
+    public BufferedGameCanvasPaintHelper.with1(AllBinaryGameCanvas gameCanvas) {
+        this(gameCanvas);
+    }
     
 
     public override void process() {

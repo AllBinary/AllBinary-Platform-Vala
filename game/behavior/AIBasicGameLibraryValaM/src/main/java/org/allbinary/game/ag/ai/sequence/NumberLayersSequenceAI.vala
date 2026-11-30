@@ -33,6 +33,10 @@ public class NumberLayersSequenceAI : SequenceAI {
         this.initFieldsNumberLayersSequenceAI();
         this.numberOfLayersLeft = numberOfEnemiesLeft;
     }
+
+    public NumberLayersSequenceAI.with4(int32 numberOfEnemiesLeft, ArtificialIntelligenceInterface[] artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

@@ -26,7 +26,7 @@ public class AllBinaryEventObject : JObject {
     public static AllBinaryEventObject staticGet_NULL_EVENT() {
         if (!AllBinaryEventObject.staticSet_NULL_EVENT) {
             AllBinaryEventObject.staticSet_NULL_EVENT = true;
-            AllBinaryEventObject.NULL_EVENT = new AllBinaryEventObject(NullUtil.getInstance().NULL_OBJECT);
+            AllBinaryEventObject.NULL_EVENT = new AllBinaryEventObject(JBox.of(NullUtil.getInstance().NULL_OBJECT));
         }
         return AllBinaryEventObject.NULL_EVENT;
     }
@@ -43,10 +43,14 @@ public class AllBinaryEventObject : JObject {
         this.initFieldsAllBinaryEventObject();
         this.source = anyType;
     }
+
+    public AllBinaryEventObject.with1(JObject anyType) {
+        this(anyType);
+    }
     
 
     public virtual JObject getSource() {
-        return this.source;
+        return JBox.of(this.source);
     }
     
 

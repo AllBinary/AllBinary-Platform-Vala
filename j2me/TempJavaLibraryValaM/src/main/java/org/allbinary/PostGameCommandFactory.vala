@@ -17,15 +17,7 @@
 // import javax.microedition.lcdui.Canvas
 
 public class PostGameCommandFactory : JObject {
-    private static PostGameCommandFactory? instance;
-    private static bool staticSet_instance = false;
-    private static PostGameCommandFactory staticGet_instance() {
-        if (!PostGameCommandFactory.staticSet_instance) {
-            PostGameCommandFactory.staticSet_instance = true;
-            PostGameCommandFactory.instance = new PostGameCommandFactory();
-        }
-        return PostGameCommandFactory.instance;
-    }
+    
 
     public PostGameCommandFactory() {
         base();
@@ -38,6 +30,10 @@ public class PostGameCommandFactory : JObject {
     
 
     public virtual void addCommands(Canvas canvas) {
+    }
+
+    public void addCommands_1_Canvas(Canvas canvas) {
+        this.addCommands(canvas);
     }
 }
 

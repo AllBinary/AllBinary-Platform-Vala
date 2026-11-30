@@ -5,7 +5,7 @@
 // import java.nio.IntBuffer
 // import java.nio.ShortBuffer
 
-public interface GL11Ext : JObject, GL {
+public interface GL11Ext : JObject, KhronosGL {
     public const int32 GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES = 35742;
     public const int32 GL_MATRIX_INDEX_ARRAY_OES = 34884;
     public const int32 GL_MATRIX_INDEX_ARRAY_POINTER_OES = 34889;

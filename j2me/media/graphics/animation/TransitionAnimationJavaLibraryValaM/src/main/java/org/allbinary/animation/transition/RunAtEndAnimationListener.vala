@@ -29,6 +29,10 @@ public class RunAtEndAnimationListener : JObject, AnimationListenerInterface {
         this.initFieldsRunAtEndAnimationListener();
         this.runnable = runnable;
     }
+
+    public RunAtEndAnimationListener.with1(Runnable runnable) {
+        this(runnable);
+    }
     
 
     public virtual void onPlatformAnimationStart() {

@@ -29,6 +29,10 @@ public class DemoCanvasBasicStartInputProcessor : BasicMenuInputProcessor {
     public DemoCanvasBasicStartInputProcessor(BasicArrayList gameKeyEventList, RunnableCanvas gameCanvas) {
         base(gameKeyEventList, -1, gameCanvas);
     }
+
+    public DemoCanvasBasicStartInputProcessor.with2(BasicArrayList gameKeyEventList, RunnableCanvas gameCanvas) {
+        this(gameKeyEventList, gameCanvas);
+    }
     
 
     public override int32 processInputList() {

@@ -55,6 +55,10 @@ public class BaseResourceAnimationInterfaceFactoryInterfaceFactory : JObject, Fe
         this.rectangleArrayOfArraysHashtable = rectangleArrayHashtable;
         this.name = name;
     }
+
+    public BaseResourceAnimationInterfaceFactoryInterfaceFactory.with4(string name, ABHashtable hashtable, ABHashtable rectangleHashtable, ABHashtable rectangleArrayHashtable) {
+        this(name, hashtable, rectangleHashtable, rectangleArrayHashtable);
+    }
     
 
     public virtual string getName() {
@@ -82,7 +86,7 @@ public class BaseResourceAnimationInterfaceFactoryInterfaceFactory : JObject, Fe
     
 
     public virtual BasicAnimationInterfaceFactoryInterface getBasicAnimationInterfaceFactoryInstance(string resource) {
-        JObject basicAnimationInterfaceFactoryInterfaceCanBeNull = this.hashtable.@get(resource);
+        JObject basicAnimationInterfaceFactoryInterfaceCanBeNull = this.hashtable.@get(JString.box(resource));
         if (basicAnimationInterfaceFactoryInterfaceCanBeNull == null) {
             return NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY;
         }
@@ -91,7 +95,7 @@ public class BaseResourceAnimationInterfaceFactoryInterfaceFactory : JObject, Fe
     
 
     public virtual Rectangle getRectangle(string resource) {
-        JObject rectangleCanBeNull = this.rectangleHashtable.@get(resource);
+        JObject rectangleCanBeNull = this.rectangleHashtable.@get(JString.box(resource));
         if (rectangleCanBeNull == null) {
             return RectangleFactory.SINGLETON;
         }
@@ -105,9 +109,9 @@ public class BaseResourceAnimationInterfaceFactoryInterfaceFactory : JObject, Fe
     
 
     public virtual Rectangle[,] getRectangleArrayOfArrays(string resource) {
-        JObject valueCanBeNull = this.rectangleArrayOfArraysHashtable.@get(resource);
+        JObject valueCanBeNull = this.rectangleArrayOfArraysHashtable.@get(JString.box(resource));
         if (valueCanBeNull != null) {
-            Rectangle[,] rectangleArrayOfArrays = ((Rectangle[,]) valueCanBeNull);
+            Rectangle[,] rectangleArrayOfArrays = ((Rectangle[,]) JArray.unboxObjects2(valueCanBeNull));
             return rectangleArrayOfArrays;
         } else {
             return RectangleFactory.ARRAY_OF_ARRAYS;
@@ -116,7 +120,7 @@ public class BaseResourceAnimationInterfaceFactoryInterfaceFactory : JObject, Fe
     
 
     public virtual void addRectangleArrayOfArrays(string resource, Rectangle[,] rectangleArrayOfArrays) {
-        this.rectangleArrayOfArraysHashtable.put(JString.box(resource), rectangleArrayOfArrays);
+        this.rectangleArrayOfArraysHashtable.put(JString.box(resource), JArray.boxObjects2((JObject?[,]) rectangleArrayOfArrays));
     }
     
 

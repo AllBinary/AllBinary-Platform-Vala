@@ -37,7 +37,7 @@ public class BaseGameBehavior : DemoGameBehavior {
     }
     
 
-    public static DemoGameBehavior getInstance() {
+    public new static DemoGameBehavior getInstance() {
         return BaseGameBehavior.staticGet_instanceC();
     }
     

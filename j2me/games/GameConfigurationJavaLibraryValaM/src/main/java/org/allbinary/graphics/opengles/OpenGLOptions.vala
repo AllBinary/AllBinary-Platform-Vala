@@ -30,15 +30,15 @@ public class OpenGLOptions : JObject {
         OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
         if (Features.getInstance().isFeature(openGLFeatureFactory.OPENGL_OPTIONS)) {
             BasicArrayList openGLMultipleList = new BasicArrayListD();
-            openGLMultipleList.add(openGLFeatureFactory.OPENGL);
+            openGLMultipleList.add(JBox.of(openGLFeatureFactory.OPENGL));
             GameFeatureChoiceGroups.getMultipleInstance().add("OpenGL (Complete Restart)", openGLMultipleList);
             BasicArrayList openGLVersionSelectorMultipleList = new BasicArrayListD();
-            openGLVersionSelectorMultipleList.add(openGLFeatureFactory.OPENGL_AUTO_SELECT);
-            openGLVersionSelectorMultipleList.add(openGLFeatureFactory.OPENGL_MINIMUM);
+            openGLVersionSelectorMultipleList.add(JBox.of(openGLFeatureFactory.OPENGL_AUTO_SELECT));
+            openGLVersionSelectorMultipleList.add(JBox.of(openGLFeatureFactory.OPENGL_MINIMUM));
             GameFeatureChoiceGroups.getExclusiveInstance().add("OpenGL Version Selector", openGLVersionSelectorMultipleList);
             BasicArrayList openGLImageColorMultipleList = new BasicArrayListD();
-            openGLImageColorMultipleList.add(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444);
-            openGLImageColorMultipleList.add(openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888);
+            openGLImageColorMultipleList.add(JBox.of(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444));
+            openGLImageColorMultipleList.add(JBox.of(openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888));
             GameFeatureChoiceGroups.getExclusiveInstance().add("OpenGL Image Color RGBA", openGLImageColorMultipleList);
         }
     }

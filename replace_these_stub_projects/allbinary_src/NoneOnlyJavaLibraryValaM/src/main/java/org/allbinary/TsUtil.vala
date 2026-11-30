@@ -86,6 +86,10 @@ public class TsUtil : JObject {
     public virtual bool isItemListener(JObject owner) {
         return false;
     }
+
+    public bool isItemListener_1_Object(JObject owner) {
+        return this.isItemListener(owner);
+    }
     
 
     public virtual void printAvailableMethods(JObject anyType) {

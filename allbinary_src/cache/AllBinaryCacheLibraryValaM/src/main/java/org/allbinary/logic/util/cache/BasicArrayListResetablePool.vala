@@ -21,6 +21,10 @@ public class BasicArrayListResetablePool : AbstractArrayListPool {
     public BasicArrayListResetablePool(CacheableInterfaceFactoryInterface cacheableInterfaceFactoryInterface) {
         base(cacheableInterfaceFactoryInterface);
     }
+
+    public BasicArrayListResetablePool.with1(CacheableInterfaceFactoryInterface cacheableInterfaceFactoryInterface) {
+        this(cacheableInterfaceFactoryInterface);
+    }
     
 
     public override void clear() {

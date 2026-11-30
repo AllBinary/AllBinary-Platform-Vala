@@ -32,6 +32,10 @@ public class DestroyEventFactory : JObject, AllBinaryEventObjectFactoryInterface
         this.initFieldsDestroyEventFactory();
         this.combatGameCanvas = combatGameCanvas;
     }
+
+    public DestroyEventFactory.with1(AllBinaryGameCanvas combatGameCanvas) {
+        this(combatGameCanvas);
+    }
     
 
     public virtual AllBinaryEventObject getInstance() {

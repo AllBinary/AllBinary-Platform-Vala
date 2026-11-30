@@ -37,6 +37,10 @@ public class RectangleAnimation : Animation, ColorCompositeInterface, BasicColor
         this.height = height;
         this.setBasicColorP(basicColor);
     }
+
+    public RectangleAnimation.with3(int32 width, int32 height, BasicColor basicColor) {
+        this(width, height, basicColor);
+    }
     
 
     public override void nextFrame() {

@@ -106,20 +106,6 @@ public class LayerManagerLogging : LayerManagerLoggingBase {
         }
     }
     
-
-    private void log(LayerManager layerManager) {
-        this.stringBuilder.@delete(0, this.stringBuilder.length());
-        int32 size = layerManager.getSize();
-        CommonSeps commonSeps = CommonSeps.getInstance();
-        this.stringBuilder.append(Integer.toHexString(TsUtil.getInstance().hashCode1(layerManager))).append(commonSeps.COLON_SEP);
-        this.stringBuilder.appendint(size).append(commonSeps.COLON_SEP);
-        AllBinaryLayer allBinaryLayer = null;
-        for (int32 index = 0; index < size; index++) {
-            allBinaryLayer = (((AllBinaryLayer) layerManager.getLayerAt(index)));
-            this.stringBuilder.append(allBinaryLayer.getName()).append(commonSeps.COMMA);
-        }
-        this.logUtil.putF(this.stringBuilder.toString(), this, this.REMOVE);
-    }
     
 
     public override void clear() {

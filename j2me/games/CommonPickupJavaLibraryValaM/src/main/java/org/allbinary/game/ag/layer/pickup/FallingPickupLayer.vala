@@ -31,6 +31,10 @@ public class FallingPickupLayer : PickupLayer, TickableInterface, NamedInterface
     public FallingPickupLayer(RemoteInfo remoteInfo) {
         base(FallingPickupLayer.NAME, remoteInfo, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance1(0), new Rectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD());
     }
+
+    public FallingPickupLayer.with1(RemoteInfo remoteInfo) {
+        this(remoteInfo);
+    }
     
 
     public override void processTick(AllBinaryLayerManager allBinaryLayerManager) {

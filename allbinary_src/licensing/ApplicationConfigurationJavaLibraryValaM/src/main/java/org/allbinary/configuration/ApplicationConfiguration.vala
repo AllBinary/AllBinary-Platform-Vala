@@ -99,7 +99,7 @@ public class ApplicationConfiguration : JObject {
 
     public virtual void write() {
         Closeable closeable = NullCloseable.NULL_CLOSEABLE;
-        {
+        try {
             this.logUtil.putF(JString.ofString("Write Configuration: ") + JString.ofString(this.toString()), this, "write");
             FileStreamFactory fileInputStreamFactory = FileStreamFactory.getInstance();
             OutputStream fileOutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, this.FILE);
@@ -122,7 +122,7 @@ public class ApplicationConfiguration : JObject {
             }
             dataOutputStream.flush();
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             StreamUtil.getInstance().close(closeable);
         }
     }

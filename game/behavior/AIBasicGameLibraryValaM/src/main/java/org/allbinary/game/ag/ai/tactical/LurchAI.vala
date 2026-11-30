@@ -36,6 +36,10 @@ public class LurchAI : BasicAI {
         base(ownerLayerInterface, gameInput);
         this.initFieldsLurchAI();
     }
+
+    public LurchAI.with2(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

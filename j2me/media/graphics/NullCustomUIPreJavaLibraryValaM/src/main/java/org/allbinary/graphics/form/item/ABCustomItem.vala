@@ -30,6 +30,10 @@ public class ABCustomItem : JObject {
     public ABCustomItem(string label, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
         base();
     }
+
+    public ABCustomItem.with3(string label, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(label, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual void setOwner(Screen owner) {

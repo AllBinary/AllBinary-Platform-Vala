@@ -34,6 +34,10 @@ public class AdjustedLeftToRightImageAnimation : LeftToRightImageAnimation {
         this.initFieldsAdjustedLeftToRightImageAnimation();
         this.init(dx, dy);
     }
+
+    public AdjustedLeftToRightImageAnimation.with5(Image image, int32[] sequenceArray, int32 dx, int32 dy, AnimationBehavior animationBehavior) {
+        this(image, sequenceArray, dx, dy, animationBehavior);
+    }
     
 
     public virtual void init(int32 dx, int32 dy) {

@@ -49,6 +49,10 @@ public class Health : JObject, HealthInterface {
         this.setMaxHealth(maxHealth);
         this.setHealth(maxHealth);
     }
+
+    public Health.with1(int32 maxHealth) {
+        this(maxHealth);
+    }
     
 
     public virtual void heal(int32 ahealth) {

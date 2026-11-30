@@ -72,6 +72,10 @@ public class MotionGestureRecognizer : JObject {
         this.movedMotionGesturesHandler = movedMotionGesturesHandler;
         this.scrolledMotionGesturesHandler = scrolledMotionGesturesHandler;
     }
+
+    public MotionGestureRecognizer.with1(int32 id) {
+        this(id);
+    }
     
 
     public virtual bool processPressedMotionEvent(GPoint current, int32 deviceId, int32 button) {
@@ -118,14 +122,14 @@ public class MotionGestureRecognizer : JObject {
             diagonalToleranceHigher = ((double) ((90 - conf.getDiagonalTolerance())));
             diagonalToleranceLower = ((double) (conf.getDiagonalTolerance()));
         }
-        if (absGradient > Math.tan(Math.toRadians(diagonalToleranceHigher))) {
+        if (absGradient > Math.tan((Math.PI / 180.0 * (diagonalToleranceHigher)))) {
             if (this.line.getDeltaY() > 0.0) {
                 newMotionGesture = touchMotionGestureFactory.UP;
             } else {
                 newMotionGesture = touchMotionGestureFactory.DOWN;
             }
         } else {
-            if (absGradient < Math.tan(Math.toRadians(diagonalToleranceLower))) {
+            if (absGradient < Math.tan((Math.PI / 180.0 * (diagonalToleranceLower)))) {
                 if (this.line.getDeltaX() > 0.0) {
                     newMotionGesture = touchMotionGestureFactory.LEFT;
                 } else {

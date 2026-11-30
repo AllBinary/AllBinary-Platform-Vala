@@ -29,6 +29,10 @@ public class Component : JObject {
         this.initFieldsComponent();
         this.name = componentName;
     }
+
+    public Component.with1(string componentName) {
+        this(componentName);
+    }
     
 
     public override string toString() {

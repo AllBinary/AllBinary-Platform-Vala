@@ -24,7 +24,7 @@ public class LogFactory : JObject {
     public static Log staticGet_LOG() {
         if (!LogFactory.staticSet_LOG) {
             LogFactory.staticSet_LOG = true;
-            LogFactory.LOG = new Log(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT);
+            LogFactory.LOG = new Log(StringUtil.getInstance().EMPTY_STRING, JBox.of(NullUtil.getInstance().NULL_OBJECT), StringUtil.getInstance().EMPTY_STRING, JBox.of(NullUtil.getInstance().NULL_OBJECT));
         }
         return LogFactory.LOG;
     }
@@ -37,7 +37,7 @@ public class LogFactory : JObject {
     public static Log getInstanceD() {
         StringUtil stringUtil = StringUtil.getInstance();
         NullUtil nullUtil = NullUtil.getInstance();
-        return new Log(stringUtil.EMPTY_STRING, nullUtil.NULL_OBJECT, stringUtil.EMPTY_STRING, nullUtil.NULL_OBJECT);
+        return new Log(stringUtil.EMPTY_STRING, JBox.of(nullUtil.NULL_OBJECT), stringUtil.EMPTY_STRING, JBox.of(nullUtil.NULL_OBJECT));
     }
     
 

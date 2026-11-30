@@ -32,6 +32,10 @@ public class AllBinaryLayerFactory : JObject, AllBinaryLayerFactoryInterface {
         this.initFieldsAllBinaryLayerFactory();
         this.rectangle = rectangle;
     }
+
+    public AllBinaryLayerFactory.with1(Rectangle rectangle) {
+        this(rectangle);
+    }
     
 
     public virtual AllBinaryLayer getInstance() {

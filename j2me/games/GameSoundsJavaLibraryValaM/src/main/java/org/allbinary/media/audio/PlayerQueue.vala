@@ -40,6 +40,10 @@ public class PlayerQueue : JObject {
         this.initFieldsPlayerQueue();
         this.max = max;
     }
+
+    public PlayerQueue.with1(int32 max) {
+        this(max);
+    }
     
 
     public virtual void add(Sound sound) {

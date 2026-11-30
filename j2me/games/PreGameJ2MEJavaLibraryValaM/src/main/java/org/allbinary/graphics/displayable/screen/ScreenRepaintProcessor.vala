@@ -31,6 +31,10 @@ public class ScreenRepaintProcessor : Processor {
         this.initFieldsScreenRepaintProcessor();
         this.displayable = displayable;
     }
+
+    public ScreenRepaintProcessor.with1(Displayable displayable) {
+        this(displayable);
+    }
     
 
     public override void process() {

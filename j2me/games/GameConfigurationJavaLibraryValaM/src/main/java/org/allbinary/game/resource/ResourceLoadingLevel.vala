@@ -32,6 +32,10 @@ public class ResourceLoadingLevel : JObject {
         this.name = name;
         this.level = level;
     }
+
+    public ResourceLoadingLevel.with2(string name, int32 level) {
+        this(name, level);
+    }
     
 
     public virtual int32 getLevel() {

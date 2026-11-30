@@ -30,7 +30,7 @@ public class GameMotionGestureListener : JObject, MotionGestureEventListener, Ba
     private CommonStrings commonStrings;
     private BasicArrayList motionGestureCollection;
     private BasicArrayList touchGestureCollection;
-    private CompleteMotionGestureListenerInterface signed;
+    private CompleteMotionGestureListenerInterface signed_;
 
     // Java field initializers run after the base constructor
     private void initFieldsGameMotionGestureListener() {
@@ -42,11 +42,15 @@ public class GameMotionGestureListener : JObject, MotionGestureEventListener, Ba
     }
     
 
-    public GameMotionGestureListener(CompleteMotionGestureListenerInterface signed) {
+    public GameMotionGestureListener(CompleteMotionGestureListenerInterface signed_) {
         base();
         this.initFieldsGameMotionGestureListener();
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
-        this.signed = signed;
+        this.signed_ = signed_;
+    }
+
+    public GameMotionGestureListener.with1(CompleteMotionGestureListenerInterface signed_) {
+        this(signed_);
     }
     
 
@@ -96,14 +100,14 @@ public class GameMotionGestureListener : JObject, MotionGestureEventListener, Ba
     
 
     public virtual void onPressedMotionGestureEvent(MotionGestureEvent ev) {
-        this.touchGestureCollection.add(ev.getMotionGesture());
+        this.touchGestureCollection.add(JBox.of(ev.getMotionGesture()));
     }
     
 
     public virtual void released(MotionGestureEvent ev) {
         {
-            this.touchGestureCollection.add(ev.getMotionGesture());
-            this.signed.onMotionGestureCompleted(this.touchGestureCollection);
+            this.touchGestureCollection.add(JBox.of(ev.getMotionGesture()));
+            this.signed_.onMotionGestureCompleted(this.touchGestureCollection);
             this.touchGestureCollection.clear();
         } /* catch (Exception e): a thrown Java exception stops the program */
     }
@@ -122,7 +126,7 @@ public class GameMotionGestureListener : JObject, MotionGestureEventListener, Ba
                 this.released(ev);
             } else {
                 this.motionGestureCollection.add(motionGestureInput);
-                this.signed.onMotionGestureCompleted(this.motionGestureCollection);
+                this.signed_.onMotionGestureCompleted(this.motionGestureCollection);
                 this.motionGestureCollection.clear();
                 this.touchGestureCollection.clear();
             }

@@ -30,6 +30,10 @@ public class SingletonAnimationInterfaceFactory : JObject, AnimationInterfaceFac
         this.initFieldsSingletonAnimationInterfaceFactory();
         this.animationInterface = animationInterface;
     }
+
+    public SingletonAnimationInterfaceFactory.with1(Animation animationInterface) {
+        this(animationInterface);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

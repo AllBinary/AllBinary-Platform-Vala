@@ -82,7 +82,7 @@ public class CollidableDestroyableDamageableLayer : CollidableCompositeLayer, De
     }
     
 
-    public static CollidableDestroyableDamageableLayer getNullInstance() {
+    public new static CollidableDestroyableDamageableLayer getNullInstance() {
         if (CollidableDestroyableDamageableLayer.staticGet_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER() == NullUtil.getInstance().NULL_OBJECT) {
             CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = new CollidableDestroyableDamageableLayer(BasicGroupFactory.getInstance().NONE_ARRAY, StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION);
         }
@@ -97,6 +97,10 @@ public class CollidableDestroyableDamageableLayer : CollidableCompositeLayer, De
         this.initHeight = layerInfo.getHeight();
         this.groupInterface = groupInterface;
         this.pickupBehavior = PickupBehavior.getNullInstance();
+    }
+
+    public CollidableDestroyableDamageableLayer.with4(Group[] groupInterface, string name, Rectangle layerInfo, ViewPositionBase viewPosition) {
+        this(groupInterface, name, layerInfo, viewPosition);
     }
     
 

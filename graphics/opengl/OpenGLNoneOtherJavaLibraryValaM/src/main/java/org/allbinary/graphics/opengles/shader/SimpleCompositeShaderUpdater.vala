@@ -21,5 +21,9 @@ public class SimpleCompositeShaderUpdater : CompositeShaderUpdater {
     public SimpleCompositeShaderUpdater(string[] uniformBlockArray, string[] uniformArray, string[] attributeArray, int32[] attributeHandleArray) {
         base(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray);
     }
+
+    public SimpleCompositeShaderUpdater.with4(string[] uniformBlockArray, string[] uniformArray, string[] attributeArray, int32[] attributeHandleArray) {
+        this(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray);
+    }
 }
 

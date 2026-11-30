@@ -45,6 +45,10 @@ public class NumberTextFieldItemValidator : ValidatorBase {
         this.max = max;
         this.maxChars = maxChars;
     }
+
+    public NumberTextFieldItemValidator.with4(ABTextFieldItem textFieldItem, int32 maxChars, int32 min, int32 max) {
+        this(textFieldItem, maxChars, min, max);
+    }
     
 
     public virtual bool isNumberValid(int32? value) {

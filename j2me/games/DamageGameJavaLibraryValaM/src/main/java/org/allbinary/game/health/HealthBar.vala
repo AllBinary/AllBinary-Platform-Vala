@@ -40,6 +40,10 @@ public class HealthBar : Paintable, HealthListenerInterface {
         this.healthInterface.addListener(this);
         this.onHealthChange();
     }
+
+    public HealthBar.with4(AllBinaryLayer layerInterface, Health healthInterface, HealthBarAnimation animationInterface, int32 direction) {
+        this(layerInterface, healthInterface, animationInterface, direction);
+    }
     
 
     public virtual void onHealthChange() {

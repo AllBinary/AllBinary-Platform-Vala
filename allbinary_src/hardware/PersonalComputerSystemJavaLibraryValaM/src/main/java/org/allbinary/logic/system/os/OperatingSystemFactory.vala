@@ -72,24 +72,24 @@ public class OperatingSystemFactory : JObject {
                 this.logUtil.putF(JString.ofString("osName: ") + JString.ofString(osName), this, this.commonStrings.GET_INSTANCE);
                 this.hasDetected = true;
                 if (JString.indexOf(osName, operatingSystems.LINUX) >= 0) {
-                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+                    if (LogConfigTypes.LOGGING.contains(JBox.of(LogConfigTypeFactory.getInstance().FACTORYERROR))) {
                         this.logUtil.putF("Found a Linux OS", this, this.commonStrings.GET_INSTANCE);
                     }
                     this.genericOperatingSystem = LinuxOperatingSystemFactory.getInstance().getOperatingSystemInstance();
                 } else if (JString.indexOf(osName, operatingSystems.WINDOWS) >= 0) {
-                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+                    if (LogConfigTypes.LOGGING.contains(JBox.of(LogConfigTypeFactory.getInstance().FACTORYERROR))) {
                         this.logUtil.putF("Found a Windows OS", this, this.commonStrings.GET_INSTANCE);
                     }
                     this.genericOperatingSystem = WindowsOperatingSystemFactory.getInstance().getOperatingSystemInstance();
                 } else if (JString.indexOf(osName, operatingSystems.SOLARIS) >= 0) {
-                    if (LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR)) {
+                    if (LogConfigTypes.LOGGING.contains(JBox.of(LogConfigTypeFactory.getInstance().FACTORYERROR))) {
                         this.logUtil.putF("Found a Solaris OS", this, this.commonStrings.GET_INSTANCE);
                     }
                     this.genericOperatingSystem = SolarisOperatingSystemFactory.getInstance().getOperatingSystemInstance();
                 } else {
                     JSystem.fatal(new JException("Exception", new StringMaker().append("OS Not Supported: ").append(osName).toString()));
                 }
-                Log log = LogFactory.getInstanceF(new StringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString1(this.genericOperatingSystem)).toString(), this, this.commonStrings.GET_INSTANCE);
+                Log log = LogFactory.getInstanceF(new StringMaker().append("OperatingSystem Info: ").append(StringUtil.getInstance().toString1(JBox.of(this.genericOperatingSystem))).toString(), this, this.commonStrings.GET_INSTANCE);
                 JSystem.println(JString.ofString(log.toString()));
                 this.logUtil.putL(log);
             }

@@ -60,6 +60,10 @@ public class FormInputProcessor : InputProcessor {
         this.initFieldsFormInputProcessor();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
     }
+
+    public FormInputProcessor.with1(AllBinaryGameCanvas allBinaryGameCanvas) {
+        this(allBinaryGameCanvas);
+    }
     
 
     public override void keyPressedByDevice(int32 keyCode, int32 deviceId) {

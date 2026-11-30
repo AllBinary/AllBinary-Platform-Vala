@@ -32,6 +32,10 @@ public class TerrainEvent : AllBinaryEventObject {
         this.initFieldsTerrainEvent();
         this.setBasicTerrainInfo(this.basicTerrainInfo);
     }
+
+    public TerrainEvent.with1(JObject basicTerrainInfo) {
+        this(basicTerrainInfo);
+    }
     
 
     public override string toString() {

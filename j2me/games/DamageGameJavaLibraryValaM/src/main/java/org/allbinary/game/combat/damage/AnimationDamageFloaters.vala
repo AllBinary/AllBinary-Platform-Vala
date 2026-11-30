@@ -55,6 +55,10 @@ public class AnimationDamageFloaters : DamageFloaters {
         this.dx = dx;
         this.dy = dy;
     }
+
+    public AnimationDamageFloaters.with4(AllBinaryLayer layerInterface, IndexedAnimation[] animationInterfaceArray, int32 dx, int32 dy) {
+        this(layerInterface, animationInterfaceArray, dx, dy);
+    }
     
 
     public override void add(int32 damage) {

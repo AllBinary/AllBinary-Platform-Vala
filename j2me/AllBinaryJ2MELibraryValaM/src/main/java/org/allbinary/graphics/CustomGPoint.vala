@@ -37,7 +37,7 @@ public class CustomGPoint : GPoint {
     }
     
 
-    public static CustomGPoint getInstance1(GPoint point) {
+    public new static CustomGPoint getInstance1(GPoint point) {
         return new CustomGPoint(point.getX(), point.getY(), point.getZ());
     }
     
@@ -50,6 +50,10 @@ public class CustomGPoint : GPoint {
     public CustomGPoint(int32 x, int32 y, int32 z) {
         base(x, y, z);
         this.initFieldsCustomGPoint();
+    }
+
+    public CustomGPoint.with3(int32 x, int32 y, int32 z) {
+        this(x, y, z);
     }
     
 

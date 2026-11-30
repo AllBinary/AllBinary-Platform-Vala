@@ -59,7 +59,7 @@ public class LicenseServerInitFileUtil : JObject {
 
     private void write() {
         OutputStream fileOutputStream = this.NULL_OUTPUT_STREAM;
-        {
+        try {
             ResourceUtil resourceUtil = ResourceUtil.getInstance();
             string filePath = LicenseInitInfoUtil.getInstance().INITFILENAME;
             InputStream inputStream = resourceUtil.getResourceAsStream(filePath);
@@ -79,7 +79,7 @@ public class LicenseServerInitFileUtil : JObject {
             this.logUtil.putF(JString.ofString("Wrote Bytes: ") + (index).to_string(), this, this.commonStrings.INIT);
             fileOutputStream.flush();
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             StreamUtil.getInstance().close(fileOutputStream);
         }
     }

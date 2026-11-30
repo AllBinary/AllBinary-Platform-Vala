@@ -52,6 +52,10 @@ public class TimeHudWidget : BasicHud {
         this.@set();
         this.updateMaxHeight = 14;
     }
+
+    public TimeHudWidget.with5(int32 location, int32 direction, int32 bufferZone, BasicColor basicColor, HudTimer timer) {
+        this(location, direction, bufferZone, basicColor, timer);
+    }
     
 
     public override void updateMeasurement(Graphics graphics) {

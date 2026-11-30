@@ -30,6 +30,10 @@ public class InputMappingEvent : AllBinaryEventObject {
         base(anyType);
         this.initFieldsInputMappingEvent();
     }
+
+    public InputMappingEvent.with1(JObject anyType) {
+        this(anyType);
+    }
     
 
     public virtual void setInputToGameKeyMapping(InputToGameKeyMapping inputToGameKeyMapping) {

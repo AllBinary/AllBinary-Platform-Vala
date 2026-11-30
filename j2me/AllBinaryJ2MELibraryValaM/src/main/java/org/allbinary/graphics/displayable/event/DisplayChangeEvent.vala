@@ -22,5 +22,9 @@ public class DisplayChangeEvent : AllBinaryEventObject {
     public DisplayChangeEvent(JObject anyType) {
         base(anyType);
     }
+
+    public DisplayChangeEvent.with1(JObject anyType) {
+        this(anyType);
+    }
 }
 

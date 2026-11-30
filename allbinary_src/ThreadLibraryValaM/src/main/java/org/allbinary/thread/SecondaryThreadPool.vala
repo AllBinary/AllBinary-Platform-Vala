@@ -39,6 +39,10 @@ public class SecondaryThreadPool : ThreadPool {
     public SecondaryThreadPool(string poolName, int32 numThreads, int32 priority) {
         base(poolName, numThreads, priority);
     }
+
+    public SecondaryThreadPool.with3(string poolName, int32 numThreads, int32 priority) {
+        this(poolName, numThreads, priority);
+    }
     
 
     public override void runTask(Runnable task) {

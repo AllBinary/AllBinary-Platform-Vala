@@ -35,6 +35,10 @@ public class NumberOnOwnGroupSequenceAI : SequenceAI {
         this.initFieldsNumberOnOwnGroupSequenceAI();
         this.numberOnSameTeam = numberOnSameTeam;
     }
+
+    public NumberOnOwnGroupSequenceAI.with4(int32?[] numberOnSameTeam, ArtificialIntelligenceInterface[] artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {
@@ -42,7 +46,7 @@ public class NumberOnOwnGroupSequenceAI : SequenceAI {
         int32 index = this.getIndex();
         if (this.numberOnSameTeam.length > index) {
             int32 size = GroupLayerManagerListener.getInstance().getGroupSizeFromInterface(layerInterface);
-            if (this.numberOnSameTeam[index].intValue() > size) {
+            if (((int32) this.numberOnSameTeam[index]) > size) {
                 this.next();
             }
         }

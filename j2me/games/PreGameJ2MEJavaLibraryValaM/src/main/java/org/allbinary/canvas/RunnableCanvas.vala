@@ -91,6 +91,10 @@ public class RunnableCanvas : MyCanvas, RunnableInterface, Runnable {
             this.logUtil.putF("commandListener was null", this, "initCommands");
         }
     }
+
+    public RunnableCanvas.with3(CommandListener commandListener, BasicArrayList childNameList, bool hasParam) {
+        this(commandListener, childNameList, hasParam);
+    }
     
 
     public virtual void initCommands(CommandListener cmdListener) {
@@ -135,7 +139,7 @@ public class RunnableCanvas : MyCanvas, RunnableInterface, Runnable {
             }
             stringBuffer.append(this.NOT_EQUAL);
             if (this.currentThread != null) {
-                stringBuffer.append(StringUtil.getInstance().toString1(this.currentThread));
+                stringBuffer.append(StringUtil.getInstance().toString1(JBox.of(this.currentThread)));
             }
             this.logUtil.putF(stringBuffer.toString(), this, this.IS_RUNNING);
             return false;
@@ -245,7 +249,7 @@ public class RunnableCanvas : MyCanvas, RunnableInterface, Runnable {
     }
     
 
-    public override void run() {
+    public virtual void run() {
         this.setCurrentThread();
     }
     

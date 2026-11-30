@@ -36,6 +36,10 @@ public class PathFindingThreadPool : ThreadPool {
     public PathFindingThreadPool(string poolName, int32 numThreads, int32 priority) {
         base(poolName, numThreads, ThreadPool.NORMAL_PRIORITY);
     }
+
+    public PathFindingThreadPool.with3(string poolName, int32 numThreads, int32 priority) {
+        this(poolName, numThreads, priority);
+    }
     
 
     public override void runTaskWithPriority(PriorityRunnable task) {

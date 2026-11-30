@@ -42,7 +42,7 @@ public class AbFile : JObject, AbFileInterface {
     
 
     public static AbFile createAbFileWithChild(AbFile file, string childPathName) {
-        return new AbFile(new File(file.getFile(), childPathName));
+        return new AbFile(new File.withParent(file.getFile(), childPathName));
     }
     
 
@@ -71,6 +71,10 @@ public class AbFile : JObject, AbFileInterface {
         this.initFieldsAbFile();
         this.file = file;
     }
+
+    public AbFile.with1(File file) {
+        this(file);
+    }
     
 
     public virtual File getFile() {
@@ -89,7 +93,7 @@ public class AbFile : JObject, AbFileInterface {
     
 
     public virtual JObject getParentFile() {
-        return this.file.getParentFile();
+        return JBox.of(this.file.getParentFile());
     }
     
 
@@ -109,7 +113,7 @@ public class AbFile : JObject, AbFileInterface {
     
 
     public virtual JObject getAbsoluteFile() {
-        return this.file.getAbsoluteFile();
+        return JBox.of(this.file.getAbsoluteFile());
     }
     
 
@@ -119,7 +123,7 @@ public class AbFile : JObject, AbFileInterface {
     
 
     public virtual JObject getCanonicalFile() {
-        return this.file.getCanonicalFile();
+        return JBox.of(this.file.getCanonicalFile());
     }
     
 
@@ -289,7 +293,7 @@ public class AbFile : JObject, AbFileInterface {
     
 
     public override bool equals(JObject obj) {
-        return TsUtil.getInstance().equalsNotstring(this.file, obj);
+        return TsUtil.getInstance().equalsNotstring(JBox.of(this.file), obj);
     }
     
 

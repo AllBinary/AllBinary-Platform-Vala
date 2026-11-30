@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.animation.compound
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 // import javax.microedition.lcdui.Graphics
 // import org.allbinary.animation.AnimationBehavior
 // import org.allbinary.animation.RotationAnimation
@@ -38,6 +38,10 @@ public class SimultaneousCompoundRotationAnimation : RotationAnimation {
         base(AngleInfo.getInstance1(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior);
         this.initFieldsSimultaneousCompoundRotationAnimation();
         this.animationInterfaceArray = animationInterfaceArray;
+    }
+
+    public SimultaneousCompoundRotationAnimation.with2(RotationAnimation[] animationInterfaceArray, AnimationBehavior animationBehavior) {
+        this(animationInterfaceArray, animationBehavior);
     }
     
 
@@ -155,7 +159,7 @@ public class SimultaneousCompoundRotationAnimation : RotationAnimation {
     }
     
 
-    public override void @set(GL gl) {
+    public override void @set(KhronosGL gl) {
         for (int32 index = this.animationInterfaceArray.length; --index >= 0; ) {
             this.animationInterfaceArray[index].@set(gl);
         }

@@ -53,6 +53,10 @@ public class ShaderManager : JObject {
         this.GL_VERTEX_SHADER = GL_VERTEX_SHADER;
         this.GL_FRAGMENT_SHADER = GL_FRAGMENT_SHADER;
     }
+
+    public ShaderManager.with2(int32 GL_VERTEX_SHADER, int32 GL_FRAGMENT_SHADER) {
+        this(GL_VERTEX_SHADER, GL_FRAGMENT_SHADER);
+    }
     
 
     public virtual int32 load(GL10 gl, string resource, string[] shaderAsStringArray, int32 shaderType) {

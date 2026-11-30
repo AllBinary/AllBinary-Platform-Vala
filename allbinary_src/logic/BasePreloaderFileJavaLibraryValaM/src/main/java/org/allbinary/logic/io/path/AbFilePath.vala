@@ -27,5 +27,9 @@ public class AbFilePath : AbPath {
         this.setName(pathData.getNameFromPath(aPath));
         this.setPath(abPathUtil.adjust(this.getPathFromPath(abPathUtil.removeNameFromPath(aPath).toString())));
     }
+
+    public AbFilePath.with1(string aPath) {
+        this(aPath);
+    }
 }
 

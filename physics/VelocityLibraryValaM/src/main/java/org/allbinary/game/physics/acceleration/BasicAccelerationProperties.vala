@@ -32,6 +32,10 @@ public class BasicAccelerationProperties : JObject {
         this.setForward(forward);
         this.setReverse(reverse);
     }
+
+    public BasicAccelerationProperties.with2(int32 forward, int32 reverse) {
+        this(forward, reverse);
+    }
     
 
     public virtual void setReverse(int32 reverse) {

@@ -20,6 +20,10 @@ public class NullRotationAnimation : RotationAnimation {
     public NullRotationAnimation(AngleInfo angleInfo, CircularIndexUtil circularIndexUtil, AnimationBehavior animationBehavior) {
         base(angleInfo, circularIndexUtil, animationBehavior);
     }
+
+    public NullRotationAnimation.with3(AngleInfo angleInfo, CircularIndexUtil circularIndexUtil, AnimationBehavior animationBehavior) {
+        this(angleInfo, circularIndexUtil, animationBehavior);
+    }
     
 
     public override int32 getAnimationSize() {

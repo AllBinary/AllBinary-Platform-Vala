@@ -54,6 +54,10 @@ public class TextAnimation : IndexedAnimation, UpdateMyFontInterface {
         this.initFieldsTextAnimation();
         this.setText(text);
     }
+
+    public TextAnimation.with2(string text, AnimationBehavior animationBehavior) {
+        this(text, animationBehavior);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

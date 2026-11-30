@@ -30,6 +30,10 @@ public class HorizontalFormProcessor : Processor {
         this.initFieldsHorizontalFormProcessor();
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm;
     }
+
+    public HorizontalFormProcessor.with1(ScrollCurrentSelectionForm scrollCurrentSelectionForm) {
+        this(scrollCurrentSelectionForm);
+    }
     
 
     public override void process() {

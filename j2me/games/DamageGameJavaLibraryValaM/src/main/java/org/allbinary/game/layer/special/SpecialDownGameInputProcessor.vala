@@ -23,6 +23,10 @@ public class SpecialDownGameInputProcessor : SpecialGameInputProcessor {
     public SpecialDownGameInputProcessor(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer) {
         base(collidableDestroyableDamageableLayer);
     }
+
+    public SpecialDownGameInputProcessor.with1(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer) {
+        this(collidableDestroyableDamageableLayer);
+    }
     
 
     public override void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {

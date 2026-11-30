@@ -31,7 +31,7 @@ public class ReleaseControlledMotionGestureListener : JObject, MotionGestureEven
     private MotionGestureInput currentMotionGesture;
     private bool isMouseGestureOccurring;
     private BasicArrayList motionGestureCollection;
-    private CompleteMotionGestureListenerInterface signed;
+    private CompleteMotionGestureListenerInterface signed_;
 
     // Java field initializers run after the base constructor
     private void initFieldsReleaseControlledMotionGestureListener() {
@@ -44,11 +44,15 @@ public class ReleaseControlledMotionGestureListener : JObject, MotionGestureEven
     }
     
 
-    public ReleaseControlledMotionGestureListener(CompleteMotionGestureListenerInterface signed) {
+    public ReleaseControlledMotionGestureListener(CompleteMotionGestureListenerInterface signed_) {
         base();
         this.initFieldsReleaseControlledMotionGestureListener();
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
-        this.signed = signed;
+        this.signed_ = signed_;
+    }
+
+    public ReleaseControlledMotionGestureListener.with1(CompleteMotionGestureListenerInterface signed_) {
+        this(signed_);
     }
     
 
@@ -114,7 +118,7 @@ public class ReleaseControlledMotionGestureListener : JObject, MotionGestureEven
                 return;
             }
             this.isMouseGestureOccurring = false;
-            this.signed.onMotionGestureCompleted(this.motionGestureCollection);
+            this.signed_.onMotionGestureCompleted(this.motionGestureCollection);
             this.motionGestureCollection.clear();
         } /* catch (Exception e): a thrown Java exception stops the program */
     }
@@ -132,7 +136,7 @@ public class ReleaseControlledMotionGestureListener : JObject, MotionGestureEven
         } else {
             if (this.currentMotionGesture != motionGestureInput) {
                 this.currentMotionGesture = motionGestureInput;
-                this.motionGestureCollection.add(ev.getMotionGesture());
+                this.motionGestureCollection.add(JBox.of(ev.getMotionGesture()));
             }
         }
     }

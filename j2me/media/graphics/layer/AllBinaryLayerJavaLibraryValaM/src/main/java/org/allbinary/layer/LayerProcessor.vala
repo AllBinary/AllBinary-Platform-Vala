@@ -32,6 +32,10 @@ public class LayerProcessor : JObject, LayerProcessorInterface, BasicLayerProces
         this.initFieldsLayerProcessor();
         this.layerManager = layerManager;
     }
+
+    public LayerProcessor.with1(LayerManager layerManager) {
+        this(layerManager);
+    }
     
 
     public virtual void processAt(AllBinaryLayerManager allBinaryLayerManager, AllBinaryLayer layerInterface, int32 index) {

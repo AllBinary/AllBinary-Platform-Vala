@@ -29,6 +29,10 @@ public class ColorChangeEvent : AllBinaryEventObject {
         base(anyType);
         this.initFieldsColorChangeEvent();
     }
+
+    public ColorChangeEvent.with1(JObject anyType) {
+        this(anyType);
+    }
     
 
     public virtual void setBasicColorP(BasicColor basicColor) {

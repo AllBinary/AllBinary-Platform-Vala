@@ -33,6 +33,10 @@ public class RelativeLayerRelationship : RelativeRelationship {
         this.initFieldsRelativeLayerRelationship();
         this.layer = layer;
     }
+
+    public RelativeLayerRelationship.with3(AllBinaryLayer layer, GPoint point, BasicArrayList typesAllowedList) {
+        this(layer, point, typesAllowedList);
+    }
     
 
     public override int32 getX() {

@@ -27,7 +27,7 @@ public class TerrainEventFactory : JObject, AllBinaryEventObjectFactoryInterface
     
 
     public virtual AllBinaryEventObject getInstance() {
-        return new TerrainEvent(NullUtil.getInstance().NULL_OBJECT);
+        return new TerrainEvent(JBox.of(NullUtil.getInstance().NULL_OBJECT));
     }
 }
 

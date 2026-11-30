@@ -30,6 +30,10 @@ public class EndLevelIntermissionProcessor : Processor {
         this.initFieldsEndLevelIntermissionProcessor();
         this.gameCanvas = gameCanvas;
     }
+
+    public EndLevelIntermissionProcessor.with1(AllBinaryGameCanvas gameCanvas) {
+        this(gameCanvas);
+    }
     
 
     public override void process() {

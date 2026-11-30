@@ -45,7 +45,7 @@ public class AlwaysRepaintBehavior : RepaintBehavior {
     }
     
 
-    public static AlwaysRepaintBehavior getInstance() {
+    public new static AlwaysRepaintBehavior getInstance() {
         return AlwaysRepaintBehavior.staticGet_instanceC();
     }
     

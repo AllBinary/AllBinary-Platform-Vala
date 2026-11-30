@@ -30,6 +30,10 @@ public class DemoGameMidletEvent : AllBinaryEventObject {
         this.initFieldsDemoGameMidletEvent();
         this.demoGameMidletState = demoGameMidletState;
     }
+
+    public DemoGameMidletEvent.with2(JObject anyType, DemoGameMidletState demoGameMidletState) {
+        this(anyType, demoGameMidletState);
+    }
     
 
     public virtual void init(JObject anyType) {

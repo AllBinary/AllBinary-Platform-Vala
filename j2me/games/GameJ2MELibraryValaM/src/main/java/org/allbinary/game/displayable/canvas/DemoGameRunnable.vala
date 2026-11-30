@@ -37,6 +37,10 @@ public class DemoGameRunnable : GameRunnable {
         this.initFieldsDemoGameRunnable();
         this.demoCanvas = demoCanvas;
     }
+
+    public DemoGameRunnable.with1(DemoCanvas demoCanvas) {
+        this(demoCanvas);
+    }
     
 
     public override void run() {

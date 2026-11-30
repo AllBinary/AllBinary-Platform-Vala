@@ -49,6 +49,10 @@ public class CustomTextBox : GameCommandCanvas, RawKeyEventListener {
         this.textFieldItem = textFieldItem;
         this.setTitle(label);
     }
+
+    public CustomTextBox.with8(CommandListener cmdListener, string label, string text, int32 maxSize, int32 constraints, Font font, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual void submit() {

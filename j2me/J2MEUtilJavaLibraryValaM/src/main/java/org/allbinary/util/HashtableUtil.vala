@@ -75,7 +75,7 @@ public class HashtableUtil : JObject {
         BasicArrayList list = new BasicArrayListS(hashtable.size());
         Enumeration enumeration = hashtable.keys();
         while (this.enumerationUtil.hasMoreElements(enumeration)) {
-            list.add(this.enumerationUtil.nextElement(enumeration));
+            list.add(JBox.of(this.enumerationUtil.nextElement(enumeration)));
         }
         return list;
     }

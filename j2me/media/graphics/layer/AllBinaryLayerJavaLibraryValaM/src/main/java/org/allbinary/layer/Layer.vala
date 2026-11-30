@@ -22,7 +22,7 @@
 // import org.allbinary.string.CommonStrings
 
 public class Layer : JObject {
-    public static int32?? ID;
+    public static int32? ID;
     private static bool staticSet_ID = false;
     public static int32? staticGet_ID() {
         if (!Layer.staticSet_ID) {
@@ -56,6 +56,10 @@ public class Layer : JObject {
         this.initFieldsLayer();
         this.setLayerWidth(width);
         this.setLayerHeight(height);
+    }
+
+    public Layer.with2(int32 width, int32 height) {
+        this(width, height);
     }
     
 

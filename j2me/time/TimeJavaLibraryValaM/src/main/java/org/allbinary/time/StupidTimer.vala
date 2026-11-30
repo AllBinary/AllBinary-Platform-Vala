@@ -30,7 +30,7 @@ public class StupidTimer : JObject {
     
 
     private bool visitBool(Visitor visitorInterface) {
-        bool result = ((bool) visitorInterface.visit(this.nullUtil.NULL_OBJECT));
+        bool result = ((bool) visitorInterface.visit(JBox.of(this.nullUtil.NULL_OBJECT)));
         bool result2 = result;
         return result2;
     }

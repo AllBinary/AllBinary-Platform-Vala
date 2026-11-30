@@ -68,14 +68,18 @@ public class MyCanvas : Canvas, DisplayableInterface, MyCommandInterface {
         this.childNameList = childNameList;
         this.commandStack = StdUtil.getInstance().createStack();
     }
+
+    public MyCanvas.with2(string name, BasicArrayList childNameList) {
+        this(name, childNameList);
+    }
     
 
-    public virtual int32 getWidth() {
+    public override int32 getWidth() {
         return base.getWidth();
     }
     
 
-    public virtual int32 getHeight() {
+    public override int32 getHeight() {
         return base.getHeight();
     }
     
@@ -101,7 +105,7 @@ public class MyCanvas : Canvas, DisplayableInterface, MyCommandInterface {
     }
     
 
-    public virtual void addCommand(Command command) {
+    public override void addCommand(Command command) {
         if (!this.commandStack.contains(command)) {
             this.commandStack.push(command);
             base.addCommand(command);
@@ -109,7 +113,7 @@ public class MyCanvas : Canvas, DisplayableInterface, MyCommandInterface {
     }
     
 
-    public virtual void removeCommand(Command command) {
+    public override void removeCommand(Command command) {
         this.commandStack.removeElement(command);
         base.removeCommand(command);
     }
@@ -123,7 +127,7 @@ public class MyCanvas : Canvas, DisplayableInterface, MyCommandInterface {
     }
     
 
-    public virtual void setCommandListener(CommandListener l) {
+    public override void setCommandListener(CommandListener l) {
         base.setCommandListener(l);
         this.commandListener = l;
     }

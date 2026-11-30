@@ -34,6 +34,10 @@ public class ImageArrayRotationAnimationPool : BasicArrayListResetablePool {
     public ImageArrayRotationAnimationPool(CacheableInterfaceFactoryInterface cacheableInterfaceFactoryInterface) {
         base(cacheableInterfaceFactoryInterface);
     }
+
+    public ImageArrayRotationAnimationPool.with1(CacheableInterfaceFactoryInterface cacheableInterfaceFactoryInterface) {
+        this(cacheableInterfaceFactoryInterface);
+    }
     
 
     public static PoolInterface getInstance() {

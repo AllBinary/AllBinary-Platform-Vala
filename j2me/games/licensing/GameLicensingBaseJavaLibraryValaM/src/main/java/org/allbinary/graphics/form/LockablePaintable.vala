@@ -36,6 +36,10 @@ public class LockablePaintable : ItemPaintable {
         this.initFieldsLockablePaintable();
         this.lockedIndex = lockedIndex;
     }
+
+    public LockablePaintable.with1(int32 lockedIndex) {
+        this(lockedIndex);
+    }
     
 
     public override void paint(Graphics graphics, int32 currentIndex, int32 x, int32 y) {

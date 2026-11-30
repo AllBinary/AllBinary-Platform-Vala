@@ -103,6 +103,10 @@ public class TsUtil : JObject {
             return false;
         }
     }
+
+    public bool isItemListener_1_Displayable(Displayable owner) {
+        return this.isItemListener(owner);
+    }
     
 
     public virtual void printAvailableMethods(JObject anyType) {

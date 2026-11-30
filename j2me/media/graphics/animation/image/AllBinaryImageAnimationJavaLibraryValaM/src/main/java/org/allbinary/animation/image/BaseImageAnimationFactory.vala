@@ -62,6 +62,10 @@ public class BaseImageAnimationFactory : JObject, AnimationInterfaceFactoryInter
         this.animationFactoryInitializationVisitor.dx = dx;
         this.animationFactoryInitializationVisitor.dy = dy;
     }
+
+    public BaseImageAnimationFactory.with7(Image image, int32[] sequenceArray, int32 width, int32 height, int32 dx, int32 dy, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {
@@ -105,7 +109,7 @@ public class BaseImageAnimationFactory : JObject, AnimationInterfaceFactoryInter
         StringMaker stringBuffer = new StringMaker();
         stringBuffer.append(base.toString());
         stringBuffer.append(commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint(((int32) (this.image.getHeight())));
+        stringBuffer.appendint(this.image.getHeight());
         stringBuffer.append(commonSeps.SPACE);
         stringBuffer.append(this.animationFactoryInitializationVisitor.toString());
         return stringBuffer.toString();

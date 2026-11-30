@@ -38,6 +38,10 @@ public class SoftwareInformation : JObject {
         this.version = version;
         this.shortName = new StringMaker().append(shortName).append(KotlinUtil.getShortName()).toString();
     }
+
+    public SoftwareInformation.with3(string name, string version, string shortName) {
+        this(name, version, shortName);
+    }
     
 
     public virtual string getName() {

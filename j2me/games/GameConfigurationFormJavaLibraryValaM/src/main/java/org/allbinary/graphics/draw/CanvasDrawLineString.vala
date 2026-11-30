@@ -52,6 +52,10 @@ public class CanvasDrawLineString : JObject, UpdateMyFontInterface {
         this.x = x;
         this.y = y;
     }
+
+    public CanvasDrawLineString.with2(int32 x, int32 y) {
+        this(x, y);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

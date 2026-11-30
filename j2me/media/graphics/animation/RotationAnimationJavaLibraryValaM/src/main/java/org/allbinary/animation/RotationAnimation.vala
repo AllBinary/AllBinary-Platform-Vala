@@ -43,6 +43,10 @@ public class RotationAnimation : IndexedAnimation, RotationAnimationInterface, I
         this.angleInfo = angleInfo;
         this.circularIndexUtil = circularIndexUtil;
     }
+
+    public RotationAnimation.with3(AngleInfo angleInfo, CircularIndexUtil circularIndexUtil, AnimationBehavior animationBehavior) {
+        this(angleInfo, circularIndexUtil, animationBehavior);
+    }
     
 
     public virtual void nextRotationX() {

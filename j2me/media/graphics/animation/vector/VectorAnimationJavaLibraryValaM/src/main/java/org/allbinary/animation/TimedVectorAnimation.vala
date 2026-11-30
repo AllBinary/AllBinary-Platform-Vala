@@ -31,6 +31,10 @@ public class TimedVectorAnimation : VectorAnimation {
         base(currentPoints, basicColor, animationBehavior);
         this.initFieldsTimedVectorAnimation();
     }
+
+    public TimedVectorAnimation.with3(int32[,,] currentPoints, BasicColor basicColor, AnimationBehavior animationBehavior) {
+        this(currentPoints, basicColor, animationBehavior);
+    }
     
 
     public override void nextFrame() {

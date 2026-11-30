@@ -34,6 +34,10 @@ public class MotionGestureToMotionGestureActionAssociation : JObject {
         this.list = list;
         this.motionGestureAction = commandAction;
     }
+
+    public MotionGestureToMotionGestureActionAssociation.with2(BasicArrayList list, CompleteMotionGestureInputEvent commandAction) {
+        this(list, commandAction);
+    }
     
 
     public virtual BasicArrayList getMotionGesture() {

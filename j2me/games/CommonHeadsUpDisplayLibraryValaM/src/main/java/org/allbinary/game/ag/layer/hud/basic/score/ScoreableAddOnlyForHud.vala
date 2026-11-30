@@ -31,6 +31,10 @@ public class ScoreableAddOnlyForHud : Scoreable {
         this.scoreHudWidget = scoreVectorGraphic;
         this.getScoreHudWidget().@set(0);
     }
+
+    public ScoreableAddOnlyForHud.with1(ScoreHudWidget scoreVectorGraphic) {
+        this(scoreVectorGraphic);
+    }
     
 
     public override void removePoints(int32 points) {

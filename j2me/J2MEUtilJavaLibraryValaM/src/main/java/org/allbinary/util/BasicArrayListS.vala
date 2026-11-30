@@ -29,5 +29,9 @@ public class BasicArrayListS : BasicArrayList {
         }
         this.objectArray = new JObject[size];
     }
+
+    public BasicArrayListS.with1(int32 size) {
+        this(size);
+    }
 }
 

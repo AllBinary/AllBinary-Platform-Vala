@@ -24,5 +24,9 @@ public class RemoteInfo : JObject {
     public RemoteInfo(string username, int32 actorSessionId, int32 playerInputId, int32 id) {
         base();
     }
+
+    public RemoteInfo.with4(string username, int32 actorSessionId, int32 playerInputId, int32 id) {
+        this(username, actorSessionId, playerInputId, id);
+    }
 }
 

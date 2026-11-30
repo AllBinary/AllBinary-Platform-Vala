@@ -62,6 +62,10 @@ public class HighScoreTextBox : CustomTextBox {
             this.getTextFieldItem().setString(username);
         }
     }
+
+    public HighScoreTextBox.with9(HighScoresFactoryInterface highScoresFactoryInterface, HighScoresHelperBaseInterface highScoresHelper, AbeClientInformationInterface abeClientInformation, GameInfo gameInfo, CommandListener cmdListener, string name, HighScore highScore, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor) {
+        this(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore, backgrounBasicColor, foregroundBasicColor);
+    }
     
 
     public override void initCommands(CommandListener cmdListener) {

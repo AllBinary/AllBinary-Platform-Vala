@@ -29,6 +29,10 @@ public class LockableFeature : JObject {
         this.initFieldsLockableFeature();
         this.name = name;
     }
+
+    public LockableFeature.with1(string name) {
+        this(name);
+    }
     
 
     public virtual string getName() {

@@ -30,6 +30,10 @@ public class ScrollSelectionFormVericalDx : ItemIndexDx {
         this.initFieldsScrollSelectionFormVericalDx();
         this.scrollSelectionForm = scrollSelectionForm;
     }
+
+    public ScrollSelectionFormVericalDx.with1(ScrollSelectionForm scrollSelectionForm) {
+        this(scrollSelectionForm);
+    }
     
 
     public override int32 getDx(int32 index, ABCustomItem item, int32 dx, int32 dy) {

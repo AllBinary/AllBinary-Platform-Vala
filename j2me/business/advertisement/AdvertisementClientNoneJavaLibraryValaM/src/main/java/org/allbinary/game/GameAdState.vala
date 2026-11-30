@@ -28,6 +28,10 @@ public class GameAdState : GameAdStateBase, VirtualKeyboardEventListenerInterfac
         base(adConfiguration);
         VirtualKeyboardEventHandler.getInstance().addListenerInterface(this);
     }
+
+    public GameAdState.with1(AdConfiguration adConfiguration) {
+        this(adConfiguration);
+    }
     
 
     public virtual void onVirtualKeyboardEvent(VirtualKeyboardEvent virtualKeyboardEvent) {

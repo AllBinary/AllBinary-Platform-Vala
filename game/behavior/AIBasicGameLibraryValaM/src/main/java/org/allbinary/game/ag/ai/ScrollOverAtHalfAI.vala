@@ -26,6 +26,10 @@ public class ScrollOverAtHalfAI : BasicAI {
     public ScrollOverAtHalfAI(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
         base(ownerLayerInterface, gameInput);
     }
+
+    public ScrollOverAtHalfAI.with2(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

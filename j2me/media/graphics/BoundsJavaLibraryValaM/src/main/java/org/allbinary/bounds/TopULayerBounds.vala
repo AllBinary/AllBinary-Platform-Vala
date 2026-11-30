@@ -22,6 +22,10 @@ public class TopULayerBounds : LayerBounds {
     public TopULayerBounds(Rectangle rectangle) {
         base(rectangle);
     }
+
+    public TopULayerBounds.with1(Rectangle rectangle) {
+        this(rectangle);
+    }
     
 
     public override void visit(BoundsVisitorInterface boundsVisitorInterface) {

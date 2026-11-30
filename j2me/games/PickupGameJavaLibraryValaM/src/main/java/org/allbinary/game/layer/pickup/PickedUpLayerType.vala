@@ -29,6 +29,10 @@ public class PickedUpLayerType : JObject {
         this.initFieldsPickedUpLayerType();
         this.name = name;
     }
+
+    public PickedUpLayerType.with1(string name) {
+        this(name);
+    }
     
 
     public override string toString() {

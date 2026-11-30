@@ -62,6 +62,10 @@ public class CollidableCompositeLayer : AllBinaryGameLayer, CollidableInterfaceC
             this.setCollidableInferface(collidableBaseBehaviorFactory.createBehavior());
         }
     }
+
+    public CollidableCompositeLayer.with4(string name, Rectangle layerInfo, ViewPositionBase viewPosition, CollidableBaseBehaviorFactory collidableBaseBehaviorFactory) {
+        this(name, layerInfo, viewPosition, collidableBaseBehaviorFactory);
+    }
     
 
     public virtual ArtificialIntelligenceInterface getArtificialIntelligenceInterface() {

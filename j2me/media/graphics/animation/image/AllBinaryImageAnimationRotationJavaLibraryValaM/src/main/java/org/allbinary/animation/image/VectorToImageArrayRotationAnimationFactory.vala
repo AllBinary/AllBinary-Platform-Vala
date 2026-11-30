@@ -45,6 +45,10 @@ public class VectorToImageArrayRotationAnimationFactory : BaseImageAnimationFact
         this.initFieldsVectorToImageArrayRotationAnimationFactory();
         this.init();
     }
+
+    public VectorToImageArrayRotationAnimationFactory.with3(VectorInfo vectorInfo, BasicColor basicColor, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(vectorInfo, basicColor, animationBehaviorFactory);
+    }
     
 
     public virtual void init() {

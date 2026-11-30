@@ -67,6 +67,10 @@ public class AboutPaintable : Paintable, UpdateMyFontInterface {
         this.developers = developers;
         this.developersBeginWidth = new int32[this.developers.length];
     }
+
+    public AboutPaintable.with2(string[] info, string[] developers) {
+        this(info, developers);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

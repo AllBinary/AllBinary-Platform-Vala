@@ -58,10 +58,14 @@ public class PooledImageArrayRotationAnimationFactory : JObject, AnimationInterf
         Image[] imageArray = ImageToRotationImageArrayUtil.getInstance().generate(image, angleIncrement, totalAngle);
         this.allBinaryImageRotationAnimationInfo = new ImageArrayRotationAnimationInfo(imageArray, angleIncrement, totalAngle, dx, dy);
     }
+
+    public PooledImageArrayRotationAnimationFactory.with7(Image image, int32 width, int32 height, int32 dx, int32 dy, int32 angleIncrement, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, width, height, dx, dy, angleIncrement, animationBehaviorFactory);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {
-        return AdjustedImageArrayRotationAnimation.createAdjustedImageArrayRotationAnimationInfo(this.allBinaryImageRotationAnimationInfo, this.animationBehaviorFactory.getOrCreateInstance());
+        return AdjustedImageArrayRotationAnimation.createAdjustedImageArrayRotationAnimationInfo(JBox.of(this.allBinaryImageRotationAnimationInfo), this.animationBehaviorFactory.getOrCreateInstance());
     }
     
 

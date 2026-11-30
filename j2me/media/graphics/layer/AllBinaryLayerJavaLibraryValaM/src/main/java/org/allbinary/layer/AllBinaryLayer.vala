@@ -70,6 +70,10 @@ public class AllBinaryLayer : Layer, LayerInterface, NamedInterface, PaintableIn
         this.viewPosition = viewPosition;
         this.viewPosition.setAllbinaryLayer(this);
     }
+
+    public AllBinaryLayer.with3(string name, Rectangle rectangle, ViewPositionBase viewPosition) {
+        this(name, rectangle, viewPosition);
+    }
     
 
     public override void setPosition(int32 x, int32 y, int32 z) {

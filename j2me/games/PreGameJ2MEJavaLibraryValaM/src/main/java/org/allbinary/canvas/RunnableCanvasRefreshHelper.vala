@@ -30,6 +30,10 @@ public class RunnableCanvasRefreshHelper : Processor {
         this.initFieldsRunnableCanvasRefreshHelper();
         this.runnableCanvas = runnableCanvas;
     }
+
+    public RunnableCanvasRefreshHelper.with1(MyCanvas runnableCanvas) {
+        this(runnableCanvas);
+    }
     
 
     public override void process() {

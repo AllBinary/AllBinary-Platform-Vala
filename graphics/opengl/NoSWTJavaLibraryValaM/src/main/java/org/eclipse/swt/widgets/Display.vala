@@ -15,9 +15,9 @@
 // Generated Code Do Not Modify
 // package org.eclipse.swt.widgets
 
-public class Display : JObject {
+public class EclipseDisplay : JObject {
 
-    public Display() {
+    public EclipseDisplay() {
         base();
     }
     

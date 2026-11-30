@@ -33,6 +33,10 @@ public class PlayerType : JObject {
         this.name = name;
         this.id = value;
     }
+
+    public PlayerType.with2(string name, int32 value) {
+        this(name, value);
+    }
     
 
     public virtual int32 getId() {

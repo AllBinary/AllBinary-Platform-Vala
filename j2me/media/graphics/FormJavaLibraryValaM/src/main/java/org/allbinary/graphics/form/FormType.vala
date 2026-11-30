@@ -29,6 +29,10 @@ public class FormType : JObject {
         this.initFieldsFormType();
         this.name = name;
     }
+
+    public FormType.with1(string name) {
+        this(name);
+    }
     
 
     public override string toString() {

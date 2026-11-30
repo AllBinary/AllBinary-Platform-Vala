@@ -60,33 +60,33 @@ public class GameCommandsFactory : JObject {
 
     // Java field initializers run after the base constructor
     private void initFieldsGameCommandsFactory() {
-    this.TOGGLE_FULLSCREEN = new Command("Toggle FullScreen", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.TOGGLE_KEYBOARD = new Command("Keyboard", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.SET_MENU_DISPLAYABLE = new Command("Set Menu Displayable", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.APPLICATION_UPDATE = new Command(CommonStrings.getInstance().UPDATE, StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.DISPLAY_ABOUT = new Command(CanvasStrings.getInstance().ABOUT, StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
-    this.OPEN_WEB_URL = new Command("Open Web URL", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
-    this.CLOSE_OPTIONS = new Command("Back", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.DISPLAY_OPTIONS = new Command(CanvasStrings.getInstance().OPTIONS, StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
-    this.START_TRACE = new Command("Start Trace", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.STOP_TRACE = new Command("Stop Trace", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.DEFAULT_OPTIONS = new Command("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.SHOW_GAME_CANVAS = new Command("Back to Game", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.CLOSE_AND_SHOW_GAME_CANVAS = new Command("Back", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.QUIT_COMMAND = new Command("Quit", StringUtil.getInstance().EMPTY_STRING, Command.STOP, 1);
-    this.RESTART_COMMAND = new Command("Restart", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 0);
-    this.DISPLAY_SAVE_FORM = new Command("Save To", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3);
-    this.SAVE = new Command("Save", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3);
-    this.DISPLAY_LOAD_FORM = new Command("Load", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3);
-    this.LOAD_FILE = new Command("Load File", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3);
-    this.DELETE_FILE = new Command("Delete File", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.EXIT_COMMAND = new Command("Exit", StringUtil.getInstance().EMPTY_STRING, Command.EXIT, 2);
-    this.EXIT_WITHOUT_PROGRESS_COMMAND = new Command("Exit Without Progress", StringUtil.getInstance().EMPTY_STRING, Command.EXIT, 2);
-    this.START_COMMAND = new Command(CommonStrings.getInstance().START, StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.CONTINUE_COMMAND = new Command("Continue", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.SELECT_COMMAND = new Command("Select", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.FEATURE_UPDATE = new Command("Feature Update", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.BUY_COMMAND = new Command("BUY", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.TOGGLE_FULLSCREEN = new Command.with4("Toggle FullScreen", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.TOGGLE_KEYBOARD = new Command.with4("Keyboard", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.SET_MENU_DISPLAYABLE = new Command.with4("Set Menu Displayable", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.APPLICATION_UPDATE = new Command.with4(CommonStrings.getInstance().UPDATE, StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.DISPLAY_ABOUT = new Command.with4(CanvasStrings.getInstance().ABOUT, StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
+    this.OPEN_WEB_URL = new Command.with4("Open Web URL", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
+    this.CLOSE_OPTIONS = new Command.with4("Back", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.DISPLAY_OPTIONS = new Command.with4(CanvasStrings.getInstance().OPTIONS, StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
+    this.START_TRACE = new Command.with4("Start Trace", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.STOP_TRACE = new Command.with4("Stop Trace", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.DEFAULT_OPTIONS = new Command.with4("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.SHOW_GAME_CANVAS = new Command.with4("Back to Game", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.CLOSE_AND_SHOW_GAME_CANVAS = new Command.with4("Back", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.QUIT_COMMAND = new Command.with4("Quit", StringUtil.getInstance().EMPTY_STRING, Command.STOP, 1);
+    this.RESTART_COMMAND = new Command.with4("Restart", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 0);
+    this.DISPLAY_SAVE_FORM = new Command.with4("Save To", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3);
+    this.SAVE = new Command.with4("Save", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3);
+    this.DISPLAY_LOAD_FORM = new Command.with4("Load", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3);
+    this.LOAD_FILE = new Command.with4("Load File", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3);
+    this.DELETE_FILE = new Command.with4("Delete File", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.EXIT_COMMAND = new Command.with4("Exit", StringUtil.getInstance().EMPTY_STRING, Command.EXIT, 2);
+    this.EXIT_WITHOUT_PROGRESS_COMMAND = new Command.with4("Exit Without Progress", StringUtil.getInstance().EMPTY_STRING, Command.EXIT, 2);
+    this.START_COMMAND = new Command.with4(CommonStrings.getInstance().START, StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.CONTINUE_COMMAND = new Command.with4("Continue", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.SELECT_COMMAND = new Command.with4("Select", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.FEATURE_UPDATE = new Command.with4("Feature Update", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.BUY_COMMAND = new Command.with4("BUY", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
     }
     
 

@@ -76,6 +76,10 @@ public class BasicColor : JObject {
         this.blueComponent = (((float) (blueInt))) / 255.0f;
         this.value = tempValue;
     }
+
+    public BasicColor.with3(int32 alphaValue, int32 value, string name) {
+        this(alphaValue, value, name);
+    }
     
 
     public virtual int32 intValue() {

@@ -32,6 +32,10 @@ public class ThirdPartyStore : JObject {
         this.initFieldsThirdPartyStore();
         this.name = name;
     }
+
+    public ThirdPartyStore.with1(string name) {
+        this(name);
+    }
     
 
     public virtual void authorize(AbeClientInformationInterface clientInformationInterface) {

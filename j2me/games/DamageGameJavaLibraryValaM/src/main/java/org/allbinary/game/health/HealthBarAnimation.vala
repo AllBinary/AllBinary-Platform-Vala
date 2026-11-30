@@ -53,6 +53,10 @@ public class HealthBarAnimation : Animation {
             this.thickness = 1;
         }
     }
+
+    public HealthBarAnimation.with2(AllBinaryLayer layerInterface, int32 location) {
+        this(layerInterface, location);
+    }
     
 
     public virtual void onHealthChange(int32 newX2) {

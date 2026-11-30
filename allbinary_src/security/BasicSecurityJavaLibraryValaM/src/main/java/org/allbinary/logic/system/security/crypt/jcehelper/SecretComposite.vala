@@ -40,6 +40,10 @@ public class SecretComposite : BaseSecretComposite {
         this.cipher = cipher;
         this.key = key;
     }
+
+    public SecretComposite.with3(SecretKey secretKey, Cipher cipher, int8[] key) {
+        this(secretKey, cipher, key);
+    }
     
 
     public override int8[] encrypt(int8[] array_parameter) {

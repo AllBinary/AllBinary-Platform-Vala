@@ -33,6 +33,10 @@ public class CacheType : JObject {
         this.vendor = vendor;
         this.type = type;
     }
+
+    public CacheType.with2(string vendor, string type) {
+        this(vendor, type);
+    }
     
 
     public virtual string getVendor() {

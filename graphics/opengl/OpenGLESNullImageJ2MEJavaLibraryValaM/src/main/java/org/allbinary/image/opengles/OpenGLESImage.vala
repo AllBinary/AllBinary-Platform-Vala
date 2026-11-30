@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.image.opengles
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 // import javax.microedition.khronos.opengles.GL10
 // import javax.microedition.lcdui.Image
 // import javax.microedition.lcdui.NullImage
@@ -66,9 +66,13 @@ public class OpenGLESImage : JObject, OpenGLSurfaceChangedInterface {
         this.openGLBitmap = bitmapFactory.createBitmap(image);
         this.textureFactory = textureFactory;
     }
+
+    public OpenGLESImage.with3(Image image, PlatformBitmapBaseFactory bitmapFactory, PlatformTextureBaseFactory textureFactory) {
+        this(image, bitmapFactory, textureFactory);
+    }
     
 
-    public virtual void @set(GL gl) {
+    public virtual void @set(KhronosGL gl) {
         JSystem.fatal(new JException("Exception", this.commonStrings.NOT_IMPLEMENTED));
     }
     

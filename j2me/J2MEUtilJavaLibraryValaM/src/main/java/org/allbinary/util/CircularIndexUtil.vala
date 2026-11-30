@@ -49,6 +49,10 @@ public class CircularIndexUtil : JObject {
         this.setSize(size);
         this.setIndex(index);
     }
+
+    public CircularIndexUtil.with2(int32 index, int32 size) {
+        this(index, size);
+    }
     
 
     public virtual int32 next() {

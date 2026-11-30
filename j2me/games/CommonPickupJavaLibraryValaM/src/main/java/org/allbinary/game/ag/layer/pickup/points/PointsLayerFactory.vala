@@ -31,6 +31,10 @@ public class PointsLayerFactory : JObject, AllBinaryLayerFactoryInterface {
         this.initFieldsPointsLayerFactory();
         this.points = points;
     }
+
+    public PointsLayerFactory.with1(int32 points) {
+        this(points);
+    }
     
 
     public virtual AllBinaryLayer getInstance() {

@@ -65,6 +65,10 @@ public class CountedLayerInterfaceFactoryPart : JObject, PartInterface, UpdateMy
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(1000);
         this.init(total, countedPickedUpLayerInterfaceFactory);
     }
+
+    public CountedLayerInterfaceFactoryPart.with2(int32 total, CountedPickedUpLayerInterfaceFactory countedPickedUpLayerInterfaceFactory) {
+        this(total, countedPickedUpLayerInterfaceFactory);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

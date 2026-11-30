@@ -31,6 +31,10 @@ public class GameCanvasNonBotPaintable : Paintable {
         this.initFieldsGameCanvasNonBotPaintable();
         this.gameCanvas = gameCanvas;
     }
+
+    public GameCanvasNonBotPaintable.with1(AllBinaryGameCanvas gameCanvas) {
+        this(gameCanvas);
+    }
     
 
     public override void paint(Graphics graphics) {

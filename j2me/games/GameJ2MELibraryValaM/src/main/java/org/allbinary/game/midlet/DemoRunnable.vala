@@ -40,7 +40,11 @@ public class DemoRunnable : JObject, Runnable {
         base();
         this.initFieldsDemoRunnable();
         this.demoGameMidlet = demoGameMidlet;
-        this.startDemoGameMidletEvent = new DemoGameMidletEvent(this.demoGameMidlet, DemoGameMidletStateFactory.getInstance().START_DEMO);
+        this.startDemoGameMidletEvent = new DemoGameMidletEvent(JBox.of(this.demoGameMidlet), DemoGameMidletStateFactory.getInstance().START_DEMO);
+    }
+
+    public DemoRunnable.with1(DemoGameMidlet demoGameMidlet) {
+        this(demoGameMidlet);
     }
     
 

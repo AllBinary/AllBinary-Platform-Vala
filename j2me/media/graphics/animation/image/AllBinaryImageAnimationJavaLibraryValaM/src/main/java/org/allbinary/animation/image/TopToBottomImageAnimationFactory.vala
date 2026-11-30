@@ -24,6 +24,10 @@ public class TopToBottomImageAnimationFactory : BaseImageAnimationFactory {
     public TopToBottomImageAnimationFactory(Image image, int32[] sequenceArray, AnimationBehaviorFactory animationBehaviorFactory) {
         base(image, sequenceArray, image.getWidth(), image.getHeight(), 0, 0, animationBehaviorFactory);
     }
+
+    public TopToBottomImageAnimationFactory.with3(Image image, int32[] sequenceArray, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, sequenceArray, animationBehaviorFactory);
+    }
     
 
     public override Animation getInstance1(int32 instanceId) {

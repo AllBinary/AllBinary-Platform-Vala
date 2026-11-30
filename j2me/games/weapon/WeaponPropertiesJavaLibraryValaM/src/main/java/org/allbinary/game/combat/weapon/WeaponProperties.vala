@@ -71,6 +71,10 @@ public class WeaponProperties : SimpleWeaponProperties {
             this.setRange(((int32) ((value * 9))) / 10);
         }
     }
+
+    public WeaponProperties.with5(int64 reloadTime, int64 targetingTime, int64 speed, int32 damage, int16 dissipation) {
+        this(reloadTime, targetingTime, speed, damage, dissipation);
+    }
     
 
     private void setReloadTime(int64 reloadTime) {

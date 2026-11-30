@@ -38,6 +38,10 @@ public class GameAdStateBase : JObject {
         this.initFieldsGameAdStateBase();
         this.adConfigurationP = adConfiguration;
     }
+
+    public GameAdStateBase.with1(AdConfiguration adConfiguration) {
+        this(adConfiguration);
+    }
     
 
     public virtual void initViewArray(JObject[] viewArray) {

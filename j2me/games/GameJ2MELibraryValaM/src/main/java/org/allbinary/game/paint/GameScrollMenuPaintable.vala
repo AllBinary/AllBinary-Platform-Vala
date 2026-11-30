@@ -32,6 +32,10 @@ public class GameScrollMenuPaintable : BasicGameDemoPaintable, ColorChangeListen
         this.setColor(basicColor);
         ColorChangeEventHandler.getInstance().addListenerInterface(this);
     }
+
+    public GameScrollMenuPaintable.with4(Paintable mainDemoStatePaintable, Paintable ownershipPaintable, Paintable helpPaintableInterface, BasicColor basicColor) {
+        this(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface, basicColor);
+    }
     
 
     public override void setState(int32 state) {

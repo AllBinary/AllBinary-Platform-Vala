@@ -44,6 +44,10 @@ public class HighScores : JObject, HighScoresInterface {
         this.heading = heading;
         this.columnTwoHeading = columnTwoHeading;
     }
+
+    public HighScores.with3(string name, string heading, string columnTwoHeading) {
+        this(name, heading, columnTwoHeading);
+    }
     
 
     public virtual void setList(BasicArrayList orderedHighScoresList) {

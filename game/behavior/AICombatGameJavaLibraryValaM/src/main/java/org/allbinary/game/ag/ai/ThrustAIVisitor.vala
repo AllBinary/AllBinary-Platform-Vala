@@ -43,7 +43,7 @@ public class ThrustAIVisitor : Visitor {
             BasicAI basicAI = ((BasicAI) anyType);
             basicAI.processKeyAI(Canvas.UP);
         } /* catch (Exception e): a thrown Java exception stops the program */
-        return this.TRUE_;
+        return JBox.of(this.TRUE_);
     }
 }
 

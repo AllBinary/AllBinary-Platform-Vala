@@ -30,6 +30,10 @@ public class DemoGameMidlet : GameMidlet {
     public DemoGameMidlet(ClientInformationFactory clientInformationFactory) {
         base(clientInformationFactory);
     }
+
+    public DemoGameMidlet.with1(ClientInformationFactory clientInformationFactory) {
+        this(clientInformationFactory);
+    }
     
 
     public virtual bool isContinue() {

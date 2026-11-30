@@ -9,6 +9,10 @@ public class ABTextItem : CustomCustomItem, ABCustomItemInterface {
     public ABTextItem(string label, int32 layout, string altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
         base(label, backgroundBasicColor, foregroundBasicColor);
     }
+
+    public ABTextItem.with5(string label, int32 layout, string altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(label, layout, altText, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual void keyPressed(int32 keyCode) {

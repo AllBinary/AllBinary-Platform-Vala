@@ -48,11 +48,11 @@ public class StoreRoleFactory : JObject {
         base();
         this.initFieldsStoreRoleFactory();
         BasicUserRoleFactory basicUserRoleFactory = BasicUserRoleFactory.getInstance();
-        this.roles.add(basicUserRoleFactory.CUSTOMER);
-        this.roles.add(basicUserRoleFactory.SUBSCRIBERCUSTOMER);
-        this.roles.add(basicUserRoleFactory.WHOLESALECUSTOMER);
-        this.subscriberRoles.add(basicUserRoleFactory.SUBSCRIBERCUSTOMER);
-        this.wholesaleRoles.add(basicUserRoleFactory.WHOLESALECUSTOMER);
+        this.roles.add(JBox.of(basicUserRoleFactory.CUSTOMER));
+        this.roles.add(JBox.of(basicUserRoleFactory.SUBSCRIBERCUSTOMER));
+        this.roles.add(JBox.of(basicUserRoleFactory.WHOLESALECUSTOMER));
+        this.subscriberRoles.add(JBox.of(basicUserRoleFactory.SUBSCRIBERCUSTOMER));
+        this.wholesaleRoles.add(JBox.of(basicUserRoleFactory.WHOLESALECUSTOMER));
     }
     
 

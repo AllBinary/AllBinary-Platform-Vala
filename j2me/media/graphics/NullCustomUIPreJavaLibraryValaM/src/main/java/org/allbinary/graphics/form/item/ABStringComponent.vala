@@ -23,6 +23,10 @@ public class ABStringComponent : JObject {
     public ABStringComponent(BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
         base();
     }
+
+    public ABStringComponent.with2(BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual BasicColor getForegroundBasicColor() {

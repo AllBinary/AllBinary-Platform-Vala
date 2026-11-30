@@ -32,6 +32,10 @@ public class SimpleGravityVelocityMovement : BasicConstantVelocityMovement {
         base(speedBasicDecimal, new VelocityProperties(((int32) (speedBasicDecimal.getUnscaled())), ((int32) (speedBasicDecimal.getUnscaled()))));
         this.initFieldsSimpleGravityVelocityMovement();
     }
+
+    public SimpleGravityVelocityMovement.with1(BasicDecimal speedBasicDecimal) {
+        this(speedBasicDecimal);
+    }
     
 
     public override void process(AllBinaryGameLayer layer) {

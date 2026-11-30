@@ -23,6 +23,10 @@ public class SourceCollisionHelper : CollisionHelper {
     public SourceCollisionHelper(AllBinaryLayer layerInterface) {
         base(layerInterface);
     }
+
+    public SourceCollisionHelper.with1(AllBinaryLayer layerInterface) {
+        this(layerInterface);
+    }
     
 
     public override bool isCollidable(CollidableCompositeLayer layerInterface) {

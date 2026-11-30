@@ -36,6 +36,10 @@ public class PointsLayer : AllBinaryLayer {
         this.initFieldsPointsLayer();
         this.points = points;
     }
+
+    public PointsLayer.with1(int32 points) {
+        this(points);
+    }
     
 
     public override void paint(Graphics graphics) {

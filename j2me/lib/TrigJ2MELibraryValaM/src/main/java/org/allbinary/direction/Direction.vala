@@ -49,6 +49,10 @@ public class Direction : JObject {
         this.frameFactor = frameFactor;
         Direction.staticGet_directionArray()[value] = this;
     }
+
+    public Direction.with4(string name, string otherName, int32 value, int32 frameFactor) {
+        this(name, otherName, value, frameFactor);
+    }
     
 
     public static Direction getInstance1(int32 direction) {

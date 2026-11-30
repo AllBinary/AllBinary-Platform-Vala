@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import org.allbinary.logic.communication.log.LogUtil
 // import org.allbinary.logic.math.SmallIntegerSingletonFactory
 // import org.allbinary.logic.string.StringMaker
@@ -70,12 +70,12 @@ public class GameConfigurationUtil : JObject {
         GameConfigurationSingleton gameConfigurationSingleton = GameConfigurationSingleton.getInstance();
         GameConfiguration gameConfiguration = gameConfigurationSingleton.getInstanceByName(gauge.getLabel());
         SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
-        int32? value = smallIntegerSingletonFactory.getAt(gauge.getValue() + gameConfiguration.getMinValue().intValue());
+        int32? value = smallIntegerSingletonFactory.getAt(gauge.getValue() + ((int32) gameConfiguration.getMinValue()));
         StringMaker stringBuffer = new StringMaker();
         stringBuffer.append(this.GAUGE_UPDATE);
         stringBuffer.append(gameConfiguration.getName());
         stringBuffer.append(this.FROM);
-        stringBuffer.appendint(((int32) (gameConfiguration.getValue().intValue())));
+        stringBuffer.appendint(((int32) (((int32) gameConfiguration.getValue()))));
         stringBuffer.append(this.TO);
         stringBuffer.appendint(((int32) (((int32) value))));
         this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.UPDATE);
@@ -90,9 +90,9 @@ public class GameConfigurationUtil : JObject {
         stringBuffer.append("Gauge Default: ");
         stringBuffer.append(gameConfiguration.getName());
         stringBuffer.append(this.TO);
-        stringBuffer.appendint(((int32) (gameConfiguration.getDefaultValue().intValue())));
+        stringBuffer.appendint(((int32) (((int32) gameConfiguration.getDefaultValue()))));
         this.logUtil.putF(stringBuffer.toString(), this, "setDefault");
-        gauge.setValue(gameConfiguration.getDefaultValue().intValue() - gameConfiguration.getMinValue().intValue());
+        gauge.setValue(((int32) gameConfiguration.getDefaultValue()) - ((int32) gameConfiguration.getMinValue()));
         gameConfiguration.setValue(gameConfiguration.getDefaultValue());
     }
     
@@ -108,19 +108,19 @@ public class GameConfigurationUtil : JObject {
             gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.setValue(gameConfiguration.getValue());
             int32 size = gameOptionsForm.size();
             for (int32 index = 0; index < size; index++) {
-                Item item = gameOptionsForm.@get(index);
+                LcduiItem item = gameOptionsForm.@get(index);
                 if ((item is GameConfigurationGauge)) {
                     GameConfigurationGauge gauge = ((GameConfigurationGauge) item);
                     string name = item.getLabel();
                     GameConfiguration nextGameConfiguration = gameConfigurationSingleton.getInstanceByName(name);
                     if (nextGameConfiguration == gameConfigurationCentral.COLLIDE_DAMAGE) {
-                        gauge.setValue(gameConfigurationCentral.COLLIDE_DAMAGE.getValue().intValue() - gameConfiguration.getMinValue().intValue());
+                        gauge.setValue(((int32) gameConfigurationCentral.COLLIDE_DAMAGE.getValue()) - ((int32) gameConfiguration.getMinValue()));
                     } else if (nextGameConfiguration == gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL) {
-                        gauge.setValue(gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue());
+                        gauge.setValue(((int32) gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()) - ((int32) gameConfiguration.getMinValue()));
                     } else if (nextGameConfiguration == gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL) {
-                        gauge.setValue(gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue());
+                        gauge.setValue(((int32) gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()) - ((int32) gameConfiguration.getMinValue()));
                     } else if (nextGameConfiguration == gameConfigurationCentral.SPEED_CHALLENGE_LEVEL) {
-                        gauge.setValue(gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue().intValue() - gameConfiguration.getMinValue().intValue());
+                        gauge.setValue(((int32) gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue()) - ((int32) gameConfiguration.getMinValue()));
                     }
                 }
             }
@@ -131,7 +131,7 @@ public class GameConfigurationUtil : JObject {
     public virtual void updateCompetitionValue() {
         this.logUtil.putF(this.commonStrings.START, this, "updateCompetitionValue");
         GameConfigurationCentral gameConfigurationCentral = GameConfigurationCentral.getInstance();
-        this.COMPETITION_VALUE = gameConfigurationCentral.COLLIDE_DAMAGE.getValue().intValue() + gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue().intValue() + gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue().intValue() + gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue().intValue();
+        this.COMPETITION_VALUE = ((int32) gameConfigurationCentral.COLLIDE_DAMAGE.getValue()) + ((int32) gameConfigurationCentral.ATTACK_CHALLENGE_LEVEL.getValue()) + ((int32) gameConfigurationCentral.DURABILITY_CHALLENGE_LEVEL.getValue()) + ((int32) gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.getValue());
         this.COMPETITION_VALUE = (this.COMPETITION_VALUE >> 2);
     }
     

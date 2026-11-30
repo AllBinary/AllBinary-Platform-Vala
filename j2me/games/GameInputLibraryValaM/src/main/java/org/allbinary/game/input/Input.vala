@@ -34,6 +34,10 @@ public class Input : JObject {
         this.setId(id);
         this.setName(name);
     }
+
+    public Input.with2(int32 id, string name) {
+        this(id, name);
+    }
     
 
     public virtual int32 getId() {

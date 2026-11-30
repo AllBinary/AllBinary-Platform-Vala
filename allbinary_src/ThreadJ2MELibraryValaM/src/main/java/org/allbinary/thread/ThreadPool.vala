@@ -69,6 +69,10 @@ public class ThreadPool : JObject {
         this.priority = priority;
         this.numThreads = numThreads;
     }
+
+    public ThreadPool.with3(string poolName, int32 numThreads, int32 priority) {
+        this(poolName, numThreads, priority);
+    }
     
 
     public virtual void init() {

@@ -21,6 +21,10 @@ public class StaticViewPosition : ViewPosition {
     public StaticViewPosition(int32 x, int32 y, int32 z) {
         base(x, y, z);
     }
+
+    public StaticViewPosition.with3(int32 x, int32 y, int32 z) {
+        this(x, y, z);
+    }
     
 
     public override int32 getX() {

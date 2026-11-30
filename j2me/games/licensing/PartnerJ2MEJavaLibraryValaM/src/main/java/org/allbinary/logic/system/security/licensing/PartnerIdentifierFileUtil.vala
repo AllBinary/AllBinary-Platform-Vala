@@ -57,7 +57,7 @@ public class PartnerIdentifierFileUtil : JObject {
             InputStream inputStream = resourceUtil.getResourceAsStream(this.FILE_NAME);
             InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
             uint16[] chars = new uint16[30];
-            int32 size = inputStreamReader.readBytes(chars);
+            int32 size = inputStreamReader.read(chars);
             string partnerString = StringUtil.getInstance().EMPTY_STRING;
             if (size > 0) {
                 partnerString = JString.fromChars(chars, 0, size);

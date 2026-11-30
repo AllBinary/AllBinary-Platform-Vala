@@ -23,6 +23,10 @@ public class FillAnimation : IndexedAnimation {
         this.height = 100;
         this.pixelBuffer = pixelBuffer;
     }
+
+    public FillAnimation.with4(int32[] pixelBuffer, int32 width, int32 height, AnimationBehavior animationBehavior) {
+        this(pixelBuffer, width, height, animationBehavior);
+    }
     
 
     public override void setBasicColorP(BasicColor basicColor) {

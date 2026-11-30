@@ -22,6 +22,10 @@ public class MultitouchReleaseHelper : ReleaseHelper {
     public MultitouchReleaseHelper(TouchButtonRecognizer touchButtonRecognizer) {
         base(touchButtonRecognizer);
     }
+
+    public MultitouchReleaseHelper.with1(TouchButtonRecognizer touchButtonRecognizer) {
+        this(touchButtonRecognizer);
+    }
     
 
     public override void release(TouchButtonInput touchButtonInput, int32 deviceId) {

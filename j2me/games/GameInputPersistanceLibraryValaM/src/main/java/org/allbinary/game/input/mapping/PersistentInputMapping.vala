@@ -75,6 +75,10 @@ public class PersistentInputMapping : JObject {
         this.initFieldsPersistentInputMapping();
         this.inputPersistance = new InputPersistance(name);
     }
+
+    public PersistentInputMapping.with1(string name) {
+        this(name);
+    }
     
 
     public virtual int32 getTotalMapped() {

@@ -29,6 +29,10 @@ public class TouchScreenType : JObject {
         this.initFieldsTouchScreenType();
         this.name = name;
     }
+
+    public TouchScreenType.with1(string name) {
+        this(name);
+    }
     
 
     public virtual string getName() {

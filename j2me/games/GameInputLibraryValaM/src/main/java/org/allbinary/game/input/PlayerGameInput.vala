@@ -40,6 +40,10 @@ public class PlayerGameInput : GameInput, GameKeyEventListenerInterface, DownGam
         this.initFieldsPlayerGameInput();
         this.playerInputId = playerInputId;
     }
+
+    public PlayerGameInput.with3(BasicArrayList gameKeyEventList, BasicArrayList removalGameKeyEventList, int32 playerInputId) {
+        this(gameKeyEventList, removalGameKeyEventList, playerInputId);
+    }
     
 
     public virtual void onPressGameKeyEvent(GameKeyEvent gameKeyEvent) {

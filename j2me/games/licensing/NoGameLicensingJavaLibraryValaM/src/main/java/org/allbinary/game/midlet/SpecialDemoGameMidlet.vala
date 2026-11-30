@@ -23,6 +23,10 @@ public class SpecialDemoGameMidlet : DemoGameMidlet {
     public SpecialDemoGameMidlet(ClientInformationFactory clientInformationFactory, LicenseLoadingType licenseLoadingType, LicensedDemoSetupFactory demoSetupFactory, LicenseCheckRunnableFactory licenseCheckRunnableFactory) {
         base(clientInformationFactory);
     }
+
+    public SpecialDemoGameMidlet.with4(ClientInformationFactory clientInformationFactory, LicenseLoadingType licenseLoadingType, LicensedDemoSetupFactory demoSetupFactory, LicenseCheckRunnableFactory licenseCheckRunnableFactory) {
+        this(clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory);
+    }
     
 
     public virtual void initView() {

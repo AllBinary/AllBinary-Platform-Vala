@@ -38,45 +38,33 @@ public class VectorInfo : JObject {
         this.points = points;
         this.totalFrames = totalFrames;
     }
+
+    public VectorInfo.with4(int32 width, int32 height, int32[,] points, int32 totalFrames) {
+        this(width, height, points, totalFrames);
+    }
     
 
     public virtual int32 getWidth() {
         return this.width;
     }
     
-
-    private void setWidth(int32 width) {
-        this.width = width;
-    }
     
 
     public virtual int32 getHeight() {
         return this.height;
     }
     
-
-    private void setHeight(int32 height) {
-        this.height = height;
-    }
     
 
     public virtual int32[,] getPoints() {
         return this.points;
     }
     
-
-    private void setPoints(int32[,] points) {
-        this.points = points;
-    }
     
 
     public virtual int32 getTotalFrames() {
         return this.totalFrames;
     }
     
-
-    private void setTotalFrames(int32 totalFrames) {
-        this.totalFrames = totalFrames;
-    }
 }
 

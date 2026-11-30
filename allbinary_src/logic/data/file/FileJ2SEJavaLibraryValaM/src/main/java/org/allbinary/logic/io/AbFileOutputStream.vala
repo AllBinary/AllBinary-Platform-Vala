@@ -45,5 +45,9 @@ public class AbFileOutputStream : FileOutputStream {
     public AbFileOutputStream(string name, bool append) {
         base(name, append);
     }
+
+    public AbFileOutputStream.with2(string name, bool append) {
+        this(name, append);
+    }
 }
 

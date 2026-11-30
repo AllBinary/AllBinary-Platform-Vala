@@ -24,7 +24,7 @@
 // import org.allbinary.time.TimeDelayHelper
 
 public class TimedFireAI : BasicAI {
-    public static int32?? TIME;
+    public static int32? TIME;
     private static bool staticSet_TIME = false;
     public static int32? staticGet_TIME() {
         if (!TimedFireAI.staticSet_TIME) {
@@ -47,6 +47,10 @@ public class TimedFireAI : BasicAI {
         base(ownerLayerInterface, gameInput);
         this.initFieldsTimedFireAI();
         this.delay = delay;
+    }
+
+    public TimedFireAI.with3(int32 delay, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(delay, ownerLayerInterface, gameInput);
     }
     
 

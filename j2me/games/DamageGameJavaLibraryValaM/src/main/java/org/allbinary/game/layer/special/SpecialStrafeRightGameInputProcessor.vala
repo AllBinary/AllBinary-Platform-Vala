@@ -23,6 +23,10 @@ public class SpecialStrafeRightGameInputProcessor : SpecialGameInputProcessor {
     public SpecialStrafeRightGameInputProcessor(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer) {
         base(collidableDestroyableDamageableLayer);
     }
+
+    public SpecialStrafeRightGameInputProcessor.with1(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer) {
+        this(collidableDestroyableDamageableLayer);
+    }
     
 
     public override void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {

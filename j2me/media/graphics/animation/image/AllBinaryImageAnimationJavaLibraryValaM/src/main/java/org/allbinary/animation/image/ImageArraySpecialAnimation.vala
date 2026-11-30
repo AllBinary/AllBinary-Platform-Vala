@@ -40,6 +40,10 @@ public class ImageArraySpecialAnimation : ImageArrayAnimation, SpecialAnimationI
         this.initFieldsImageArraySpecialAnimation();
         this.reset();
     }
+
+    public ImageArraySpecialAnimation.with2(Image[] imageArray, AnimationBehavior animationBehavior) {
+        this(imageArray, animationBehavior);
+    }
     
 
     public virtual int32 getLoopCount() {

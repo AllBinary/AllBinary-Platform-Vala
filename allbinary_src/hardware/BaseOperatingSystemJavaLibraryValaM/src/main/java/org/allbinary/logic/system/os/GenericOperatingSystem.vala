@@ -116,7 +116,7 @@ public class GenericOperatingSystem : JObject, OperatingSystemInterface {
         osBuffer.append(NEW_LINE);
         osBuffer.append(this.getVersion());
         osBuffer.append(NEW_LINE);
-        osBuffer.append(StringUtil.getInstance().toString1(this.getCharacterSet()));
+        osBuffer.append(StringUtil.getInstance().toString1(JBox.of(this.getCharacterSet())));
         osBuffer.append(NEW_LINE);
         return osBuffer.toString();
     }

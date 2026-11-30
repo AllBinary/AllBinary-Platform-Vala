@@ -37,6 +37,10 @@ public class TimeDelayHelper : JObject {
         this.delay = delay;
         this.setStartTimeTNT();
     }
+
+    public TimeDelayHelper.with1(int32 delay) {
+        this(delay);
+    }
     
 
     public virtual bool isTimeTNT() {

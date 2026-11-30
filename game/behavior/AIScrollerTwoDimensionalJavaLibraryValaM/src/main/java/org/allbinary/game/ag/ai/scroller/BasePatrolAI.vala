@@ -25,7 +25,7 @@
 // import org.allbinary.util.ABHashtable
 
 public class BasePatrolAI : BasicAI {
-    public static int32?? MAX_DISTANCE;
+    public static int32? MAX_DISTANCE;
     private static bool staticSet_MAX_DISTANCE = false;
     public static int32? staticGet_MAX_DISTANCE() {
         if (!BasePatrolAI.staticSet_MAX_DISTANCE) {
@@ -34,7 +34,7 @@ public class BasePatrolAI : BasicAI {
         }
         return BasePatrolAI.MAX_DISTANCE;
     }
-    public static int32?? DIRECTION_ARRAY;
+    public static int32? DIRECTION_ARRAY;
     private static bool staticSet_DIRECTION_ARRAY = false;
     public static int32? staticGet_DIRECTION_ARRAY() {
         if (!BasePatrolAI.staticSet_DIRECTION_ARRAY) {
@@ -43,7 +43,7 @@ public class BasePatrolAI : BasicAI {
         }
         return BasePatrolAI.DIRECTION_ARRAY;
     }
-    public static int32?? FIRING_DISTANCE;
+    public static int32? FIRING_DISTANCE;
     private static bool staticSet_FIRING_DISTANCE = false;
     public static int32? staticGet_FIRING_DISTANCE() {
         if (!BasePatrolAI.staticSet_FIRING_DISTANCE) {
@@ -52,7 +52,7 @@ public class BasePatrolAI : BasicAI {
         }
         return BasePatrolAI.FIRING_DISTANCE;
     }
-    public static int32?? SPEED;
+    public static int32? SPEED;
     private static bool staticSet_SPEED = false;
     public static int32? staticGet_SPEED() {
         if (!BasePatrolAI.staticSet_SPEED) {
@@ -80,8 +80,12 @@ public class BasePatrolAI : BasicAI {
     public BasePatrolAI(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
         base(ownerLayerInterface, gameInput);
         this.initFieldsBasePatrolAI();
-        this.maxDistance = JNumber.unboxInt(hashtable.@get(BasePatrolAI.staticGet_MAX_DISTANCE()));
+        this.maxDistance = JNumber.unboxInt(hashtable.@get(JBox.of(BasePatrolAI.staticGet_MAX_DISTANCE())));
         this.currentDistance = ((int32) this.maxDistance);
+    }
+
+    public BasePatrolAI.with3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(hashtable, ownerLayerInterface, gameInput);
     }
     
 

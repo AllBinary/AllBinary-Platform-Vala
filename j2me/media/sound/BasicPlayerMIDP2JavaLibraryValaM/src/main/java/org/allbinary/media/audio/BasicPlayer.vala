@@ -24,7 +24,7 @@
 // import org.allbinary.util.BasicArrayListD
 
 //BasicPlayerMIDP2JavaLibrary
-public class BasicPlayer : JObject, Player, TimeBaseInterface, Controllable2 {
+public class BasicPlayer : JObject, Player, TimeBaseInterface, Controllable2, Controllable {
     public static string? CONTROL_TYPE = "ToneControl";
     public BasicArrayList listenersList;
     private TimeBase timeBase;

@@ -23,6 +23,10 @@ public class SelectableTextItem : ABTextItem {
     public SelectableTextItem(string label, int32 layout, string altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
         base(label, layout, altText, backgroundBasicColor, foregroundBasicColor);
     }
+
+    public SelectableTextItem.with5(string label, int32 layout, string altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(label, layout, altText, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public override bool isFocusable() {

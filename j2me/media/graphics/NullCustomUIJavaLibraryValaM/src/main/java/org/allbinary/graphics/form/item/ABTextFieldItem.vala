@@ -20,6 +20,10 @@ public class ABTextFieldItem : ABTextItem {
         this.initFieldsABTextFieldItem();
         this.font = font;
     }
+
+    public ABTextFieldItem.with10(Canvas canvas, Visitor visitor, string label, string value, int32 maxSize, int32 layout, string altText, Font font, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(canvas, visitor, label, value, maxSize, layout, altText, font, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public override string getLabel() {

@@ -38,6 +38,10 @@ public class Rectangle : JObject {
         this.width = width;
         this.height = height;
     }
+
+    public Rectangle.with3(GPoint point, int32 width, int32 height) {
+        this(point, width, height);
+    }
     
 
     public virtual GPoint getPoint() {

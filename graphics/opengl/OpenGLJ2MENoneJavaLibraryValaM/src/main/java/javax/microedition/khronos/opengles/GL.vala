@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package javax.microedition.khronos.opengles
 
-public interface GL : JObject {
+public interface KhronosGL : JObject {
 }
 

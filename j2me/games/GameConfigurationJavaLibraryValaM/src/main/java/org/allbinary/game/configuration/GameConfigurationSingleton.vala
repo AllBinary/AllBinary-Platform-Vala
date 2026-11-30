@@ -53,7 +53,7 @@ public class GameConfigurationSingleton : JObject {
     
 
     public virtual GameConfiguration getInstanceByName(string name) {
-        return ((GameConfiguration) this.hashtable.@get(name));
+        return ((GameConfiguration) this.hashtable.@get(JString.box(name)));
     }
     
 

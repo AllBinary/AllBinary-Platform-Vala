@@ -41,5 +41,9 @@ public class PostGameCommandFactory : JObject {
     public virtual void addCommands(Canvas canvas) {
         MultiPlayerGameFeatureFactory.getInstance().addCommands(canvas);
     }
+
+    public void addCommands_1_Canvas(Canvas canvas) {
+        this.addCommands(canvas);
+    }
 }
 

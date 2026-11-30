@@ -92,7 +92,7 @@ public class TsUtil : JObject {
     
 
     public virtual ClassLoader getClassClassLoader(JObject anyType) {
-        return JObject.className(anyType).getClassLoader();
+        return ClassLoader.getSystemClassLoader();
     }
     
 
@@ -117,6 +117,10 @@ public class TsUtil : JObject {
         } else {
             return false;
         }
+    }
+
+    public bool isItemListener_1_Displayable(Displayable owner) {
+        return this.isItemListener(owner);
     }
     
 

@@ -23,6 +23,10 @@ public class Special2GameInputInterfaceProcessor : SpecialGameInputInterfaceProc
     public Special2GameInputInterfaceProcessor(SpecialGameInputInterface collidableDestroyableDamageableLayer) {
         base(collidableDestroyableDamageableLayer);
     }
+
+    public Special2GameInputInterfaceProcessor.with1(SpecialGameInputInterface collidableDestroyableDamageableLayer) {
+        this(collidableDestroyableDamageableLayer);
+    }
     
 
     public override void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) {

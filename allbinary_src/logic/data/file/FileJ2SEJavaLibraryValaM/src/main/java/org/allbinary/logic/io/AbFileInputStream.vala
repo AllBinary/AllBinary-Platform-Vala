@@ -26,6 +26,10 @@ public class AbFileInputStream : FileInputStream {
     public AbFileInputStream(string name) {
         base(name);
     }
+
+    public AbFileInputStream.with1(string name) {
+        this(name);
+    }
     
 
     public static AbFileInputStream createFromAbFile(AbFile file) {

@@ -36,7 +36,7 @@ public class DiveAndDirectionalTrackingAIFactory : JObject, ArtificialIntelligen
             visitorCanBeNull = ThrustAIVisitorFactory.getInstance();
         }
         ABHashtable hashtable2 = new BasicProbabilityAIDataFactory().getInstance();
-        hashtable2.put(BasicAI.AI_VISITOR, LastKeyAIVisitorFactory.getInstance());
+        hashtable2.put(JBox.of(BasicAI.AI_VISITOR), JBox.of(LastKeyAIVisitorFactory.getInstance()));
         ArtificialIntelligenceInterface artificialIntelligenceInterface = new BasicRandomAIFactory().getInstance3(hashtable2, ownerLayerInterface, gameInput);
         return new DiveAndDirectionalTrackingAI(ownerLayerInterface, artificialIntelligenceInterface, gameInput, ((Visitor) visitorCanBeNull));
     }

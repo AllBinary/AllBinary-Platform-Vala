@@ -43,6 +43,10 @@ public class ImageArrayAnimation : IndexedAnimation {
         this.initFieldsImageArrayAnimation();
         this.setImageArray(imageArray);
     }
+
+    public ImageArrayAnimation.with2(Image[] imageArray, AnimationBehavior animationBehavior) {
+        this(imageArray, animationBehavior);
+    }
     
 
     public override int32 getAnimationSize() {

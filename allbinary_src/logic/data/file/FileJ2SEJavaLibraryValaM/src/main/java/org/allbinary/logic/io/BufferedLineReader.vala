@@ -33,6 +33,10 @@ public class BufferedLineReader : JObject {
         this.initFieldsBufferedLineReader();
         this.tmpIn = new BufferedReader(new FileReader(AbFileNativeUtil.@get(file)));
     }
+
+    public BufferedLineReader.with1(AbFile file) {
+        this(file);
+    }
     
 
     public virtual void readUpToLines(int64 readAheadIndex) {

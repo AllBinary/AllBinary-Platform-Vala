@@ -36,6 +36,10 @@ public class LayerManager : JObject {
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.layerManagerLogging = layerManagerLogging;
     }
+
+    public LayerManager.with1(LayerManagerLoggingBase layerManagerLogging) {
+        this(layerManagerLogging);
+    }
     
 
     public virtual bool contains(AllBinaryLayer layerInterface) {

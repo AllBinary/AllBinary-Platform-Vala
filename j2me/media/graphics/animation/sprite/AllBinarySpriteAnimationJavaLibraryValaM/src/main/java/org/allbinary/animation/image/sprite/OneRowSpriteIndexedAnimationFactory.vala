@@ -60,6 +60,10 @@ public class OneRowSpriteIndexedAnimationFactory : BaseImageAnimationFactory {
         base(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
         this.initFieldsOneRowSpriteIndexedAnimationFactory();
     }
+
+    public OneRowSpriteIndexedAnimationFactory.with7(Image image, int32[] sequenceArray, int32 width, int32 height, int32 dx, int32 dy, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
+    }
     
 
     public virtual void init(int32 dx, int32 dy) {

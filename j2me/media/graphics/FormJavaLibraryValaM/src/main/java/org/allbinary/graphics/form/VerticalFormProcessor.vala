@@ -30,6 +30,10 @@ public class VerticalFormProcessor : Processor {
         this.initFieldsVerticalFormProcessor();
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm;
     }
+
+    public VerticalFormProcessor.with1(ScrollCurrentSelectionForm scrollCurrentSelectionForm) {
+        this(scrollCurrentSelectionForm);
+    }
     
 
     public override void process() {

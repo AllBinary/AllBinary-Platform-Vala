@@ -24,5 +24,9 @@ public class AbFileLocalInputStream : AbFileInputStream {
     public AbFileLocalInputStream(AbFile file) {
         base(AbFileNativeUtil.@get(file).getPath());
     }
+
+    public AbFileLocalInputStream.with1(AbFile file) {
+        this(file);
+    }
 }
 

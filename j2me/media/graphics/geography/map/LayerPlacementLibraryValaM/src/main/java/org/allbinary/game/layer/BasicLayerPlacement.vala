@@ -35,6 +35,10 @@ public class BasicLayerPlacement : JObject {
         this.width = width;
         this.height = height;
     }
+
+    public BasicLayerPlacement.with3(LayerPlacementType layerType, int32 width, int32 height) {
+        this(layerType, width, height);
+    }
     
 
     public virtual int32 getWidth() {

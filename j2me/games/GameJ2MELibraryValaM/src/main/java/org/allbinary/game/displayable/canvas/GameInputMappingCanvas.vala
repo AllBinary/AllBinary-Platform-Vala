@@ -43,7 +43,7 @@ public class GameInputMappingCanvas : GameCommandCanvas, InputMappingInterface {
     public static Command staticGet_DISPLAY() {
         if (!GameInputMappingCanvas.staticSet_DISPLAY) {
             GameInputMappingCanvas.staticSet_DISPLAY = true;
-            GameInputMappingCanvas.DISPLAY = new Command("Controls", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
+            GameInputMappingCanvas.DISPLAY = new Command.with4("Controls", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
         }
         return GameInputMappingCanvas.DISPLAY;
     }
@@ -52,7 +52,7 @@ public class GameInputMappingCanvas : GameCommandCanvas, InputMappingInterface {
     public static Command staticGet_DEFAULT() {
         if (!GameInputMappingCanvas.staticSet_DEFAULT) {
             GameInputMappingCanvas.staticSet_DEFAULT = true;
-            GameInputMappingCanvas.DEFAULT = new Command("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
+            GameInputMappingCanvas.DEFAULT = new Command.with4("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
         }
         return GameInputMappingCanvas.DEFAULT;
     }
@@ -92,6 +92,10 @@ public class GameInputMappingCanvas : GameCommandCanvas, InputMappingInterface {
         this.inputMapping = PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance();
         this.paintable = new ProcessPaintable();
         this.colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance2(allBinaryGameLayerManager.getBackgroundBasicColor(), false);
+    }
+
+    public GameInputMappingCanvas.with4(AbeClientInformationInterface abeClientInformation, CommandListener commandListener, AllBinaryGameLayerManager allBinaryGameLayerManager, HelpPaintable helpPaintable) {
+        this(abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable);
     }
     
 
@@ -171,9 +175,9 @@ public class GameInputMappingCanvas : GameCommandCanvas, InputMappingInterface {
     private void gameActionCrud(GameKey gameKey, Input input) {
         StringMaker stringBuffer = new StringMaker();
         stringBuffer.append("Start GameKey: ");
-        stringBuffer.append(this.stringUtil.toString1(this.selectedGameKey));
+        stringBuffer.append(this.stringUtil.toString1(JBox.of(this.selectedGameKey)));
         stringBuffer.append(" Input: ");
-        stringBuffer.append(this.stringUtil.toString1(this.selectedInput));
+        stringBuffer.append(this.stringUtil.toString1(JBox.of(this.selectedInput)));
         this.logUtil.putF(stringBuffer.toString(), this, "gameActionCrud");
         if (this.selectedInput == this.NONE) {
             BasicArrayList list = this.inputMapping.getInputMapping().getMappedInput(this.selectedGameKey);
@@ -201,9 +205,9 @@ public class GameInputMappingCanvas : GameCommandCanvas, InputMappingInterface {
         if (!isInputAlreadyMapped && !this.inputMapping.isSystemInput(input)) {
             StringMaker stringBuffer = new StringMaker();
             stringBuffer.append("Add Key Mapping : GameKey: ");
-            stringBuffer.append(this.stringUtil.toString1(this.selectedGameKey));
+            stringBuffer.append(this.stringUtil.toString1(JBox.of(this.selectedGameKey)));
             stringBuffer.append(" Input: ");
-            stringBuffer.append(this.stringUtil.toString1(this.selectedInput));
+            stringBuffer.append(this.stringUtil.toString1(JBox.of(this.selectedInput)));
             this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
             this.inputMapping.getInputMapping().add(this.selectedGameKey, input);
             this.selectedInput = input;
@@ -222,9 +226,9 @@ public class GameInputMappingCanvas : GameCommandCanvas, InputMappingInterface {
             StringMaker stringBuffer = new StringMaker();
             stringBuffer.append("Start GameKey: ");
             stringBuffer.append("Remove Key Mapping: GameKey: ");
-            stringBuffer.append(this.stringUtil.toString1(this.selectedGameKey));
+            stringBuffer.append(this.stringUtil.toString1(JBox.of(this.selectedGameKey)));
             stringBuffer.append(" Input: ");
-            stringBuffer.append(this.stringUtil.toString1(this.selectedInput));
+            stringBuffer.append(this.stringUtil.toString1(JBox.of(this.selectedInput)));
             this.logUtil.putF(stringBuffer.toString(), this, METHOD_NAME);
             this.inputMapping.getInputMapping().remove(this.selectedGameKey, this.selectedInput);
             this.selectedInput = this.NONE;

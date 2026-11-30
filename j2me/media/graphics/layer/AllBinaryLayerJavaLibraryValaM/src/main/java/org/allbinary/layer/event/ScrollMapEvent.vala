@@ -31,6 +31,10 @@ public class ScrollMapEvent : AllBinaryEventObject {
         base(anyType);
         this.initFieldsScrollMapEvent();
     }
+
+    public ScrollMapEvent.with1(JObject anyType) {
+        this(anyType);
+    }
     
 
     public virtual void setDx(int32 dx) {

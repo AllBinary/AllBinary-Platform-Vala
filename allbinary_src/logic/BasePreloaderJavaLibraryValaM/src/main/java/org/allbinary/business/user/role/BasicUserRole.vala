@@ -36,6 +36,10 @@ public class BasicUserRole : JObject, Serializable {
     public BasicUserRole(string aRole, int32 a_int_RoleId, int64 aSessionTimeout, int64 aSessionInactivityTimeout) {
         this.with5(aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout);
     }
+
+    public BasicUserRole.with4(string aRole, int32 a_int_RoleId, int64 aSessionTimeout, int64 aSessionInactivityTimeout) {
+        this(aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout);
+    }
     
 
     public BasicUserRole.with5(string aRole, string aDisplayValue, int32 a_int_RoleId, int64 aSessionTimeout, int64 aSessionInactivityTimeout) {

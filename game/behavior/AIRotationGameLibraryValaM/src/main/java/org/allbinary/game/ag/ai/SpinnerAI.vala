@@ -36,6 +36,10 @@ public class SpinnerAI : BasicAI {
         this.initFieldsSpinnerAI();
         this.direction = direction;
     }
+
+    public SpinnerAI.with3(int32[] direction, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(direction, ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

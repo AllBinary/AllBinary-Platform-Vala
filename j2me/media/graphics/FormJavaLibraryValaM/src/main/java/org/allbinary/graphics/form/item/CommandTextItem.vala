@@ -31,6 +31,10 @@ public class CommandTextItem : ABTextItem {
         this.initFieldsCommandTextItem();
         this.command = command;
     }
+
+    public CommandTextItem.with5(Command command, int32 layout, string altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(command, layout, altText, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public override bool isFocusable() {

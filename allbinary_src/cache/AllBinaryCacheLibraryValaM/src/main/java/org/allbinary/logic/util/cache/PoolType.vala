@@ -29,6 +29,10 @@ public class PoolType : JObject {
         this.initFieldsPoolType();
         this.cacheType = cacheType;
     }
+
+    public PoolType.with1(CacheType cacheType) {
+        this(cacheType);
+    }
     
 
     public virtual CacheType getCacheType() {

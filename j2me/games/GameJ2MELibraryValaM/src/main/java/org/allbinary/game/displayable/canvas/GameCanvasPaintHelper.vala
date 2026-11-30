@@ -31,6 +31,10 @@ public class GameCanvasPaintHelper : ProcessPaintable {
         this.initFieldsGameCanvasPaintHelper();
         this.gameCanvas = gameCanvas;
     }
+
+    public GameCanvasPaintHelper.with1(AllBinaryGameCanvas gameCanvas) {
+        this(gameCanvas);
+    }
     
 
     public override void process() {

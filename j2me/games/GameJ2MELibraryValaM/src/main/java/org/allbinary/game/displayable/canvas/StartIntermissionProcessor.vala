@@ -38,6 +38,10 @@ public class StartIntermissionProcessor : Processor {
         this.initFieldsStartIntermissionProcessor();
         this.gameCanvas = gameCanvas;
     }
+
+    public StartIntermissionProcessor.with1(AllBinaryGameCanvas gameCanvas) {
+        this(gameCanvas);
+    }
     
 
     public override void process() {

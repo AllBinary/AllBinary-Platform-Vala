@@ -57,6 +57,10 @@ public class WeakCrypt : JObject {
             this.abCrypt.init(WeakCrypt.staticGet_keys()[key]);
         } /* catch (Exception e): a thrown Java exception stops the program */
     }
+
+    public WeakCrypt.with1(int32 key) {
+        this(key);
+    }
     
 
     public virtual string encrypt(string value) {
@@ -70,7 +74,7 @@ public class WeakCrypt : JObject {
     public virtual string decrypt(string value) {
         {
             int8[] decrypted = this.abCrypt.decrypt(DatabaseEncoder.decode(value));
-            return decrypted;
+            return JString.fromBytes(decrypted, 0, (decrypted).length);
         } /* catch (Exception e): a thrown Java exception stops the program */
     }
 }

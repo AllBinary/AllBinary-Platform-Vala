@@ -31,6 +31,10 @@ public class ProgressPaintable : Paintable {
         this.initFieldsProgressPaintable();
         this.progressCanvas = progressCanvas;
     }
+
+    public ProgressPaintable.with1(ProgressCanvas progressCanvas) {
+        this(progressCanvas);
+    }
     
 
     public override void paint(Graphics graphics) {

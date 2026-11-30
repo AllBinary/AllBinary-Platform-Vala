@@ -23,6 +23,10 @@ public class ColorLessVectorAnimation : VectorAnimation {
     public ColorLessVectorAnimation(int32[,,] currentPoints, AnimationBehavior animationBehavior) {
         base(currentPoints, BasicColorFactory.getInstance().WHITE, animationBehavior);
     }
+
+    public ColorLessVectorAnimation.with2(int32[,,] currentPoints, AnimationBehavior animationBehavior) {
+        this(currentPoints, animationBehavior);
+    }
     
 
     public override void paintXY(Graphics graphics, int32 x, int32 y) {

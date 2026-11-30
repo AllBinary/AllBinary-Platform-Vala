@@ -21,5 +21,9 @@ public class LicenseLoadingType : JObject {
     public LicenseLoadingType(string name) {
         base();
     }
+
+    public LicenseLoadingType.with1(string name) {
+        this(name);
+    }
 }
 

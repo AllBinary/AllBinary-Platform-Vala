@@ -30,7 +30,7 @@
 // import org.allbinary.util.ABHashtable
 
 public class HorizontalScreenPatrolAI : BasicAI {
-    public static int32?? SOUND;
+    public static int32? SOUND;
     private static bool staticSet_SOUND = false;
     public static int32? staticGet_SOUND() {
         if (!HorizontalScreenPatrolAI.staticSet_SOUND) {
@@ -64,10 +64,14 @@ public class HorizontalScreenPatrolAI : BasicAI {
     public HorizontalScreenPatrolAI(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
         base(ownerLayerInterface, gameInput);
         this.initFieldsHorizontalScreenPatrolAI();
-        this.sound = ((Sound) hashtable.@get(HorizontalScreenPatrolAI.staticGet_SOUND()));
+        this.sound = ((Sound) hashtable.@get(JBox.of(HorizontalScreenPatrolAI.staticGet_SOUND())));
         if (this.sound == null) {
             JSystem.fatal(new JException("Exception", "No Sound Provided!!"));
         }
+    }
+
+    public HorizontalScreenPatrolAI.with3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(hashtable, ownerLayerInterface, gameInput);
     }
     
 

@@ -26,6 +26,10 @@ public class ScrollOverAtEndAI : BasicAI {
     public ScrollOverAtEndAI(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
         base(ownerLayerInterface, gameInput);
     }
+
+    public ScrollOverAtEndAI.with2(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

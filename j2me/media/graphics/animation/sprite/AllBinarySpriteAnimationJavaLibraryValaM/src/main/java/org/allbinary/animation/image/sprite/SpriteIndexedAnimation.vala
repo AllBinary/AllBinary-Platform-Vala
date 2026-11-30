@@ -49,6 +49,10 @@ public class SpriteIndexedAnimation : IndexedAnimation, ColorCompositeInterface,
             JSystem.fatal(new JException("Exception", new StringMaker().append(CommonLabels.getInstance().TOTAL_LABEL).appendint(this.getSize()).append("!=").appendint(this.basicColorArray.length).toString()));
         }
     }
+
+    public SpriteIndexedAnimation.with4(Sprite sprite, Image image, BasicColor[] basicColorArray, AnimationBehavior animationBehavior) {
+        this(sprite, image, basicColorArray, animationBehavior);
+    }
     
 
     public override int32 getAnimationSize() {
@@ -145,7 +149,7 @@ public class SpriteIndexedAnimation : IndexedAnimation, ColorCompositeInterface,
     }
     
 
-    public virtual void finalize() {
+    public virtual void jfinalize() {
     }
 }
 

@@ -43,6 +43,10 @@ public class IndependentVectorExplosionRotationAnimationFactory : JObject, Proce
         this.vectorAnimationFactoryInterface = vectorAnimationFactoryInterface;
         this.init();
     }
+
+    public IndependentVectorExplosionRotationAnimationFactory.with3(VectorInfo vectorInfo, BasicColor basicColor, VectorAnimationFactoryInterface vectorAnimationFactoryInterface) {
+        this(vectorInfo, basicColor, vectorAnimationFactoryInterface);
+    }
     
 
     public virtual void init() {
@@ -56,7 +60,7 @@ public class IndependentVectorExplosionRotationAnimationFactory : JObject, Proce
             IndexedAnimation rotationAnimationInterface = ((IndexedAnimation) animationInterface);
             frame = rotationAnimationInterface.getFrame();
         }
-        int32[,,] points = this.vectorExplosionGenerator.getInstance3(this.framePoints[frame], 6, this.vectorExplosionGenerator.ROTATION);
+        int32[,,] points = this.vectorExplosionGenerator.getInstance3(JArrays.slice3Int32(this.framePoints, frame), 6, this.vectorExplosionGenerator.ROTATION);
         return this.vectorAnimationFactoryInterface.getInstance2(points, this.basicColor);
     }
 }

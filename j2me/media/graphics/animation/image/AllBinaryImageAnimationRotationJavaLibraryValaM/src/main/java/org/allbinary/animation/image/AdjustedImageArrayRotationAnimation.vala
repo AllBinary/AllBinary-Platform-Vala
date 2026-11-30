@@ -37,7 +37,7 @@ public class AdjustedImageArrayRotationAnimation : ImageArrayRotationAnimation {
     }
     
 
-    public static AdjustedImageArrayRotationAnimation createAnimation(Image[] imageArray, AngleInfo angleInfo, int32 totalAngle, AnimationBehavior animationBehavior) {
+    public new static AdjustedImageArrayRotationAnimation createAnimation(Image[] imageArray, AngleInfo angleInfo, int32 totalAngle, AnimationBehavior animationBehavior) {
         return new AdjustedImageArrayRotationAnimation(imageArray, angleInfo, totalAngle, -(imageArray[0].getWidth() >> 2), -(imageArray[0].getHeight() >> 2), animationBehavior);
     }
     
@@ -46,6 +46,10 @@ public class AdjustedImageArrayRotationAnimation : ImageArrayRotationAnimation {
         base(imageArray, angleInfo, totalAngle, animationBehavior);
         this.initFieldsAdjustedImageArrayRotationAnimation();
         this.init(dx, dy);
+    }
+
+    public AdjustedImageArrayRotationAnimation.with6(Image[] imageArray, AngleInfo angleInfo, int32 totalAngle, int32 dx, int32 dy, AnimationBehavior animationBehavior) {
+        this(imageArray, angleInfo, totalAngle, dx, dy, animationBehavior);
     }
     
 

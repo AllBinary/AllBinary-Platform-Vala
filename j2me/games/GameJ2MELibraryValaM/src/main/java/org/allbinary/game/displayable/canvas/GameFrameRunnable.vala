@@ -40,6 +40,10 @@ public class GameFrameRunnable : GameRunnable {
         this.initFieldsGameFrameRunnable();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
     }
+
+    public GameFrameRunnable.with1(AllBinaryGameCanvas allBinaryGameCanvas) {
+        this(allBinaryGameCanvas);
+    }
     
 
     public override void run() {

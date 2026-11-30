@@ -73,6 +73,10 @@ public class BaseGameInitialization : JObject, GameInitializationInterface {
         this.resourceInitializationArray = resourceInitializationArray;
         this.portion = portion;
     }
+
+    public BaseGameInitialization.with2(ResourceInitialization[] resourceInitializationArray, int32 portion) {
+        this(resourceInitializationArray, portion);
+    }
     
 
     public virtual void initKey(int32 portion) {

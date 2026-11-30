@@ -14,11 +14,11 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.graphics
-// import org.allbinary.graph.V
+// import org.allbinary.graph.GraphV
 // import org.allbinary.logic.string.StringMaker
 // import org.allbinary.string.CommonSeps
 
-public class CellPosition : V {
+public class CellPosition : GraphV {
     private int32 id;
     private int32 column;
     private int32 row;
@@ -37,6 +37,10 @@ public class CellPosition : V {
         this.column = column;
         this.row = row;
         this.id = (row * columns) + column;
+    }
+
+    public CellPosition.with4(int32 column, int32 row, int32 columns, int32 rows) {
+        this(column, row, columns, rows);
     }
     
 

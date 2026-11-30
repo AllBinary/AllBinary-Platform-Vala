@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration.feature
 // import javax.microedition.lcdui.ChoiceGroup
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import javax.microedition.lcdui.ItemStateListener
 // import org.allbinary.game.configuration.GameConfigurationGauge
 // import org.allbinary.game.configuration.GameConfigurationUtil
@@ -61,6 +61,10 @@ public class GameFeatureItemStateListener : JObject, ItemStateListener {
         GameFeatureItemStateListener.add(gameFeatureFactory.SOUND);
         GameFeatureItemStateListener.add(gameFeatureFactory.TICKABLE_LAYER_PROCESSOR);
     }
+
+    public GameFeatureItemStateListener.with1(GameOptionsForm gameOptionsForm) {
+        this(gameOptionsForm);
+    }
     
 
     public static void add(GameFeature gameFeature) {
@@ -70,7 +74,7 @@ public class GameFeatureItemStateListener : JObject, ItemStateListener {
     }
     
 
-    public virtual void itemStateChanged(Item item) {
+    public virtual void itemStateChanged(LcduiItem item) {
         {
             string itemLabel = item.getLabel();
             this.logUtil.putF(new StringMaker().append(CommonLabels.getInstance().ITEM_LABEL).append(itemLabel).toString(), this, "itemStateChanged");

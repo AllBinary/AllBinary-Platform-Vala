@@ -22,6 +22,10 @@ public class ABCustomForm : CustomScreen {
         base();
         this.initFieldsABCustomForm();
     }
+
+    public ABCustomForm.with4(string title, ABCustomItem[] items, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(title, items, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual ABCustomItem[] getAllitems() {

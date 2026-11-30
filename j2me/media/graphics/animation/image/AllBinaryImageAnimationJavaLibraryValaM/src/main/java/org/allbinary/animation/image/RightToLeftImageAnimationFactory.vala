@@ -25,6 +25,10 @@ public class RightToLeftImageAnimationFactory : BaseImageAnimationFactory {
     public RightToLeftImageAnimationFactory(Image image, int32 dx, int32 dy, AnimationBehaviorFactory animationBehaviorFactory) {
         base(image, PrimitiveIntUtil.getArrayInstance(), image.getWidth(), image.getHeight(), dx, dy, animationBehaviorFactory);
     }
+
+    public RightToLeftImageAnimationFactory.with4(Image image, int32 dx, int32 dy, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, dx, dy, animationBehaviorFactory);
+    }
     
 
     public override Animation getInstance1(int32 instanceId) {

@@ -59,6 +59,10 @@ public class SpriteIndexedAnimationFactory : BaseImageAnimationFactory, Procedur
         this.initFieldsSpriteIndexedAnimationFactory();
         this.basicColorArray = basicColorArray;
     }
+
+    public SpriteIndexedAnimationFactory.with8(Image image, BasicColor[] basicColorArray, int32[] sequenceArray, int32 width, int32 height, int32 dx, int32 dy, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, basicColorArray, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
+    }
     
 
     private void initHWH() {

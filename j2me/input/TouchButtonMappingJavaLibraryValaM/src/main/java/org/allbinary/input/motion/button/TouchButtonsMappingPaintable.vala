@@ -42,6 +42,10 @@ public class TouchButtonsMappingPaintable : Paintable {
         this.foregroundColor = basicColor.intValue();
         this.init();
     }
+
+    public TouchButtonsMappingPaintable.with1(BasicColor basicColor) {
+        this(basicColor);
+    }
     
 
     private void init() {

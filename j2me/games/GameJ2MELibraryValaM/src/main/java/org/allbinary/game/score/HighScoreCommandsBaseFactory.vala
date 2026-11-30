@@ -34,6 +34,10 @@ public class HighScoreCommandsBaseFactory : JObject {
         this.initFieldsHighScoreCommandsBaseFactory();
         this.HIGH_SCORE_COMMANDS = HIGH_SCORE_COMMANDS;
     }
+
+    public HighScoreCommandsBaseFactory.with1(Command[] HIGH_SCORE_COMMANDS) {
+        this(HIGH_SCORE_COMMANDS);
+    }
     
 
     public virtual bool isHighScoreCommand(Command command) {

@@ -53,7 +53,7 @@ public class VectorMirrorGenerator : JObject {
     }
     
 
-    public virtual int32[,,] getInstance2(int32[,,] points, int32 width) {
+    public virtual int32[,,] getInstance_2_intAAAint(int32[,,] points, int32 width) {
         {
             PointFactory pointFactory = PointFactory.getInstance();
             BasicArrayList pointBasicArrayList = null;
@@ -62,16 +62,16 @@ public class VectorMirrorGenerator : JObject {
             int32 size = points.length[0];
             BasicArrayList pointsBasicArrayList = new BasicArrayListS(size);
             for (int32 frame = 0; frame < size; frame++) {
-                nextPoints = points[frame];
+                nextPoints = JArrays.slice3Int32(points, frame);
                 size2 = nextPoints.length[0];
                 pointBasicArrayList = new BasicArrayListS(size2);
                 for (int32 index = 0; index < size2; index++) {
-                    pointBasicArrayList.add(pointFactory.createXY(nextPoints[index, 0], nextPoints[index, 1]));
+                    pointBasicArrayList.add(JBox.of(pointFactory.createXY(nextPoints[index, 0], nextPoints[index, 1])));
                 }
                 pointsBasicArrayList.add(pointBasicArrayList);
             }
             for (int32 index = 0; index < points.length[0]; index++) {
-                pointsBasicArrayList.add(this.getInstance2(((BasicArrayList) pointsBasicArrayList.objectArray[index]), width));
+                pointsBasicArrayList.add(JBox.of(this.getInstance_2_BasicArrayListint(((BasicArrayList) pointsBasicArrayList.objectArray[index]), width)));
             }
             int32[,,] newPoints = this.vectorAnimationUtil.toAnimationArrayFromListOfPointList(pointsBasicArrayList);
             return newPoints;
@@ -79,7 +79,7 @@ public class VectorMirrorGenerator : JObject {
     }
     
 
-    public virtual BasicArrayList getInstance2(BasicArrayList pointBasicArrayList, int32 width) {
+    public virtual BasicArrayList getInstance_2_BasicArrayListint(BasicArrayList pointBasicArrayList, int32 width) {
         BasicGraphicsPipeline graphicsPipe = new BasicGraphicsPipeline(pointBasicArrayList);
         graphicsPipe.createMatrix();
         graphicsPipe.mirror(width);

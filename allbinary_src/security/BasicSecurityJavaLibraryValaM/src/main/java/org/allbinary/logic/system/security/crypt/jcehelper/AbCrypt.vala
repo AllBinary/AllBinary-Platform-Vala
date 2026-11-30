@@ -44,10 +44,14 @@ public class AbCrypt : JObject, CryptInterface {
         this.initFieldsAbCrypt();
         this.algorithm = algorithm;
     }
+
+    public AbCrypt.with1(string algorithm) {
+        this(algorithm);
+    }
     
 
     public virtual void init(string keyAsString) {
-        CommonStrings commonStrings = CommonStrings.getInstance();
+        CommonStrings.getInstance();
         {
             {
                 Security.addProvider(new BouncyCastleProvider());

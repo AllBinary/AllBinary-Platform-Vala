@@ -73,7 +73,7 @@ public class BasicArrayListUtil : JObject {
         for (int32 index = 0; index <= size; index++) {
             secondSwapIndex = lastMinusOneIndex - index;
             temp = list.removeAt(index);
-            list.addAt(index, list.removeAt(secondSwapIndex));
+            list.addAt(index, JBox.of(list.removeAt(secondSwapIndex)));
             list.addAt(secondSwapIndex + 1, temp);
         }
     }
@@ -99,7 +99,7 @@ public class BasicArrayListUtil : JObject {
     }
     
 
-    public static void main(string[] args) {
+    public static void jmain(string[] args) {
         CommonPhoneStrings commonPhoneStrings = CommonPhoneStrings.getInstance();
         BasicArrayList list = new BasicArrayListD();
         list.add(JString.box(commonPhoneStrings.ONE));

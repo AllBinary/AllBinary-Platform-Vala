@@ -48,6 +48,10 @@ public class PlayerComposite : JObject, Controllable, Player {
         this.player = player;
         this.timeElapsedHelper.delay = repeatTime;
     }
+
+    public PlayerComposite.with2(Player player, int32 repeatTime) {
+        this(player, repeatTime);
+    }
     
 
     public virtual void addPlayerListener(PlayerListener playerListener) {

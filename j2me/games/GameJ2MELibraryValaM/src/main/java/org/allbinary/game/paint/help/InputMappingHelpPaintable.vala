@@ -81,6 +81,10 @@ public class InputMappingHelpPaintable : HelpPaintable {
             this.selectedBasicColor = this.basicColorFactory.WHITE;
         }
     }
+
+    public InputMappingHelpPaintable.with3(GameInputMapping[] gameInputMappingArray, BasicColor backgroundBasicColor, BasicColor basicColor) {
+        this(gameInputMappingArray, backgroundBasicColor, basicColor);
+    }
     
 
     public override void updateMeasurement(Graphics graphics) {
@@ -111,9 +115,9 @@ public class InputMappingHelpPaintable : HelpPaintable {
             updateMyFontProperties.keymappingBeginWidthArray[index] = (font.stringWidth(stringMaker.append(updateMyFontProperties.actionStringArray[index]).append(keyMappings).toString()) >> 1);
             updateMyFontProperties.actionStringDeltaXArray[index] = font.stringWidth(actionString);
             size2 = list.size();
-            JArrays.rowInt32(updateMyFontProperties.inputDeltaXArray, index) = new int32[size2];
-            updateMyFontProperties.sepArray[index] = new string[size2];
-            JArrays.rowInt32(updateMyFontProperties.sepWidthArray, index) = new int32[size2];
+            updateMyFontProperties.inputDeltaXArray = JArrays.withRowInt32(updateMyFontProperties.inputDeltaXArray, index, size2);
+            updateMyFontProperties.sepArray = JArrays.withRowString(updateMyFontProperties.sepArray, index, size2);
+            updateMyFontProperties.sepWidthArray = JArrays.withRowInt32(updateMyFontProperties.sepWidthArray, index, size2);
             for (int32 index2 = 0; index2 < size2; index2++) {
                 input = ((Input) list.objectArray[index2]);
                 updateMyFontProperties.inputDeltaXArray[index, index2] = font.stringWidth(input.getName());
@@ -156,7 +160,7 @@ public class InputMappingHelpPaintable : HelpPaintable {
             gameKey = gameInputMapping.getGameKey();
             list = gameKeyMapping.getInputMapping().getMappedInput(gameKey);
             int32 size2 = list.size();
-            inputBasicColorArray[index] = new BasicColor[size2];
+            inputBasicColorArray = (BasicColor[,]) JArrays.withRowObjects((JObject?[,]) inputBasicColorArray, index, size2);
             for (int32 index2 = 0; index2 < size2; index2++) {
                 inputBasicColorArray[index, index2] = this.basicColor;
             }

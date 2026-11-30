@@ -32,5 +32,9 @@ public class NamedAngle : Angle {
         this.initFieldsNamedAngle();
         this.name = name;
     }
+
+    public NamedAngle.with2(int16 angle, string name) {
+        this(angle, name);
+    }
 }
 

@@ -36,7 +36,7 @@ public class AllBinaryGameLayerManager : AllBinaryLayerManager {
         }
         return AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER;
     }
-    public static int32?? ID;
+    public static int32? ID;
     private static bool staticSet_ID = false;
     public static int32? staticGet_ID() {
         if (!AllBinaryGameLayerManager.staticSet_ID) {
@@ -76,6 +76,10 @@ public class AllBinaryGameLayerManager : AllBinaryLayerManager {
         itemColorFactory.INVERT_PAINT = this.backgroundBasicColor.intValue();
         itemColorFactory.PAINT = this.foregroundBasicColor.intValue();
         this.gameInfo = gameInfo;
+    }
+
+    public AllBinaryGameLayerManager.with3(BasicColor backgroundBasicColor, BasicColor foregroundBasicColor, GameInfo gameInfo) {
+        this(backgroundBasicColor, foregroundBasicColor, gameInfo);
     }
     
 

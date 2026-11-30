@@ -29,6 +29,10 @@ public class LayerPlacementType : JObject {
         this.initFieldsLayerPlacementType();
         this.type = type;
     }
+
+    public LayerPlacementType.with1(int32 type) {
+        this(type);
+    }
     
 
     public virtual int32 getType() {

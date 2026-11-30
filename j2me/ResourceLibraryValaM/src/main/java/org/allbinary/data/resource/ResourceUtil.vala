@@ -87,7 +87,7 @@ public class ResourceUtil : JObject {
         CommonSeps commonSeps = CommonSeps.getInstance();
         int32 index = JString.indexOf(resource, commonSeps.COLON);
         string resourcePath = JString.substring(resource, index + startIndex);
-        InputStream inputStream = JObject.className(resource).getResourceAsStream(resourcePath);
+        InputStream inputStream = JClass.getResourceAsStream(resourcePath);
         if (inputStream != null) {
             return inputStream;
         }

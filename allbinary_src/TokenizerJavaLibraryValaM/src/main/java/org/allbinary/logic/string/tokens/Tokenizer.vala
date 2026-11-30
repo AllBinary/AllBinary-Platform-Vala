@@ -40,6 +40,10 @@ public class Tokenizer : JObject {
         }
         this.sep = sep;
     }
+
+    public Tokenizer.with1(string sep) {
+        this(sep);
+    }
     
 
     public virtual void setSep(string sep) {

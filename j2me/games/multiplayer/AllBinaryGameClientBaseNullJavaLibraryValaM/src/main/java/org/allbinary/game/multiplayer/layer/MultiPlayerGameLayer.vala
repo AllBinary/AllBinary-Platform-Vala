@@ -25,6 +25,10 @@ public class MultiPlayerGameLayer : CollidableDestroyableDamageableLayer, MultiP
     public MultiPlayerGameLayer(RemoteInfo remoteInfo, Group[] groupInterface, string name, Rectangle layerInfo, ViewPositionBase viewPosition) {
         base(groupInterface, name, layerInfo, viewPosition);
     }
+
+    public MultiPlayerGameLayer.with5(RemoteInfo remoteInfo, Group[] groupInterface, string name, Rectangle layerInfo, ViewPositionBase viewPosition) {
+        this(remoteInfo, groupInterface, name, layerInfo, viewPosition);
+    }
     
 
     public virtual MultiplayerBehavior getMultiplayerBehavior() {

@@ -28,6 +28,10 @@ public class J2MEGameKey : Input {
             inputFactory.add(id, this);
         }
     }
+
+    public J2MEGameKey.with2(int32 key, string keyName) {
+        this(key, keyName);
+    }
     
 
     public override string toString() {

@@ -36,7 +36,7 @@ public class HighScoreUtil : JObject, HighScoresResultsListener {
     public static Command staticGet_SUBMIT_TEXTBOX_COMMAND() {
         if (!HighScoreUtil.staticSet_SUBMIT_TEXTBOX_COMMAND) {
             HighScoreUtil.staticSet_SUBMIT_TEXTBOX_COMMAND = true;
-            HighScoreUtil.SUBMIT_TEXTBOX_COMMAND = new Command("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+            HighScoreUtil.SUBMIT_TEXTBOX_COMMAND = new Command.with4("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
         }
         return HighScoreUtil.SUBMIT_TEXTBOX_COMMAND;
     }
@@ -74,6 +74,10 @@ public class HighScoreUtil : JObject, HighScoresResultsListener {
         this.abeClientInformation = abeClientInformation;
         this.gameInfo = gameInfo;
     }
+
+    public HighScoreUtil.with7(HighScoresFactoryInterface highScoresFactoryInterface, HighScoresHelperBaseInterface highScoresHelper, AbeClientInformationInterface abeClientInformation, GameInfo gameInfo, CommandListener cmdListener, string name, HighScore highScore) {
+        this(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore);
+    }
     
 
     public virtual void setHighScoresArray(HighScores[] highScoresArray) {
@@ -90,7 +94,7 @@ public class HighScoreUtil : JObject, HighScoresResultsListener {
     
 
     public virtual void saveHighScore() {
-        this.logUtil.putF(new StringMaker().append(this.commonStrings.START).append(StringUtil.getInstance().toString1(this.highScore)).toString(), this, "saveHighScore");
+        this.logUtil.putF(new StringMaker().append(this.commonStrings.START).append(StringUtil.getInstance().toString1(JBox.of(this.highScore))).toString(), this, "saveHighScore");
         int32 size = this.highScoresArray.length;
         if (this.firstTime && size == 0) {
             this.logUtil.putF("Games canvas did not give us any HighScores", this, "saveHighScore");

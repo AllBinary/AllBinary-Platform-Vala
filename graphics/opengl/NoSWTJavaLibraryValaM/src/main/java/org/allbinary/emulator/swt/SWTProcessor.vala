@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.emulator.swt
-// import org.eclipse.swt.widgets.Display
+// import org.eclipse.swt.widgets.EclipseDisplay
 // import org.allbinary.thread.NullRunnable
 
 public class SWTProcessor : JObject {
@@ -45,7 +45,7 @@ public class SWTProcessor : JObject {
     }
     
 
-    public virtual void process(Display display) {
+    public virtual void process(EclipseDisplay display) {
         display.sleep();
     }
 }

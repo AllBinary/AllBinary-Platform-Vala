@@ -113,6 +113,10 @@ public class ScrollSelectionForm : PaintableForm {
         this.halfBorder = (border >> 1);
         this.paintable = formPaintableFactory.getInstanceItemPaintable(this);
     }
+
+    public ScrollSelectionForm.with7(string title, ABCustomItem[] items, ItemPaintableFactory formPaintableFactory, int32 border, int32 adjustedExtraBorder, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public override void init(Rectangle rectangle, FormType formType) {

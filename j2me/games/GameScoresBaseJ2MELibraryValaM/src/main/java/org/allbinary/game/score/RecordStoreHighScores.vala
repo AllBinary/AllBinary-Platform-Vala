@@ -82,6 +82,10 @@ public class RecordStoreHighScores : HighScores {
         this.recordComparatorInterface = recordComparatorInterface;
         this.load();
     }
+
+    public RecordStoreHighScores.with6(AbeClientInformationInterface abeClientInformation, GameInfo gameInfo, string name, string heading, string columnTwoHeading, RecordComparator recordComparatorInterface) {
+        this(abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface);
+    }
     
 
     public static HighScores getInstance6(AbeClientInformationInterface abeClientInformation, GameInfo gameInfo, string highScoreName, string heading, string columnTwoHeading, RecordComparator recordComparatorInterface) {
@@ -102,7 +106,7 @@ public class RecordStoreHighScores : HighScores {
 
     public override void addHighScore(HighScore newHighScore) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             this.logUtil.putF(new StringMaker().append("Adding HighScore: ").appendlong(newHighScore.getScore()).toString(), this, this.commonStrings.ADD);
             if (this.isTooManyHighScores()) {
                 this.logUtil.putF("Removing Lowest Score", this, this.commonStrings.ADD);
@@ -113,7 +117,7 @@ public class RecordStoreHighScores : HighScores {
             recordStore.addRecord(highScoreBytes, 0, highScoreBytes.length);
             this.load();
         } /* catch (RecordStoreException e): a thrown Java exception stops the program */ /* catch (IOException e): a thrown Java exception stops the program */ /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             {
                 if (recordStore != null) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings.ADD);
@@ -126,7 +130,7 @@ public class RecordStoreHighScores : HighScores {
 
     private void removeLowestHighScore() {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             recordStore = RecordStore.openRecordStore(this.getRecordId(this.abeClientInformation), true);
             RecordEnumeration recordEnum = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
             ScoreComparator scoreComparator = (((ScoreComparator) this.recordComparatorInterface));
@@ -153,7 +157,7 @@ public class RecordStoreHighScores : HighScores {
                 recordStore.deleteRecord(bestHighScore.getId());
             }
         } /* catch (RecordStoreException e): a thrown Java exception stops the program */ /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             {
                 if (recordStore != null) {
                     PreLogUtil.put("Closing RecordStore", this, "removeLowestHighScore");
@@ -166,7 +170,7 @@ public class RecordStoreHighScores : HighScores {
 
     private void load() {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             recordStore = RecordStore.openRecordStore(this.getRecordId(this.abeClientInformation), true);
             this.setList(new BasicArrayListD());
             RecordEnumeration recordEnum = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
@@ -198,7 +202,7 @@ public class RecordStoreHighScores : HighScores {
                 }
             }
         } /* catch (RecordStoreNotFoundException e): a thrown Java exception stops the program */ /* catch (RecordStoreException e): a thrown Java exception stops the program */ /* catch (IOException e): a thrown Java exception stops the program */ /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             {
                 if (recordStore != null) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings.LOAD);

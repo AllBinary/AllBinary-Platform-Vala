@@ -31,6 +31,10 @@ public class ImageAnimationFactory : BaseImageAnimationFactory {
     public ImageAnimationFactory(Image image, int32 width, int32 height, int32 dx, int32 dy, AnimationBehaviorFactory animationBehaviorFactory) {
         base(image, PrimitiveIntUtil.getArrayInstance(), width, height, dx, dy, animationBehaviorFactory);
     }
+
+    public ImageAnimationFactory.with6(Image image, int32 width, int32 height, int32 dx, int32 dy, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, width, height, dx, dy, animationBehaviorFactory);
+    }
     
 
     public override Animation getInstance1(int32 instanceId) {

@@ -36,6 +36,10 @@ public class VectorExplosionAnimationFactory : JObject, ProceduralAnimationInter
         this.animationBehaviorFactory = animationBehaviorFactory;
         this.setBasicColorP(basicColor);
     }
+
+    public VectorExplosionAnimationFactory.with2(BasicColor basicColor, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(basicColor, animationBehaviorFactory);
+    }
     
 
     public virtual Animation getInstanceAnimation(Animation animationInterface) {

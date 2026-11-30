@@ -41,6 +41,10 @@ public class CommandRunnable : JObject, Runnable {
         this.commandFormInputProcessor = commandFormInputProcessor;
         this.command = command;
     }
+
+    public CommandRunnable.with2(CommandFormInputProcessor commandFormInputProcessor, Command command) {
+        this(commandFormInputProcessor, command);
+    }
     
 
     public virtual void run() {

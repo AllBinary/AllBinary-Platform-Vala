@@ -31,6 +31,10 @@ public class ViewPositionBase : GPoint {
     public ViewPositionBase(int32 x, int32 y, int32 z) {
         base(x, y, z);
     }
+
+    public ViewPositionBase.with3(int32 x, int32 y, int32 z) {
+        this(x, y, z);
+    }
     
 
     public virtual int32 getX2() {

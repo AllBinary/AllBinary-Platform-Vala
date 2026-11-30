@@ -30,6 +30,10 @@ public class UpdateMyFontProcessor : MyFontProcessor {
         this.initFieldsUpdateMyFontProcessor();
         this.updateMeasurementProcessor = keyValueDrawCharArray;
     }
+
+    public UpdateMyFontProcessor.with1(UpdateMyFontInterface keyValueDrawCharArray) {
+        this(keyValueDrawCharArray);
+    }
     
 
     public override void process(Graphics graphics) {

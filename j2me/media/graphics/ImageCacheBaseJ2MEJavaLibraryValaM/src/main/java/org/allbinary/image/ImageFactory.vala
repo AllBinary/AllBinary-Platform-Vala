@@ -41,7 +41,7 @@ public class ImageFactory : JObject {
     
 
     public virtual Image createImageUrl(string url) {
-        return Image.createImage(url);
+        return Image.createImage_1(url);
     }
     
 

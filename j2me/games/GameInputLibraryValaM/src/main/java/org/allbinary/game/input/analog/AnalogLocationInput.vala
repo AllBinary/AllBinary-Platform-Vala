@@ -34,6 +34,10 @@ public class AnalogLocationInput : JObject {
         this.playerId = playerId;
         this.customGPoint = new CustomGPoint(0, 0, 0);
     }
+
+    public AnalogLocationInput.with1(int32 playerId) {
+        this(playerId);
+    }
     
 
     public virtual int32 getPlayerId() {

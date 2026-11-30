@@ -39,6 +39,10 @@ public class BasicMenuInputProcessor : PlayerGameInput, BaseMotionGestureEventLi
         this.initFieldsBasicMenuInputProcessor();
         this.canvas = gameCanvas;
     }
+
+    public BasicMenuInputProcessor.with3(BasicArrayList gameKeyEventList, int32 playerInputId, Canvas gameCanvas) {
+        this(gameKeyEventList, playerInputId, gameCanvas);
+    }
     
 
     public virtual void onMotionGestureEvent(MotionGestureEvent motionGestureEvent) {
@@ -49,10 +53,6 @@ public class BasicMenuInputProcessor : PlayerGameInput, BaseMotionGestureEventLi
     public virtual void onScrolledMotionGestureEvent(MotionGestureEvent motionGestureEvent) {
     }
     
-
-    private void setCanvas(MyCanvas canvas) {
-        this.canvas = canvas;
-    }
     
 
     public virtual MyCanvas getCanvas() {

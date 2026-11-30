@@ -25,10 +25,14 @@ public class ImageArrayRotationAnimationCacheable : AdjustedImageArrayRotationAn
     public ImageArrayRotationAnimationCacheable(JObject anyType, AnimationBehavior animationBehavior) {
         base((((ImageArrayRotationAnimationInfo) anyType)).getImageArray(), (((ImageArrayRotationAnimationInfo) anyType)).getAngleInfoP(), (((ImageArrayRotationAnimationInfo) anyType)).getTotalAngle(), (((ImageArrayRotationAnimationInfo) anyType)).getDx(), (((ImageArrayRotationAnimationInfo) anyType)).getDy(), animationBehavior);
     }
+
+    public ImageArrayRotationAnimationCacheable.with2(JObject anyType, AnimationBehavior animationBehavior) {
+        this(anyType, animationBehavior);
+    }
     
 
     public virtual JObject getKey() {
-        return NullUtil.getInstance().NULL_OBJECT;
+        return JBox.of(NullUtil.getInstance().NULL_OBJECT);
     }
     
 

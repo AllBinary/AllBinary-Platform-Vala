@@ -62,6 +62,10 @@ public class ClientInformation : JObject, AbeClientInformationInterface {
         this.shortName = new StringMaker().append(shortName).append(CommonSeps.getInstance().UNDERSCORE).append(version).toString();
         this.init();
     }
+
+    public ClientInformation.with4(string name, string version, string specialName, string shortName) {
+        this(name, version, specialName, shortName);
+    }
     
 
     public virtual void init() {
@@ -115,10 +119,10 @@ public class ClientInformation : JObject, AbeClientInformationInterface {
         clientInfoHashtable.put(JString.box(abeClientInformationData.NAME), JString.box(this.name));
         clientInfoHashtable.put(JString.box(abeClientInformationData.VERSION), JString.box(this.version));
         clientInfoHashtable.put(JString.box(abeClientInformationData.SPECIALNAME), JString.box(this.specialName));
-        clientInfoHashtable.put(JString.box(abeClientInformationData.LICENSEID), this.getLicenseId());
+        clientInfoHashtable.put(JString.box(abeClientInformationData.LICENSEID), JBox.of(this.getLicenseId()));
         clientInfoHashtable.put(JString.box(abeClientInformationData.OSNAME), JString.box(genericOperatingSystem.getName()));
         clientInfoHashtable.put(JString.box(abeClientInformationData.OSARCH), JString.box(genericOperatingSystem.getArch()));
-        clientInfoHashtable.put(JString.box(abeClientInformationData.OSVERSION), genericOperatingSystem.getVersion());
+        clientInfoHashtable.put(JString.box(abeClientInformationData.OSVERSION), JBox.of(genericOperatingSystem.getVersion()));
         clientInfoHashtable.put(JString.box(abeClientInformationData.OS), JString.box(genericOperatingSystem.toString()));
         HardwareInterface hardwareInterface = SystemHardwareFactory.getInstance().getInstance1(genericOperatingSystem);
         string hardwareString = hardwareInterface.toString();

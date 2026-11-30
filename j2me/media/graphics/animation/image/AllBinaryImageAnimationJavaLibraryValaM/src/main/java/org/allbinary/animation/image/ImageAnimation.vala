@@ -38,6 +38,10 @@ public class ImageAnimation : IndexedAnimation {
         this.initFieldsImageAnimation();
         this.image = image;
     }
+
+    public ImageAnimation.with2(Image image, AnimationBehavior animationBehavior) {
+        this(image, animationBehavior);
+    }
     
 
     public override int32 getAnimationSize() {
@@ -91,7 +95,7 @@ public class ImageAnimation : IndexedAnimation {
     }
     
 
-    public virtual void finalize() {
+    public virtual void jfinalize() {
         DisposalUtil.getInstance().disposeImage(this.image);
     }
 }

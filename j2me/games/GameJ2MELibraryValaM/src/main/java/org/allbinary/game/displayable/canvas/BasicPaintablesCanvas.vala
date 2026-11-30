@@ -38,6 +38,10 @@ public class BasicPaintablesCanvas : GameCommandCanvas {
         this.paintableArray = paintableArray;
         this.colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance2(allBinaryGameLayerManager.getBackgroundBasicColor(), false);
     }
+
+    public BasicPaintablesCanvas.with4(CommandListener cmdListener, string name, AllBinaryGameLayerManager allBinaryGameLayerManager, Paintable[] paintableArray) {
+        this(cmdListener, name, allBinaryGameLayerManager, paintableArray);
+    }
     
 
     public override void paint(Graphics graphics) {

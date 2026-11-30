@@ -38,6 +38,10 @@ public class SequenceAI : ArrayAI {
         base(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput);
         this.initFieldsSequenceAI();
     }
+
+    public SequenceAI.with3(ArtificialIntelligenceInterface[] artificialIntelligenceInterfaceArray, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {
@@ -79,7 +83,7 @@ public class SequenceAI : ArrayAI {
         StringMaker stringBuffer = new StringMaker();
         stringBuffer.append(base.toString());
         stringBuffer.append(" Selected AI: ");
-        stringBuffer.append(StringUtil.getInstance().toString1(this.getSelectedArtificialIntelligenceInterface()));
+        stringBuffer.append(StringUtil.getInstance().toString1(JBox.of(this.getSelectedArtificialIntelligenceInterface())));
         return stringBuffer.toString();
     }
 }

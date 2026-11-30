@@ -16,6 +16,10 @@ public class OpenGLBitmap : PlatformBitmapBase {
         this.initFieldsOpenGLBitmap();
         this.bitmap = bitmap;
     }
+
+    public OpenGLBitmap.with1(JObject bitmap) {
+        this(bitmap);
+    }
     
 
     public virtual void getPixels(int32[] pixels, int32 offset, int32 stride, int32 x, int32 y, int32 width, int32 height) {

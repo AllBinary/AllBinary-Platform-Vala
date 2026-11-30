@@ -52,6 +52,10 @@ public class SimpleTextPaintable : Paintable, UpdateMyFontInterface {
         this.text = text;
         this.basicColor = basicColor;
     }
+
+    public SimpleTextPaintable.with2(string text, BasicColor basicColor) {
+        this(text, basicColor);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

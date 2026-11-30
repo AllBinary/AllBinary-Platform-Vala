@@ -58,7 +58,7 @@ public class LogConfigTypeFactory : JObject {
         base();
         this.initFieldsLogConfigTypeFactory();
         LogConfigTypes.LOGGING.add(this.OS);
-        LogConfigTypes.LOGGING.add(this.FACTORYERROR);
+        LogConfigTypes.LOGGING.add(JBox.of(this.FACTORYERROR));
     }
 }
 

@@ -53,6 +53,10 @@ public class HealthIncludingLifeBar : Paintable, HealthListenerInterface {
         this.healthInterface.addListener(this);
         this.onHealthChange();
     }
+
+    public HealthIncludingLifeBar.with5(AllBinaryLayer layerInterface, Life life, Health healthInterface, HealthBarAnimation animationInterface, int32 direction) {
+        this(layerInterface, life, healthInterface, animationInterface, direction);
+    }
     
 
     public virtual void onHealthChange() {

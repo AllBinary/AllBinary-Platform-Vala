@@ -38,6 +38,10 @@ public class ScoreComparator : JObject, RecordComparator {
         this.initFieldsScoreComparator();
         this.isHighestBest = isHighestBest;
     }
+
+    public ScoreComparator.with1(bool isHighestBest) {
+        this(isHighestBest);
+    }
     
 
     public virtual int64 getBestScore() {

@@ -42,6 +42,10 @@ public class PooledThread : Thread {
         this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR);
         this.threadPool = threadPool;
     }
+
+    public PooledThread.with1(ThreadPool threadPool) {
+        this(threadPool);
+    }
     
 
     public override void run() {

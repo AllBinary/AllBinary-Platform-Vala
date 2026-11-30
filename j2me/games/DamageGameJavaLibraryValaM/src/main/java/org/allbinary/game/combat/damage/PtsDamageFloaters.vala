@@ -66,15 +66,19 @@ public class PtsDamageFloaters : DamageFloaters {
         this.layerInterface = layerInterface;
         uint16[] CHAR_ARRAY = CharArrayFactory.getInstance().getZeroCharArray();
         for (int32 index = this.lastDamageString.length[0] - 1; index >= 0; index--) {
-            JArrays.rowUint16(this.lastDamageString, index) = CHAR_ARRAY;
+            this.lastDamageString = JArrays.setRowUint16(this.lastDamageString, index, CHAR_ARRAY);
         }
+    }
+
+    public PtsDamageFloaters.with1(AllBinaryLayer layerInterface) {
+        this(layerInterface);
     }
     
 
     public override void add(int32 damage) {
         int32 index = this.circularIndexUtil.getIndex();
         this.lastDamage[index] = damage;
-        JArrays.rowUint16(this.lastDamageString, index) = this.primitiveLongUtil.getCharArray(this.lastDamage[index]);
+        this.lastDamageString = JArrays.setRowUint16(this.lastDamageString, index, this.primitiveLongUtil.getCharArray(this.lastDamage[index]));
         this.lastDamageStringSizeArray[index] = this.primitiveLongUtil.getCurrentTotalDigits();
         this.circularIndexUtil.next();
     }

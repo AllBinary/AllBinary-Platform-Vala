@@ -64,6 +64,10 @@ public class DirectionalAnalogLocationInputProcessor : AnalogLocationInputProces
             this.rightTriggerGameKeyEvent = GameKeyEventFactory.getInstance().getInstanceForInput(this, this.gameKeyFactory.KEY_NUM5);
         } /* catch (Exception e): a thrown Java exception stops the program */
     }
+
+    public DirectionalAnalogLocationInputProcessor.with1(GameInputProcessor[] inputProcessorArray) {
+        this(inputProcessorArray);
+    }
     
 
     public override void process(AllBinaryLayerManager allbinaryLayerManager, AnalogLocationInput analogLocationInput) {

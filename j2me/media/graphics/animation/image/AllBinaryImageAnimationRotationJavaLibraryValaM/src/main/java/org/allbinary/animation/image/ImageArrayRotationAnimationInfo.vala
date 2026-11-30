@@ -43,6 +43,10 @@ public class ImageArrayRotationAnimationInfo : JObject {
         this.dx = dx;
         this.dy = dy;
     }
+
+    public ImageArrayRotationAnimationInfo.with5(Image[] imageArray, int32 angleIncrement, int32 totalAngle, int32 dx, int32 dy) {
+        this(imageArray, angleIncrement, totalAngle, dx, dy);
+    }
     
 
     public virtual void setImageArray(Image[] imageArray) {

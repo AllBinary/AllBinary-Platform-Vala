@@ -39,6 +39,10 @@ public class VectorRotationAnimationInterfaceFactory : JObject, AnimationInterfa
         this.setBasicColorP(basicColor);
         this.animationBehaviorFactory = animationBehaviorFactory;
     }
+
+    public VectorRotationAnimationInterfaceFactory.with3(int32[,,] currentPoints, BasicColor basicColor, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(currentPoints, basicColor, animationBehaviorFactory);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

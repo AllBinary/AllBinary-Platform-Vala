@@ -17,6 +17,10 @@ public class ABCustomImageItem : ABCustomItem {
         base(label, basicColor, basicColor);
         this.initFieldsABCustomImageItem();
     }
+
+    public ABCustomImageItem.with6(string label, Image image, int32 layout, string altText, BasicColor basicColor, int32 yOffset) {
+        this(label, image, layout, altText, basicColor, yOffset);
+    }
     
 
     public virtual Image getImage() {

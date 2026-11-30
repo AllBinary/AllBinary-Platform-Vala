@@ -34,6 +34,10 @@ public class MainGameDemoStatePaintable : Paintable {
         this.ownershipPaintableInterface = ownershipPaintableInterface;
         this.menuPaintableInterface = menuPaintableInterface;
     }
+
+    public MainGameDemoStatePaintable.with2(Paintable ownershipPaintableInterface, Paintable menuPaintableInterface) {
+        this(ownershipPaintableInterface, menuPaintableInterface);
+    }
     
 
     public override void paint(Graphics graphics) {

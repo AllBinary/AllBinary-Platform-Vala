@@ -34,6 +34,10 @@ public class GameInputMapping : JObject {
         this.setName(name);
         this.setGameKey(gameKey);
     }
+
+    public GameInputMapping.with2(string name, GameKey gameKey) {
+        this(name, gameKey);
+    }
     
 
     private void setGameKey(GameKey gameKey) {

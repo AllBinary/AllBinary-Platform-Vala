@@ -42,6 +42,10 @@ public class GameNotificationEvent : AllBinaryEventObject {
         this.setBasicColorP(basicColor);
         this.removeable = permanent;
     }
+
+    public GameNotificationEvent.with5(JObject anyType, string string, int32? seconds, BasicColor basicColor, bool permanent) {
+        this(anyType, string, seconds, basicColor, permanent);
+    }
     
 
     public virtual string getString() {

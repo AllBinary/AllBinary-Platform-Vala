@@ -42,6 +42,10 @@ public class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory : Base
     public TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(string name) {
         base(name, StdUtil.getInstance().createHashtable(), StdUtil.getInstance().createHashtable(), StdUtil.getInstance().createHashtable());
     }
+
+    public TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.with1(string name) {
+        this(name);
+    }
     
 
     public override void init(int32 level) {

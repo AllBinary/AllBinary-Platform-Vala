@@ -24,7 +24,7 @@ public class GameKeyEvent : AllBinaryEventObject {
     public static GameKeyEvent staticGet_NONE() {
         if (!GameKeyEvent.staticSet_NONE) {
             GameKeyEvent.staticSet_NONE = true;
-            GameKeyEvent.NONE = new GameKeyEvent(NullUtil.getInstance().NULL_OBJECT, -1, -1, -1, -1, false);
+            GameKeyEvent.NONE = new GameKeyEvent(JBox.of(NullUtil.getInstance().NULL_OBJECT), -1, -1, -1, -1, false);
         }
         return GameKeyEvent.NONE;
     }
@@ -57,6 +57,10 @@ public class GameKeyEvent : AllBinaryEventObject {
         this.key = key;
         this.setGameActionKey(gameActionKey);
         this.setRepeatEvents(repeated);
+    }
+
+    public GameKeyEvent.with6(JObject anyType, int32 sourceId, int32 originalKey, int32 gameActionKey, int32 key, bool repeated) {
+        this(anyType, sourceId, originalKey, gameActionKey, key, repeated);
     }
     
 

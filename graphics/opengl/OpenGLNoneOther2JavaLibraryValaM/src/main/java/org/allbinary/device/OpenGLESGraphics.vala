@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.device
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 // import javax.microedition.khronos.opengles.GL10
 // import javax.microedition.lcdui.Font
 // import javax.microedition.lcdui.Graphics
@@ -25,11 +25,11 @@ public class OpenGLESGraphics : Graphics, OpenGLSurfaceChangedInterface, Graphic
     }
     
 
-    public virtual void updateGL(GL gl) {
+    public virtual void updateGL(KhronosGL gl) {
     }
     
 
-    public virtual void @set(GL gl) {
+    public virtual void @set(KhronosGL gl) {
     }
     
 

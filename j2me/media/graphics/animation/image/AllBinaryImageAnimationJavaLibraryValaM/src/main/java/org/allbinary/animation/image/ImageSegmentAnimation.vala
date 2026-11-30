@@ -48,6 +48,10 @@ public class ImageSegmentAnimation : ImageAnimation {
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.drawHeight);
         this.sequenceArray = sequenceArray;
     }
+
+    public ImageSegmentAnimation.with3(Image image, int32[] sequenceArray, AnimationBehavior animationBehavior) {
+        this(image, sequenceArray, animationBehavior);
+    }
     
 
     public override void nextFrame() {

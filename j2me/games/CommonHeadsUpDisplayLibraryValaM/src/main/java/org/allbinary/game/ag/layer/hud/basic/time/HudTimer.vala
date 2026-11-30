@@ -50,6 +50,10 @@ public class HudTimer : JObject {
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(maxTime);
         this.maxTime = ((int64) (maxTime));
     }
+
+    public HudTimer.with1(int32 maxTime) {
+        this(maxTime);
+    }
     
 
     public virtual void start() {

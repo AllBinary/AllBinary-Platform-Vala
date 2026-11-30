@@ -30,6 +30,10 @@ public class GameFeatureEvent : AllBinaryEventObject {
         this.initFieldsGameFeatureEvent();
         this.whatChanged = whatChanged;
     }
+
+    public GameFeatureEvent.with2(JObject anyType, string whatChanged) {
+        this(anyType, whatChanged);
+    }
     
 
     public virtual string getWhatChanged() {
@@ -38,7 +42,7 @@ public class GameFeatureEvent : AllBinaryEventObject {
     
 
     public virtual JObject getGameOption() {
-        return this.getSource();
+        return JBox.of(this.getSource());
     }
 }
 

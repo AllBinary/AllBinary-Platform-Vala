@@ -27,6 +27,10 @@ public class LifeLayerCircularStaticPool : AllBinaryLayerCircularPool {
         base();
         base.initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total);
     }
+
+    public LifeLayerCircularStaticPool.with2(AllBinaryLayerFactoryInterface allbinaryLayerFactoryInterface, int32 total) {
+        this(allbinaryLayerFactoryInterface, total);
+    }
     
 
     public virtual void visit(AllBinaryLayer sourceLayerInterface) {

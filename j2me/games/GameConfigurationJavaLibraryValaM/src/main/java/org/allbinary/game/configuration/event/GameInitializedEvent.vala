@@ -33,6 +33,10 @@ public class GameInitializedEvent : AllBinaryEventObject {
         base(anyType);
         this.initFieldsGameInitializedEvent();
     }
+
+    public GameInitializedEvent.with1(JObject anyType) {
+        this(anyType);
+    }
     
 
     public virtual void setLevel(int32 level) {

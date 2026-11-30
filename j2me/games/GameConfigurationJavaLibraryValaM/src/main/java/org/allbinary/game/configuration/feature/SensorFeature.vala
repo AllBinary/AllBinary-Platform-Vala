@@ -21,5 +21,9 @@ public class SensorFeature : Feature {
     public SensorFeature(string name) {
         base(name);
     }
+
+    public SensorFeature.with1(string name) {
+        this(name);
+    }
 }
 

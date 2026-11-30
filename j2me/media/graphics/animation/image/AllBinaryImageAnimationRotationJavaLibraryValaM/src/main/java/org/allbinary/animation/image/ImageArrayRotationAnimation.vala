@@ -38,6 +38,10 @@ public class ImageArrayRotationAnimation : ImageArrayBaseRotationAnimation {
         this.initFieldsImageArrayRotationAnimation();
         this.initImageArray(imageArray, angleInfo, totalAngle);
     }
+
+    public ImageArrayRotationAnimation.with4(Image[] imageArray, AngleInfo angleInfo, int32 totalAngle, AnimationBehavior animationBehavior) {
+        this(imageArray, angleInfo, totalAngle, animationBehavior);
+    }
     
 
     private void initImageArray(Image[] imageArray, AngleInfo angleInfo, int32 totalAngle) {

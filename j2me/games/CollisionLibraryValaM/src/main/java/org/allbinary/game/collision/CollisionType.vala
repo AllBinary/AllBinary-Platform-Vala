@@ -29,6 +29,10 @@ public class CollisionType : JObject {
         this.initFieldsCollisionType();
         this.name = name;
     }
+
+    public CollisionType.with1(string name) {
+        this(name);
+    }
     
 
     public override string toString() {

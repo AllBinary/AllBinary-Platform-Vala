@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.weapon
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 // import javax.microedition.lcdui.Graphics
 // import org.allbinary.animation.Animation
 // import org.allbinary.animation.IndexedAnimation
@@ -75,6 +75,10 @@ public class WeaponLayer : MultiPlayerGameLayer, TickableInterface, NamedInterfa
         this.destroyedAnimationInterface = destroyedAnimationInterface;
         this.movement = movement;
         this.multiPlayerType = multiPlayerType;
+    }
+
+    public WeaponLayer.with8(string name, RemoteInfo remoteInfo, int32 multiPlayerType, Movement movement, Animation animationInterface, Animation destroyedAnimationInterface, Rectangle rectangle, ViewPositionBase viewPosition) {
+        this(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
     }
     
 
@@ -279,7 +283,7 @@ public class WeaponLayer : MultiPlayerGameLayer, TickableInterface, NamedInterfa
     }
     
 
-    public override void @set(GL gl) {
+    public override void @set(KhronosGL gl) {
         this.initAnimationInterface.@set(gl);
     }
 }

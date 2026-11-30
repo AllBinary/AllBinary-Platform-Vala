@@ -40,8 +40,8 @@ public class PointsUtil : JObject {
         int32 size = points.length[0];
         int32[,,] newPoints = new int32[size, 0, 0];
         for (int32 index = 0; index < size; index++) {
-            int32 size2 = points[index].length;
-            newPoints[index] = new int32[size2, 2];
+            int32 size2 = points.length[1];
+            JArrays.unsupportedRowReplacement();
             for (int32 index2 = 0; index2 < size2; index2++) {
                 if (points[index, index2, 0] != 1000) {
                     newPoints[index, index2, 0] = points[index, index2, 0] + x;

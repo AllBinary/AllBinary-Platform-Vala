@@ -66,11 +66,11 @@ public class StreamUtil : JObject {
 
     public virtual int8[] getByteArray(InputStream inputStream, ByteArrayOutputStream outputStream2, int8[] byteArray) {
         ByteArrayOutputStream outputStream = outputStream2;
-        {
+        try {
             this.@get(inputStream, outputStream, byteArray);
             return outputStream.toByteArray();
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             this.close(outputStream);
         }
     }

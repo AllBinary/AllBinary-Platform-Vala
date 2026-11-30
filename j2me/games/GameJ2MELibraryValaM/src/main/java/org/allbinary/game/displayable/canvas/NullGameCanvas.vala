@@ -72,6 +72,10 @@ public class NullGameCanvas : AllBinaryGameCanvas {
         this.initFieldsNullGameCanvas();
         base.setWait(1200);
     }
+
+    public NullGameCanvas.with1(AllBinaryGameLayerManager gameLayerManager) {
+        this(gameLayerManager);
+    }
     
 
     public override bool isGameOver() {

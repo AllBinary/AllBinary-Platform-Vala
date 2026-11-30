@@ -22,6 +22,10 @@ public class XmlRpcClient : JObject, XmlRpcHandler {
         this.initFieldsXmlRpcClient();
         this.url = new URL(url);
     }
+
+    public XmlRpcClient.with1(string url) {
+        this(url);
+    }
     
 
     public virtual URL getURL() {
@@ -34,12 +38,12 @@ public class XmlRpcClient : JObject, XmlRpcHandler {
     
 
     public virtual JObject execute(string method, BasicArrayList @params) {
-        return NullUtil.getInstance().NULL_OBJECT;
+        return JBox.of(NullUtil.getInstance().NULL_OBJECT);
     }
     
 
     public virtual JObject executeWithCrypt(string method, BasicArrayList @params, CryptInterface cryptInterface) {
-        return NullUtil.getInstance().NULL_OBJECT;
+        return JBox.of(NullUtil.getInstance().NULL_OBJECT);
     }
 }
 

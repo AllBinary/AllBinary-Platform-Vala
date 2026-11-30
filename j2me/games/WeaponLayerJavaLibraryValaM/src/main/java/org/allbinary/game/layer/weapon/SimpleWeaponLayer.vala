@@ -35,5 +35,9 @@ public class SimpleWeaponLayer : WeaponLayer {
         base(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
         this.setCollidableInferface(new CollidableWeaponBehavior(true));
     }
+
+    public SimpleWeaponLayer.with8(string name, RemoteInfo remoteInfo, int32 multiPlayerType, Movement movement, Animation animationInterface, Animation destroyedAnimationInterface, Rectangle rectangle, ViewPositionBase viewPosition) {
+        this(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
+    }
 }
 

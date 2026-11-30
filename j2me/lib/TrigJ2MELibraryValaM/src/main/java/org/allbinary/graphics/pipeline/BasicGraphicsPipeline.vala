@@ -37,6 +37,10 @@ public class BasicGraphicsPipeline : JObject {
         this.initFieldsBasicGraphicsPipeline();
         this.pointBasicArrayList = points;
     }
+
+    public BasicGraphicsPipeline.with1(BasicArrayList points) {
+        this(points);
+    }
     
 
     public virtual void setInitMatrix(BasicArrayList points) {
@@ -56,7 +60,7 @@ public class BasicGraphicsPipeline : JObject {
         for (int32 index = 0; index < size; index++) {
             secondPoint = ((GPoint) this.pointBasicArrayList.objectArray[index]);
             if (secondPoint.getX() != 1000) {
-                newBasicArrayList.add(pointFactory.createXY(secondPoint.getX() + x, secondPoint.getY() + y));
+                newBasicArrayList.add(JBox.of(pointFactory.createXY(secondPoint.getX() + x, secondPoint.getY() + y)));
             } else {
                 newBasicArrayList.add(secondPoint);
             }

@@ -83,10 +83,10 @@ public class BasicTouchInputFactory : JObject {
     public virtual void init(InputToGameKeyMapping inputToGameKeyMapping) {
         if (!this.initialized) {
             this.initialized = true;
-            this.list.add(this.UP);
-            this.list.add(this.LEFT);
-            this.list.add(this.RIGHT);
-            this.list.add(this.DOWN);
+            this.list.add(JBox.of(this.UP));
+            this.list.add(JBox.of(this.LEFT));
+            this.list.add(JBox.of(this.RIGHT));
+            this.list.add(JBox.of(this.DOWN));
             this.list.add(this.SPECIAL_BUTTON_TWO);
             this.list.add(this.SPECIAL_BUTTON_FOUR);
             this.list.add(this.SPECIAL_BUTTON_THREE);

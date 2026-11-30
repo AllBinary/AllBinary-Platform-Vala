@@ -49,6 +49,10 @@ public class PaintableForm : ABCustomForm {
         this.initFieldsPaintableForm();
         this.setSelectedIndex(0);
     }
+
+    public PaintableForm.with4(string title, ABCustomItem[] items, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(title, items, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual void init(Rectangle rectangle, FormType formType) {

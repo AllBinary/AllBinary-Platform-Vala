@@ -45,6 +45,10 @@ public class TerrainPatrolAI : PacePatrolAI {
         TerrainEventHandler.getInstance1(ownerLayerInterface).addListener(this.terrainEventListener);
         this.terrainEventListener.onTerrainEvent(TerrainEventCircularStaticPool.getInstance().getNext(this.CLIFF));
     }
+
+    public TerrainPatrolAI.with3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(hashtable, ownerLayerInterface, gameInput);
+    }
     
 
     public override void update() {

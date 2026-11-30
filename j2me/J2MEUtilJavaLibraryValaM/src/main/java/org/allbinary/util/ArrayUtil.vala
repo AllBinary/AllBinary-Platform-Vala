@@ -136,7 +136,7 @@ public class ArrayUtil : JObject {
         StringMaker stringBuffer = new StringMaker();
         CommonSeps commonSeps = CommonSeps.getInstance();
         int32 endIndex = twoDimensionalIntArray.length[0];
-        int32 endIndex2 = JArrays.rowInt32(twoDimensionalIntArray, 0).length;
+        int32 endIndex2 = twoDimensionalIntArray.length[1];
         for (int32 index = 0; index < endIndex; index++) {
             stringBuffer.append(commonSeps.BRACE_OPEN);
             for (int32 index2 = 0; index2 < endIndex2; index2++) {

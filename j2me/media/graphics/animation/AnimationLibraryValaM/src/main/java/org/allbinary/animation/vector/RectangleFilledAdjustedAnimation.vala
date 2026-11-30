@@ -36,6 +36,10 @@ public class RectangleFilledAdjustedAnimation : RectangleFilledAnimation, ColorC
         this.offsetY = offsetY;
         this.setBasicColorP(basicColor);
     }
+
+    public RectangleFilledAdjustedAnimation.with5(int32 width, int32 height, int32 offsetX, int32 offsetY, BasicColor basicColor) {
+        this(width, height, offsetX, offsetY, basicColor);
+    }
     
 
     public override void nextFrame() {

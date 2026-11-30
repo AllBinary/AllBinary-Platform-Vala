@@ -25,6 +25,10 @@ public class PreciseConstantVelocityMovement : BasicConstantVelocityMovement {
         base(basicDecimal, velocityProperties);
         this.initFieldsPreciseConstantVelocityMovement();
     }
+
+    public PreciseConstantVelocityMovement.with2(BasicDecimal basicDecimal, BasicVelocityProperties velocityProperties) {
+        this(basicDecimal, velocityProperties);
+    }
     
 
     public override void init(BasicDecimal speedBasicDecimal, int32 angle, int32 otherAngle) {

@@ -4,7 +4,7 @@
 // import java.nio.FloatBuffer
 // import java.nio.IntBuffer
 
-public interface GL10 : JObject, GL {
+public interface GL10 : JObject, KhronosGL {
     public const int32 GL_ADD = 260;
     public const int32 GL_ALIASED_LINE_WIDTH_RANGE = 33902;
     public const int32 GL_ALIASED_POINT_SIZE_RANGE = 33901;

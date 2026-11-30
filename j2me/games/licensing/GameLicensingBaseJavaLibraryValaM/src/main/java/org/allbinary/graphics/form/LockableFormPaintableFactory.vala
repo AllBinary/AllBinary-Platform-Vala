@@ -29,6 +29,10 @@ public class LockableFormPaintableFactory : ItemPaintableFactory {
         this.initFieldsLockableFormPaintableFactory();
         this.lockedIndex = lockedIndex;
     }
+
+    public LockableFormPaintableFactory.with1(int32 lockedIndex) {
+        this(lockedIndex);
+    }
     
 
     public override ItemPaintable getInstanceItemPaintable(PaintableForm paintableForm) {

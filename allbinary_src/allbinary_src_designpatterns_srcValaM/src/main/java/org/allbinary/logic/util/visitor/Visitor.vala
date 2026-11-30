@@ -40,7 +40,7 @@ public class Visitor : JObject, VisitorInterface {
     
 
     public virtual JObject visit(JObject anyType) {
-        return this.nullUtil.NULL_OBJECT;
+        return JBox.of(this.nullUtil.NULL_OBJECT);
     }
     
 

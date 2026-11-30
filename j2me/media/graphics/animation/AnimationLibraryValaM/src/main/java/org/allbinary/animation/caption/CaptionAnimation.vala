@@ -46,6 +46,10 @@ public class CaptionAnimation : Animation {
         this.dx = dx;
         this.dy = dy;
     }
+
+    public CaptionAnimation.with6(Animation animationInterface, Animation overlayAnimationInterface, int32 captionDx, int32 captionDy, int32 dx, int32 dy) {
+        this(animationInterface, overlayAnimationInterface, captionDx, captionDy, dx, dy);
+    }
     
 
     public override void nextFrame() {

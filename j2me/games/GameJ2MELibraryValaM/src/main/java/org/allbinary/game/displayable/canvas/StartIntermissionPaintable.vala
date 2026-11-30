@@ -82,6 +82,10 @@ public class StartIntermissionPaintable : InitUpdatePaintable, UpdateMyFontInter
         this.fontSize = font.getSize();
         this.font = font;
     }
+
+    public StartIntermissionPaintable.with4(AllBinaryGameCanvas gameCanvas, string[] stringArray, BasicColor basicColor, Font font) {
+        this(gameCanvas, stringArray, basicColor, font);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

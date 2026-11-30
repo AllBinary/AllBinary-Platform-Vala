@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration.feature
 // import javax.microedition.lcdui.ChoiceGroup
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import javax.microedition.lcdui.NullImage
 // import org.allbinary.MIDPUtil
 // import org.allbinary.game.configuration.GameConfigurationGauge
@@ -60,7 +60,7 @@ public class GameFeatureFormUtil : JObject {
 
     public virtual ChoiceGroup getChoiceGroup(ABHashtable hashtable, string name, int32 option) {
         StringMaker stringMaker = new StringMaker();
-        ChoiceGroup choiceGroup = new ChoiceGroup(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);
+        ChoiceGroup choiceGroup = new ChoiceGroup.with4(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);
         BasicArrayList list = ((BasicArrayList) hashtable.@get(((JObject) name)));
         Features features = Features.getInstance();
         string ADD_CHOICE = ": Adding Choice: ";
@@ -98,7 +98,7 @@ public class GameFeatureFormUtil : JObject {
     public virtual void setDefault(CommandForm form) {
         int32 size = form.size();
         for (int32 index = 0; index < size; index++) {
-            Item item = form.@get(index);
+            LcduiItem item = form.@get(index);
             if ((item is GameConfigurationGauge)) {
                 GameConfigurationUtil.getInstance().setDefault(((GameConfigurationGauge) item));
             } else if ((item is ChoiceGroup)) {

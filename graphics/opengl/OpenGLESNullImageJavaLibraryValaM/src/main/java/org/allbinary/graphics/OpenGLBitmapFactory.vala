@@ -21,7 +21,7 @@ public class OpenGLBitmapFactory : PlatformBitmapBaseFactory {
 
     // Java field initializers run after the base constructor
     private void initFieldsOpenGLBitmapFactory() {
-    this.ARGB_8888 = new OpenGLBitmapConfig(NullUtil.getInstance().NULL_OBJECT);
+    this.ARGB_8888 = new OpenGLBitmapConfig(JBox.of(NullUtil.getInstance().NULL_OBJECT));
     }
 
     public OpenGLBitmapFactory() {
@@ -35,18 +35,18 @@ public class OpenGLBitmapFactory : PlatformBitmapBaseFactory {
     }
     
 
-    public virtual OpenGLBitmap createBitmap_3(int32 width, int32 height, OpenGLBitmapConfig config) {
-        return new OpenGLBitmap(NullUtil.getInstance().NULL_OBJECT);
+    public new virtual OpenGLBitmap createBitmap_3(int32 width, int32 height, OpenGLBitmapConfig config) {
+        return new OpenGLBitmap(JBox.of(NullUtil.getInstance().NULL_OBJECT));
     }
     
 
     public virtual OpenGLBitmap decodeStream(InputStream inputStream) {
-        return new OpenGLBitmap(NullUtil.getInstance().NULL_OBJECT);
+        return new OpenGLBitmap(JBox.of(NullUtil.getInstance().NULL_OBJECT));
     }
     
 
     public override PlatformBitmapBase createBitmap(Image image) {
-        return new OpenGLBitmap(NullUtil.getInstance().NULL_OBJECT);
+        return new OpenGLBitmap(JBox.of(NullUtil.getInstance().NULL_OBJECT));
     }
 }
 

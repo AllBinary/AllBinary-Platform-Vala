@@ -39,6 +39,10 @@ public class RightToLeftImageAnimation : ImageSegmentAnimation {
         this.initFieldsRightToLeftImageAnimation();
         this.setFrame(this.getSize() - 1);
     }
+
+    public RightToLeftImageAnimation.with2(Image image, AnimationBehavior animationBehavior) {
+        this(image, animationBehavior);
+    }
     
 
     public override void nextFrame() {

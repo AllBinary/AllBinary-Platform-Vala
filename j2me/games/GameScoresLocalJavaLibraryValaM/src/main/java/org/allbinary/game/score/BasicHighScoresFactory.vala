@@ -31,6 +31,10 @@ public class BasicHighScoresFactory : HighScoresBase {
         this.initFieldsBasicHighScoresFactory();
         this.abeClientInformation = abeClientInformation;
     }
+
+    public BasicHighScoresFactory.with2(AbeClientInformationInterface abeClientInformation, SoftwareInformation softwareInformation) {
+        this(abeClientInformation, softwareInformation);
+    }
     
 
     public override void fetchHighScores(GameInfo gameInfo, HighScoresResultsListener highScoresResultsListener) {

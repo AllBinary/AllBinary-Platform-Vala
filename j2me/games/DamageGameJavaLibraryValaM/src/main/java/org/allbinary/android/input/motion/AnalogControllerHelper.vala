@@ -41,6 +41,10 @@ public class AnalogControllerHelper : JObject {
         this.initFieldsAnalogControllerHelper();
         this.reduceTimeFactor = reduceTimeFactor;
     }
+
+    public AnalogControllerHelper.with1(int32 reduceTimeFactor) {
+        this(reduceTimeFactor);
+    }
     
 
     public virtual void right(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer, int32 xAnalogValue) {

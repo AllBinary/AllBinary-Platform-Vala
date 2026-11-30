@@ -34,7 +34,7 @@ public class MultipleScrollSelectionHorizontalForm : ScrollSelectionForm, Update
     }
     
 
-    public static ScrollSelectionForm createForm(string title, ABCustomItem[] items, Rectangle rectangle, FormType formType, int32 border, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+    public new static ScrollSelectionForm createForm(string title, ABCustomItem[] items, Rectangle rectangle, FormType formType, int32 border, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
         ScrollSelectionForm scrollSelectionForm = new MultipleScrollSelectionHorizontalForm(title, items, ItemPaintableFactory.getInstance(), border, backgroundBasicColor, foregroundBasicColor);
         scrollSelectionForm.init(rectangle, formType);
         return scrollSelectionForm;
@@ -48,6 +48,10 @@ public class MultipleScrollSelectionHorizontalForm : ScrollSelectionForm, Update
         } else {
             this.rectPaintable = new MultipleScrollSelectionFormRectPaintable(this);
         }
+    }
+
+    public MultipleScrollSelectionHorizontalForm.with6(string title, ABCustomItem[] items, ItemPaintableFactory formPaintableFactory, int32 border, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(title, items, formPaintableFactory, border, backgroundBasicColor, foregroundBasicColor);
     }
     
 

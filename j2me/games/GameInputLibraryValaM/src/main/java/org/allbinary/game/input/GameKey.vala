@@ -32,6 +32,10 @@ public class GameKey : Input {
     public GameKey(int32 key, string name) {
         base(key, name);
     }
+
+    public GameKey.with2(int32 key, string name) {
+        this(key, name);
+    }
     
 
     public override string toString() {

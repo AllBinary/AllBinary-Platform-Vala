@@ -28,5 +28,9 @@ public class GPointCircularPool : BaseCircularPool {
             this.OBJECT_ARRAY[index] = CustomGPoint.getInstance3(0, 0);
         }
     }
+
+    public GPointCircularPool.with1(int32 size) {
+        this(size);
+    }
 }
 

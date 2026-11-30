@@ -35,6 +35,10 @@ public class LayerManagerEvent : AllBinaryEventObject {
         this.initFieldsLayerManagerEvent();
         this.crud = crud;
     }
+
+    public LayerManagerEvent.with2(LayerManager layerManager, string crud) {
+        this(layerManager, crud);
+    }
     
 
     public virtual AllBinaryLayer getLayerInterface() {

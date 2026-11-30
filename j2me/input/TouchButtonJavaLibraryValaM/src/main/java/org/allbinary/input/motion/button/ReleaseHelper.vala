@@ -30,6 +30,10 @@ public class ReleaseHelper : JObject {
         this.initFieldsReleaseHelper();
         this.touchButtonRecognizer = touchButtonRecognizer;
     }
+
+    public ReleaseHelper.with1(TouchButtonRecognizer touchButtonRecognizer) {
+        this(touchButtonRecognizer);
+    }
     
 
     public virtual void release(TouchButtonInput touchButtonInput, int32 deviceId) {

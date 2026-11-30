@@ -27,6 +27,10 @@ public class CollidableCharacterBehavior : CollidableDestroyableDamageableBehavi
     public CollidableCharacterBehavior(bool collidable) {
         base(collidable);
     }
+
+    public CollidableCharacterBehavior.with1(bool collidable) {
+        this(collidable);
+    }
     
 
     public override void collide(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collidableInterfaceCompositeInterface) {

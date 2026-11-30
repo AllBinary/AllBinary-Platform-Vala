@@ -98,13 +98,13 @@ public class DisplayInfoSingleton : JObject {
     this.left = 0;
     this.xOffset = 0;
     this.yOffset = 0;
-    this.scaleLargestTo = 0.0;
+    this.scaleLargestTo = 0.0f;
     this.WIDTH = 0;
     this.HEIGHT = 1;
     this.CUSTOM_WIDTH = 2;
     this.CUSTOM_HEIGHT = 3;
     this.scalableListener = new BaseScalable();
-    this.displayRatio = 0.0;
+    this.displayRatio = 0.0f;
     this.ratio = 1.0f;
     this.SET_LAST_SIZE_METHOD_NAME = "setLastSize";
     this.FULL_WIDTH = " FullWidth: ";

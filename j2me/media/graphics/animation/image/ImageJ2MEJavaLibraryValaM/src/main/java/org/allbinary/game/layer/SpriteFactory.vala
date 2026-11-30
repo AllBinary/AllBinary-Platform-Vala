@@ -47,7 +47,7 @@ public class SpriteFactory : JObject, SpriteFactoryInterface {
     
 
     public virtual Sprite createSprite(Image image, int32 frameWidth, int32 frameHeight) {
-        return new Sprite(image, frameWidth, frameHeight);
+        return new Sprite.with3(image, frameWidth, frameHeight);
     }
 }
 

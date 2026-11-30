@@ -16,7 +16,7 @@
 // package org.allbinary.game.displayable.canvas
 // import javax.microedition.lcdui.CommandListener
 // import javax.microedition.lcdui.Graphics
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import org.allbinary.game.state.GameState
 // import org.allbinary.game.state.GameStateFactory
 // import org.allbinary.logic.StdUtil
@@ -119,7 +119,7 @@ public class NullGameCanvasRunnable : JObject, GameCanvasRunnableInterface, Runn
     }
     
 
-    public virtual void itemStateChanged(Item item) {
+    public virtual void itemStateChanged(LcduiItem item) {
     }
     
 

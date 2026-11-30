@@ -125,7 +125,7 @@ public class DrawVerticalStringUtil : JObject {
                         currentLength = size - offset;
                     }
                     if (offset + currentLength != size) {
-                        while (currentLength > 0 && stringArray[index].charAt(offset + currentLength) != ((uint16) ' ')) {
+                        while (currentLength > 0 && JString.charAt(stringArray[index], offset + currentLength) != ((uint16) ' ')) {
                             currentLength--;
                         }
                         if (currentLength <= 4) {

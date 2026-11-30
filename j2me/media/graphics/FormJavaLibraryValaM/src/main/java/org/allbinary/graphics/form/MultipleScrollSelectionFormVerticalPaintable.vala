@@ -31,6 +31,10 @@ public class MultipleScrollSelectionFormVerticalPaintable : ItemIndexPaintable {
         this.initFieldsMultipleScrollSelectionFormVerticalPaintable();
         this.multipleScrollSelectionForm = multipleScrollSelectionForm;
     }
+
+    public MultipleScrollSelectionFormVerticalPaintable.with1(MultipleScrollSelectionHorizontalForm multipleScrollSelectionForm) {
+        this(multipleScrollSelectionForm);
+    }
     
 
     public override int32 paint(Graphics graphics, int32 index, ABCustomItem item, int32 dx, int32 dy) {

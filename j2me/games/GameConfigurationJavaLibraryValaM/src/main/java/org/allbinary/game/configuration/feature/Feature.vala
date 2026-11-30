@@ -43,10 +43,14 @@ public class Feature : JObject {
         Feature.add(name, this);
         ChangedGameFeatureListener.getInstance().add(this);
     }
+
+    public Feature.with1(string name) {
+        this(name);
+    }
     
 
     public static Feature getInstance1(string name) {
-        return ((Feature) Feature.staticGet_hashtable().@get(name));
+        return ((Feature) Feature.staticGet_hashtable().@get(JString.box(name)));
     }
     
 

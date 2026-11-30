@@ -58,7 +58,7 @@ public class CurrentlyPressedTouchButtonSingletonDebug : CurrentlyPressedTouchBu
     }
     
 
-    public static CurrentlyPressedTouchButtonSingleton getInstance() {
+    public new static CurrentlyPressedTouchButtonSingleton getInstance() {
         return CurrentlyPressedTouchButtonSingletonDebug.staticGet_instanceC();
     }
     

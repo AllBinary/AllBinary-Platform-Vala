@@ -36,6 +36,10 @@ public class BasicColorArrayIndexer : JObject {
         this.basicColorArray = basicColorArray;
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.basicColorArray.length);
     }
+
+    public BasicColorArrayIndexer.with1(BasicColor[] basicColorArray) {
+        this(basicColorArray);
+    }
     
 
     public virtual void next() {

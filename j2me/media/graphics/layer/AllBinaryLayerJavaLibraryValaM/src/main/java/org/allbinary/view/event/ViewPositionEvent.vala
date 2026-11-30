@@ -22,5 +22,9 @@ public class ViewPositionEvent : AllBinaryEventObject {
     public ViewPositionEvent(JObject anyType) {
         base(anyType);
     }
+
+    public ViewPositionEvent.with1(JObject anyType) {
+        this(anyType);
+    }
 }
 

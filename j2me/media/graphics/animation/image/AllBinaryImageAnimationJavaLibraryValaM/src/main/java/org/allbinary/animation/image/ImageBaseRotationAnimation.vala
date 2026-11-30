@@ -40,6 +40,10 @@ public class ImageBaseRotationAnimation : RotationAnimation {
         this.initFieldsImageBaseRotationAnimation();
         this.image = image;
     }
+
+    public ImageBaseRotationAnimation.with4(Image image, AngleInfo angleInfo, int16 totalAngle, AnimationBehavior animationBehavior) {
+        this(image, angleInfo, totalAngle, animationBehavior);
+    }
     
 
     public override int32 getAnimationSize() {
@@ -81,7 +85,7 @@ public class ImageBaseRotationAnimation : RotationAnimation {
     }
     
 
-    public virtual void finalize() {
+    public virtual void jfinalize() {
         DisposalUtil.getInstance().disposeImage(this.image);
     }
 }

@@ -47,6 +47,10 @@ public class GPoint : JObject {
         this.y = y;
         this.z = z;
     }
+
+    public GPoint.with3(int32 x, int32 y, int32 z) {
+        this(x, y, z);
+    }
     
 
     public virtual int32 getX() {

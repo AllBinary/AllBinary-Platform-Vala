@@ -30,6 +30,10 @@ public class SetAndRemoveProcessor : Processor {
         this.initFieldsSetAndRemoveProcessor();
         this.updateMeasurementProcessor = updateMeasurementProcessor;
     }
+
+    public SetAndRemoveProcessor.with1(PlayerGameNotificationHud updateMeasurementProcessor) {
+        this(updateMeasurementProcessor);
+    }
     
 
     public override void process() {

@@ -34,6 +34,10 @@ public class RunnableCanvasSingleThreadStartRunnable : GameRunnable {
         this.initFieldsRunnableCanvasSingleThreadStartRunnable();
         this.runnableCanvas = demoCanvas;
     }
+
+    public RunnableCanvasSingleThreadStartRunnable.with1(RunnableCanvas demoCanvas) {
+        this(demoCanvas);
+    }
     
 
     public override void run() {

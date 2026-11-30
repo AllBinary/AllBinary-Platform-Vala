@@ -28,6 +28,10 @@ public class StopAtEdgeAI : BasicAI {
     public StopAtEdgeAI(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
         base(ownerLayerInterface, gameInput);
     }
+
+    public StopAtEdgeAI.with2(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

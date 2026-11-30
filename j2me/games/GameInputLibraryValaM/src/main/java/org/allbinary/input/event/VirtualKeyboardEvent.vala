@@ -22,5 +22,9 @@ public class VirtualKeyboardEvent : AllBinaryEventObject {
     public VirtualKeyboardEvent(JObject anyType) {
         base(anyType);
     }
+
+    public VirtualKeyboardEvent.with1(JObject anyType) {
+        this(anyType);
+    }
 }
 

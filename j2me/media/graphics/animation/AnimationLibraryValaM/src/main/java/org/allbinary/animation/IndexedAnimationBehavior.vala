@@ -36,6 +36,10 @@ public class IndexedAnimationBehavior : AnimationBehavior {
         this.loopTotal = loopTotal;
         this.frameDelayTime = frameDelayTime;
     }
+
+    public IndexedAnimationBehavior.with2(int32 loopTotal, int64 frameDelayTime) {
+        this(loopTotal, frameDelayTime);
+    }
     
 
     public override void reset() {

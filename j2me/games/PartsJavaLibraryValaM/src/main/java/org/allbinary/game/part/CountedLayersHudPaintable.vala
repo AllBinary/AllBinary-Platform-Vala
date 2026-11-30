@@ -57,6 +57,10 @@ public class CountedLayersHudPaintable : JObject, PaintableInterface, UpdateMyFo
         this.countedPartsBorder = countedPartsBorder;
         this.dropSize = dropSize;
     }
+
+    public CountedLayersHudPaintable.with5(PartInterface[] partInterfaceArray, int32 dropSize, int32 startIndex, int32 countedTotalStringColor, int32 countedPartsBorder) {
+        this(partInterfaceArray, dropSize, startIndex, countedTotalStringColor, countedPartsBorder);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

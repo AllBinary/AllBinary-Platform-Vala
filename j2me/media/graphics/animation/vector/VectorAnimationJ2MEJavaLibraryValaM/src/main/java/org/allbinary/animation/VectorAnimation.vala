@@ -49,6 +49,10 @@ public class VectorAnimation : IndexedAnimation, VectorAnimationInterface, Index
         this.setPoints(currentPoints);
         this.setBasicColorP(basicColor);
     }
+
+    public VectorAnimation.with3(int32[,,] currentPoints, BasicColor basicColor, AnimationBehavior animationBehavior) {
+        this(currentPoints, basicColor, animationBehavior);
+    }
     
 
     public override void setBasicColorP(BasicColor basicColor) {
@@ -134,7 +138,7 @@ public class VectorAnimation : IndexedAnimation, VectorAnimationInterface, Index
             int32 nextPointY = 0;
             int32[] nextPoint = null;
             int32[] point = null;
-            int32[,] currentPointsFrame = this.currentPoints[this.circularIndexUtil.getIndex()];
+            int32[,] currentPointsFrame = JArrays.slice3Int32(this.currentPoints, this.circularIndexUtil.getIndex());
             int32 size = currentPointsFrame.length[0];
             int32 index = size - 2;
             while (--index >= 0) {
@@ -169,7 +173,7 @@ public class VectorAnimation : IndexedAnimation, VectorAnimationInterface, Index
     
 
     public virtual int32[,] getPoints(int32 frame) {
-        return this.currentPoints[frame];
+        return JArrays.slice3Int32(this.currentPoints, frame);
     }
     
 

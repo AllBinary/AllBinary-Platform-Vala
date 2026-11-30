@@ -30,6 +30,10 @@ public class StringLocationPaintable : LocationPaintable {
         this.initFieldsStringLocationPaintable();
         this.value = value;
     }
+
+    public StringLocationPaintable.with1(string value) {
+        this(value);
+    }
     
 
     public override void paintXY(Graphics graphics, int32 x, int32 y) {

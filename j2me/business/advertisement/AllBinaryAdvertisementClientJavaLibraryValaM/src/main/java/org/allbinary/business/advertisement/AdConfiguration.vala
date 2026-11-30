@@ -37,6 +37,10 @@ public class AdConfiguration : JObject {
         this.ADMOB = JString.unbox(advertIdArray[1]);
         this.LEADBOLT = JString.unbox(advertIdArray[2]);
     }
+
+    public AdConfiguration.with1(JObject[] advertIdArray) {
+        this(advertIdArray);
+    }
     
 
     public virtual Direction[] getValidAdSpots() {

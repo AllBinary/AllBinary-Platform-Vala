@@ -51,6 +51,10 @@ public class TweenedImageAnimation : IndexedAnimation {
         this.totalFrames = totalFrames;
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.totalFrames);
     }
+
+    public TweenedImageAnimation.with5(Image image, int32 dx, int32 dy, int32 totalFrames, AnimationBehavior animationBehavior) {
+        this(image, dx, dy, totalFrames, animationBehavior);
+    }
     
 
     public override int32 getAnimationSize() {
@@ -105,7 +109,7 @@ public class TweenedImageAnimation : IndexedAnimation {
     }
     
 
-    public virtual void finalize() {
+    public virtual void jfinalize() {
         DisposalUtil.getInstance().disposeImage(this.image);
     }
 }

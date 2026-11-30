@@ -62,6 +62,10 @@ public class Orientation : JObject {
         this.pitch.setint(pitch);
         this.roll.setint(roll);
     }
+
+    public Orientation.with3(int32 yaw, int32 pitch, int32 roll) {
+        this(yaw, pitch, roll);
+    }
     
 
     public override string toString() {

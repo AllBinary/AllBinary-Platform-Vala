@@ -31,7 +31,7 @@ public class ModifierOpenGLESImageProcessor : OpenGLESImageProcessor {
     }
     
 
-    public static ModifierOpenGLESImageProcessor getInstance() {
+    public new static ModifierOpenGLESImageProcessor getInstance() {
         return ModifierOpenGLESImageProcessor.staticGet_instanceC();
     }
 }

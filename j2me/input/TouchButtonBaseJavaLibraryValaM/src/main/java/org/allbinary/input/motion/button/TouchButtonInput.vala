@@ -45,6 +45,10 @@ public class TouchButtonInput : Input, GameKeyEventSourceInterface {
         InputFactory inputFactory = InputFactory.getInstance();
         inputFactory.add(this.getId(), this);
     }
+
+    public TouchButtonInput.with2(int32 id, string name) {
+        this(id, name);
+    }
     
 
     public virtual void update(InputToGameKeyMapping inputToGameKeyMapping) {

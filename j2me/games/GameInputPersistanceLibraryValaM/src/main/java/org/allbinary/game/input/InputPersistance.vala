@@ -52,11 +52,15 @@ public class InputPersistance : BasicPersitance {
         base(name);
         this.initFieldsInputPersistance();
     }
+
+    public InputPersistance.with1(string name) {
+        this(name);
+    }
     
 
     public virtual void loadAll(AbeClientInformationInterface abeClientInformation) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             RecordEnumeration recordEnum = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
             int64 gameActionInputId = 0;
@@ -113,12 +117,12 @@ public class InputPersistance : BasicPersitance {
                         hashtable.put(input, gameActionInput);
                     }
                     this.valueList.add(hashtable);
-                    this.idList.add(smallIntegerSingletonFactory.getAt(id));
+                    this.idList.add(JBox.of(smallIntegerSingletonFactory.getAt(id)));
                 } else {
                 }
             }
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.persistanceStrings.LOAD_ALL);
                 recordStore.closeRecordStore();
@@ -129,7 +133,7 @@ public class InputPersistance : BasicPersitance {
 
     public virtual void save(AbeClientInformationInterface abeClientInformation, ABHashtable hashtable) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             StringMaker stringBuffer = new StringMaker();
             PreLogUtil.put(stringBuffer.append(this.persistanceStrings.SAVING).append(StringUtil.getInstance().toString1(hashtable)).toString(), this, this.commonStrings.SAVE);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
@@ -147,18 +151,18 @@ public class InputPersistance : BasicPersitance {
                 gameActionInput = ((Input) inputObjectArray[index]);
                 list = ((BasicArrayList) hashtable.@get(((JObject) inputObjectArray[index])));
                 for (int32 index2 = 0; index2 < list.size(); index2++) {
-                    string gameActionInputIdAsString = smallIntegerSingletonFactory.getAt(gameActionInput.getId()).toString();
+                    string gameActionInputIdAsString = ((int32) smallIntegerSingletonFactory.getAt(gameActionInput.getId())).to_string();
                     outputStream.writeUTF(gameActionInputIdAsString);
                     outputStream.writeUTF(commonSeps.EQUALS);
                     input = ((Input) list.objectArray[index2]);
-                    string inputIdAsString = smallIntegerSingletonFactory.getAt(input.getId()).toString();
+                    string inputIdAsString = ((int32) smallIntegerSingletonFactory.getAt(input.getId())).to_string();
                     outputStream.writeUTF(inputIdAsString);
                 }
             }
             savedGameBytes = byteArrayOutputStream.toByteArray();
             recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.commonStrings.SAVE);
                 recordStore.closeRecordStore();

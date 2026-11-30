@@ -42,17 +42,17 @@ public class TextItemUserIdentifierVisitor : Visitor {
             uint16 charValue = JString.charAt(value, 0);
             StringValidationUtil stringValidationUtil = StringValidationUtil.getInstance();
             if (stringValidationUtil.isNumber(value)) {
-                return BooleanFactory.getInstance().TRUE_;
+                return JBox.of(BooleanFactory.getInstance().TRUE_);
             } else if (this.isLetter(charValue)) {
-                return BooleanFactory.getInstance().TRUE_;
+                return JBox.of(BooleanFactory.getInstance().TRUE_);
             } else {
                 {
                     TextNotificationUtil.getInstance().fireError("Only Letters & Numbers Allowed");
                 } /* catch (Exception e): a thrown Java exception stops the program */
-                return BooleanFactory.getInstance().FALSE_;
+                return JBox.of(BooleanFactory.getInstance().FALSE_);
             }
         } else {
-            return BooleanFactory.getInstance().FALSE_;
+            return JBox.of(BooleanFactory.getInstance().FALSE_);
         }
     }
     

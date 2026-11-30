@@ -138,7 +138,7 @@ public class CurrentDisplayableFactory : JObject {
     
 
     public virtual void clearRunnable() {
-        PreLogUtil.put(new StringMaker().append(this.RUNNABLE).append(this.stringUtil.toString1(NullRunnable.getInstance())).toString(), this, this.CLEAR_RUNNABLE);
+        PreLogUtil.put(new StringMaker().append(this.RUNNABLE).append(this.stringUtil.toString1(JBox.of(NullRunnable.getInstance()))).toString(), this, this.CLEAR_RUNNABLE);
         this.setUsedRunnable(NullWaitGameRunnable.getInstance());
     }
     
@@ -148,18 +148,18 @@ public class CurrentDisplayableFactory : JObject {
             CommonSeps commonSeps = CommonSeps.getInstance();
             Features features = Features.getInstance();
             StringMaker stringMaker = new StringMaker();
-            stringMaker.append(this.stringUtil.toString1(this.openGlReadydisplayable));
+            stringMaker.append(this.stringUtil.toString1(JBox.of(this.openGlReadydisplayable)));
             if (SWTUtil.isSWT && !features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
-                PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(SWTUtil.SWT).append(commonSeps.SPACE).append(this.RUNNABLE).append(this.stringUtil.toString1(NullRunnable.getInstance())).toString(), this, this.commonStrings.UPDATE);
+                PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(SWTUtil.SWT).append(commonSeps.SPACE).append(this.RUNNABLE).append(this.stringUtil.toString1(JBox.of(NullRunnable.getInstance()))).toString(), this, this.commonStrings.UPDATE);
                 this.setUsedRunnable(NullWaitGameRunnable.getInstance());
             } else if (J2MEUtil.isHTML()) {
-                PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(GraphicsStrings.getInstance().HTML).append(commonSeps.SPACE).append(this.RUNNABLE).append(this.stringUtil.toString1(this.runnable)).toString(), this, this.commonStrings.UPDATE);
+                PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(GraphicsStrings.getInstance().HTML).append(commonSeps.SPACE).append(this.RUNNABLE).append(this.stringUtil.toString1(JBox.of(this.runnable))).toString(), this, this.commonStrings.UPDATE);
                 this.setUsedRunnable(this.runnable);
             } else if ((this.openGlReadydisplayable is DemoCanvas) || (this.openGlReadydisplayable is AllBinaryGameCanvas) || features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
-                PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(OpenGLFeatureFactory.getInstance().OPENGL.toString()).append(commonSeps.SPACE).append(this.RUNNABLE).append(this.stringUtil.toString1(this.runnable)).toString(), this, this.commonStrings.UPDATE);
+                PreLogUtil.put(stringMaker.append(commonSeps.SPACE).append(OpenGLFeatureFactory.getInstance().OPENGL.toString()).append(commonSeps.SPACE).append(this.RUNNABLE).append(this.stringUtil.toString1(JBox.of(this.runnable))).toString(), this, this.commonStrings.UPDATE);
                 this.setUsedRunnable(this.runnable);
             } else {
-                PreLogUtil.put(stringMaker.append(this.RUNNABLE).append(this.stringUtil.toString1(NullRunnable.getInstance())).toString(), this, this.commonStrings.UPDATE);
+                PreLogUtil.put(stringMaker.append(this.RUNNABLE).append(this.stringUtil.toString1(JBox.of(NullRunnable.getInstance()))).toString(), this, this.commonStrings.UPDATE);
                 this.setUsedRunnable(NullWaitGameRunnable.getInstance());
             }
         }
@@ -177,7 +177,7 @@ public class CurrentDisplayableFactory : JObject {
     
 
     public virtual void setUsedRunnable(GameRunnable usedRunnable) {
-        PreLogUtil.put(new StringMaker().append(this.RUNNABLE).append(this.stringUtil.toString1(this.runnable)).append(CommonSeps.getInstance().COLON_SEP).append(this.stringUtil.toString1(usedRunnable)).toString(), this, this.SET_USED_RUNNABLE);
+        PreLogUtil.put(new StringMaker().append(this.RUNNABLE).append(this.stringUtil.toString1(JBox.of(this.runnable))).append(CommonSeps.getInstance().COLON_SEP).append(this.stringUtil.toString1(usedRunnable)).toString(), this, this.SET_USED_RUNNABLE);
         this.usedRunnable = usedRunnable;
     }
 }

@@ -23,5 +23,9 @@ public class AbDataInputStream : DataInputStream {
     public AbDataInputStream(InputStream @out) {
         base(@out);
     }
+
+    public AbDataInputStream.with1(InputStream @out) {
+        this(@out);
+    }
 }
 

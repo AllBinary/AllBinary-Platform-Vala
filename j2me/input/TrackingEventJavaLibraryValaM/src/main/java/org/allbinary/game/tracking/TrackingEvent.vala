@@ -34,6 +34,10 @@ public class TrackingEvent : AllBinaryEventObject {
             this.setLayerInterface(((AllBinaryLayer) allBinaryLayerInterface));
         }
     }
+
+    public TrackingEvent.with1(JObject allBinaryLayerInterface) {
+        this(allBinaryLayerInterface);
+    }
     
 
     public virtual void init(JObject anyType) {

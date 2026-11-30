@@ -49,6 +49,10 @@ public class GameNotificationHud : BasicHud, GameNotificationListenerInterface, 
         base(location, direction, bufferZone, basicColor);
         this.initFieldsGameNotificationHud();
     }
+
+    public GameNotificationHud.with4(int32 location, int32 direction, int32 bufferZone, BasicColor basicColor) {
+        this(location, direction, bufferZone, basicColor);
+    }
     
 
     public override void onEvent(AllBinaryEventObject eventObject) {

@@ -22,9 +22,13 @@ public class UniformLightPositionOpenGLProcessor : OpenGLObject3dProcessor {
     public UniformLightPositionOpenGLProcessor(ShaderComposite shaderComposite, int32 handleIndex) {
         base();
     }
+
+    public UniformLightPositionOpenGLProcessor.with2(ShaderComposite shaderComposite, int32 handleIndex) {
+        this(shaderComposite, handleIndex);
+    }
     
 
-    public override void process(GL10 gl, JObject unused) {
+    public override void process_2(GL10 gl, JObject unused) {
     }
 }
 

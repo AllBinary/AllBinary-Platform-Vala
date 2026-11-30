@@ -26,6 +26,10 @@ public class TempExplosionWeaponLayer : SimpleWeaponLayer {
         this.initFieldsTempExplosionWeaponLayer();
         this.timeDelayHelper.delay = timeDelay;
     }
+
+    public TempExplosionWeaponLayer.with6(string name, Movement movement, Animation animationInterface, Rectangle rectangle, ViewPositionBase viewPosition, int32 timeDelay) {
+        this(name, movement, animationInterface, rectangle, viewPosition, timeDelay);
+    }
     
 
     public override void processTick(AllBinaryLayerManager allBinaryLayerManager) {

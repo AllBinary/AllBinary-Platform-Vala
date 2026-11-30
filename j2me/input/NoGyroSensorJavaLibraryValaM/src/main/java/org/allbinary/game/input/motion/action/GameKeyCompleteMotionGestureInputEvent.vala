@@ -36,6 +36,10 @@ public class GameKeyCompleteMotionGestureInputEvent : CompleteMotionGestureInput
         base(name, motionGestureInput);
         this.initFieldsGameKeyCompleteMotionGestureInputEvent();
     }
+
+    public GameKeyCompleteMotionGestureInputEvent.with3(string name, MotionGestureInput motionGestureInput, InputToGameKeyMapping inputToGameKeyMapping) {
+        this(name, motionGestureInput, inputToGameKeyMapping);
+    }
     
 
     public virtual int32 getSourceId() {

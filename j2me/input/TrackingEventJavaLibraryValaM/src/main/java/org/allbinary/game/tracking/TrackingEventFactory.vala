@@ -26,7 +26,7 @@ public class TrackingEventFactory : JObject, AllBinaryEventObjectFactoryInterfac
     
 
     public virtual AllBinaryEventObject getInstance() {
-        return new TrackingEvent(TrackingEventHandler.getInstance());
+        return new TrackingEvent(JBox.of(TrackingEventHandler.getInstance()));
     }
 }
 

@@ -81,7 +81,7 @@ public class VectorExplosionGenerator : JObject {
     public virtual BasicArrayList getInstanceStartFrame(int32[,] points, int32 howMuch, VectorExplosionType type, bool startFrame) {
         {
             BasicArrayList pointsBasicArrayList = new BasicArrayListS(howMuch);
-            pointsBasicArrayList.add(this.createPointsBasicArrayList(points));
+            pointsBasicArrayList.add(JBox.of(this.createPointsBasicArrayList(points)));
             int32 frameIndex = 0;
             BasicArrayList tempBasicArrayList = null;
             BasicArrayList pointBasicArrayList = null;
@@ -138,7 +138,7 @@ public class VectorExplosionGenerator : JObject {
         BasicArrayList firstPointBasicArrayList = new BasicArrayListS(points.length[0]);
         PointFactory pointFactory = PointFactory.getInstance();
         for (int32 index = 0; index < points.length[0]; index++) {
-            firstPointBasicArrayList.add(pointFactory.createXY(points[index, 0], points[index, 1]));
+            firstPointBasicArrayList.add(JBox.of(pointFactory.createXY(points[index, 0], points[index, 1])));
         }
         return firstPointBasicArrayList;
     }

@@ -31,6 +31,10 @@ public class CollisionHelper : JObject {
         this.initFieldsCollisionHelper();
         this.sourceLayerInterface = sourceLayerInterface;
     }
+
+    public CollisionHelper.with1(AllBinaryLayer sourceLayerInterface) {
+        this(sourceLayerInterface);
+    }
     
 
     public virtual bool isCollidable(CollidableCompositeLayer layerInterface) {

@@ -39,7 +39,7 @@ public class AllBinaryVibration : AllBinaryVibrationME {
     
 
     public static void init() {
-        if (GameConfigurationCentral.getInstance().VIBRATION.getValue().intValue() == 0) {
+        if (((int32) GameConfigurationCentral.getInstance().VIBRATION.getValue()) == 0) {
             AllBinaryVibration.VIBRATION = AllBinaryNoVibration.NO_VIBRATION;
         } else {
             AllBinaryVibration.VIBRATION = new AllBinaryVibration();

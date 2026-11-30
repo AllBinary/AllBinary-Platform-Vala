@@ -66,6 +66,10 @@ public class CustomTextAnimationFactory : JObject, AnimationInterfaceFactoryInte
         this.animationBehaviorFactory = animationBehaviorFactory;
         this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, this.initScaleHeight);
     }
+
+    public CustomTextAnimationFactory.with3(string text, int32 fontSize, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(text, fontSize, animationBehaviorFactory);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

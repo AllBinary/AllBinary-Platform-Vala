@@ -60,6 +60,10 @@ public class CollidableWeaponBehavior : CollidableDestroyableDamageableBehavior 
         this.setCollidable(true);
         this.collisionHelper = CollidableHelperFactory.getInstance();
     }
+
+    public CollidableWeaponBehavior.with1(bool collidable) {
+        this(collidable);
+    }
     
 
     public virtual void init(AllBinaryLayer sourceLayerInterface) {

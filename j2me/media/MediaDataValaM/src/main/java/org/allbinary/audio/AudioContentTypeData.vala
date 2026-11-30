@@ -29,6 +29,10 @@ public class AudioContentTypeData : JObject {
         this.initFieldsAudioContentTypeData();
         this.name = name;
     }
+
+    public AudioContentTypeData.with1(string name) {
+        this(name);
+    }
     
 
     public virtual string getName() {

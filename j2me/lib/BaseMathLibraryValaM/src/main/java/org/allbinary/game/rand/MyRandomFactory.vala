@@ -124,7 +124,7 @@ public class MyRandomFactory : JObject {
     }
     
 
-    public static void main(string[] args) {
+    public static void jmain(string[] args) {
         MyRandomFactory randomFactory = MyRandomFactory.getInstance();
         StringMaker stringBuilder = new StringMaker();
         CommonSeps commonSeps = CommonSeps.getInstance();

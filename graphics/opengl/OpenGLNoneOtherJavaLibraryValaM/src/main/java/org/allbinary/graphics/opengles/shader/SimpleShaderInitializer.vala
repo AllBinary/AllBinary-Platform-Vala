@@ -31,7 +31,7 @@ public class SimpleShaderInitializer : ShaderInitializer {
     }
     
 
-    public static SimpleShaderInitializer getInstance() {
+    public new static SimpleShaderInitializer getInstance() {
         return SimpleShaderInitializer.staticGet_instanceC();
     }
 }

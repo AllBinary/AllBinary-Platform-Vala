@@ -25,7 +25,7 @@ public class PlatformImage : JObject {
     
 
     public virtual JObject getImage(JObject graphicsSurface2) {
-        return NullImage.NULL_IMAGE;
+        return JBox.of(NullImage.NULL_IMAGE);
     }
     
 

@@ -19,5 +19,9 @@ public class ABCustomGaugeItem : ABCustomItem {
     public ABCustomGaugeItem(string label, int32 maxValue, int32 initialValue, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
         base(label, backgroundBasicColor, foregroundBasicColor);
     }
+
+    public ABCustomGaugeItem.with5(string label, int32 maxValue, int32 initialValue, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(label, maxValue, initialValue, backgroundBasicColor, foregroundBasicColor);
+    }
 }
 

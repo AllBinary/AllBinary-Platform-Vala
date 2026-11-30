@@ -29,6 +29,10 @@ public class CompoundRotationAnimationInterfaceFactory : CompoundAnimationInterf
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this);
         }
     }
+
+    public CompoundRotationAnimationInterfaceFactory.with2(AnimationInterfaceFactoryInterface[] basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
+    }
     
 
     public override Animation[] createArray(int32 size) {

@@ -38,6 +38,10 @@ public class CommonGameInitialization : BaseGameInitialization {
         base(resourceInitializationArray, portion);
         this.initFieldsCommonGameInitialization();
     }
+
+    public CommonGameInitialization.with2(ResourceInitialization[] resourceInitializationArray, int32 portion) {
+        this(resourceInitializationArray, portion);
+    }
     
 
     public override void init(AbeClientInformationInterface abeClientInformation, CommandListener commandListener, int32 level) {

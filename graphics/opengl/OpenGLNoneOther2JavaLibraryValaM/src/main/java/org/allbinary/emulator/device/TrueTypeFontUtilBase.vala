@@ -21,6 +21,10 @@ public class TrueTypeFontUtilBase : JObject {
     public TrueTypeFontUtilBase(int32 scale) {
         base();
     }
+
+    public TrueTypeFontUtilBase.with1(int32 scale) {
+        this(scale);
+    }
     
 
     public virtual int32 getAsTextureSize(int32 textureSize) {

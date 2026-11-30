@@ -26,6 +26,10 @@ public class ScrollOverImmediateAI : BasicAI {
     public ScrollOverImmediateAI(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
         base(ownerLayerInterface, gameInput);
     }
+
+    public ScrollOverImmediateAI.with2(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

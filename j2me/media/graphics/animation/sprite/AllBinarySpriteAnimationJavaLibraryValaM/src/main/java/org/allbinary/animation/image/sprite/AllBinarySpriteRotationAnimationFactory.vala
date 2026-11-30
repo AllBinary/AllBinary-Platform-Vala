@@ -76,6 +76,10 @@ public class AllBinarySpriteRotationAnimationFactory : BaseImageAnimationFactory
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this);
         }
     }
+
+    public AllBinarySpriteRotationAnimationFactory.with7(Image image, int32[] sequenceArray, int32 width, int32 height, int32 dx, int32 dy, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory);
+    }
     
 
     public virtual void init(int32 dx, int32 dy) {

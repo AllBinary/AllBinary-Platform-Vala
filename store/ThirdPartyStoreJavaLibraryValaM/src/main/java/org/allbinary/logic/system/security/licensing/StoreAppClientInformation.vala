@@ -30,6 +30,10 @@ public class StoreAppClientInformation : AbeClientInformation, LongArrayIdentifi
         this.initFieldsStoreAppClientInformation();
         this.longArrayIdentifier = longArrayIdentifier;
     }
+
+    public StoreAppClientInformation.with5(string name, string version, string specialName, string shortName, int64[] longArrayIdentifier) {
+        this(name, version, specialName, shortName, longArrayIdentifier);
+    }
     
 
     public virtual int64[] getLongArrayIdentifier() {

@@ -28,6 +28,10 @@ public class BasicArrayList : JObject {
         this.initFieldsBasicArrayList();
         this.objectArray = objectArray;
     }
+
+    public BasicArrayList.with1(JObject[] objectArray) {
+        this(objectArray);
+    }
     
 
     public virtual void addAt(int32 index, JObject element) {
@@ -104,7 +108,7 @@ public class BasicArrayList : JObject {
         bool result = true;
         int32 size = list.size();
         for (int32 index = 0; index < size; index++) {
-            if (this.remove(list.@get(index))) {
+            if (this.remove(JBox.of(list.@get(index)))) {
             } else {
                 result = false;
             }

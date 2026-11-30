@@ -26,6 +26,10 @@ public class ScrollOverXImmediateYStopAI : BasicAI {
     public ScrollOverXImmediateYStopAI(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
         base(ownerLayerInterface, gameInput);
     }
+
+    public ScrollOverXImmediateYStopAI.with2(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

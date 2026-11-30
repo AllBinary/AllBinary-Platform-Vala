@@ -30,6 +30,10 @@ public class TempHorizontalItemIndexDx : ItemIndexDx {
         this.initFieldsTempHorizontalItemIndexDx();
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm;
     }
+
+    public TempHorizontalItemIndexDx.with1(ScrollCurrentSelectionForm scrollCurrentSelectionForm) {
+        this(scrollCurrentSelectionForm);
+    }
     
 
     public override int32 getDx(int32 index, ABCustomItem item, int32 dx, int32 dy) {

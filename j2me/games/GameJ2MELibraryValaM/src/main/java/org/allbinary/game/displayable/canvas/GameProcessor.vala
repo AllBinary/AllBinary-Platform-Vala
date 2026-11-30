@@ -30,6 +30,10 @@ public class GameProcessor : Processor {
         this.initFieldsGameProcessor();
         this.gameCanvas = gameCanvas;
     }
+
+    public GameProcessor.with1(AllBinaryGameCanvas gameCanvas) {
+        this(gameCanvas);
+    }
     
 
     public override void process() {

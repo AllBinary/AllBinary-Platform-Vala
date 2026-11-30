@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 // import javax.microedition.lcdui.Graphics
 // import org.allbinary.graphics.color.BasicColor
 // import org.allbinary.graphics.color.BasicColorFactory
@@ -113,7 +113,7 @@ public class Animation : JObject, AnimationInterface, OpenGLSurfaceChangedInterf
     }
     
 
-    public virtual void @set(GL gl) {
+    public virtual void @set(KhronosGL gl) {
     }
     
 

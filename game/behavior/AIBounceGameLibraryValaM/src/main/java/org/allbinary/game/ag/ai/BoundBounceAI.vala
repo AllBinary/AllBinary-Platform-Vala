@@ -42,6 +42,10 @@ public class BoundBounceAI : BasicAI {
         this.layerBounds = layerBounds;
         this.boundsVisitorInterface = boundsVisitorInterface;
     }
+
+    public BoundBounceAI.with4(AllBinaryLayer ownerLayerInterface, GameInput gameInput, LayerBounds layerBounds, BoundsVisitorInterface boundsVisitorInterface) {
+        this(ownerLayerInterface, gameInput, layerBounds, boundsVisitorInterface);
+    }
     
 
     public virtual void paint(Graphics graphics) {

@@ -32,6 +32,10 @@ public class ScoreHudWidget : NumberStringHud {
         base("Pts ", maxscore, location, direction, bufferZone, basicColor);
         this.updateMaxHeight = 14;
     }
+
+    public ScoreHudWidget.with5(int32 maxscore, int32 location, int32 direction, int32 bufferZone, BasicColor basicColor) {
+        this(maxscore, location, direction, bufferZone, basicColor);
+    }
     
 
     public override void updateMeasurement(Graphics graphics) {

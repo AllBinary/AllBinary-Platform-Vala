@@ -53,7 +53,7 @@ public class BaseChangedGameFeatureListener : JObject, GameFeatureListenerInterf
 
     public virtual void onGameFeatureChange(GameFeatureEvent gameFeatureEvent) {
         this.logUtil.putF(new StringMaker().append(this.gameFeatureUtil.GAME_FEATURE_CHANGED).append(gameFeatureEvent.getWhatChanged()).toString(), this, this.gameFeatureUtil.ON_GAME_FEATURE_CHANGE);
-        this.list.add(gameFeatureEvent.getGameOption());
+        this.list.add(JBox.of(gameFeatureEvent.getGameOption()));
         this.setChanged(true);
     }
     

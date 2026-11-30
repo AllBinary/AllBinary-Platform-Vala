@@ -51,9 +51,9 @@ public class InGameFeatures : Init {
         if (features.isFeature(TouchFeatureFactory.getInstance().SHOW_SCREEN_BUTTONS) || features.isFeature(TouchFeatureFactory.getInstance().AUTO_HIDE_SHOW_SCREEN_BUTTONS) || features.isFeature(TouchFeatureFactory.getInstance().HIDE_SCREEN_BUTTONS)) {
             BasicArrayList exclusiveScreenButtonsVector = new BasicArrayListD();
             TouchFeatureFactory touchFeatureFactory = TouchFeatureFactory.getInstance();
-            exclusiveScreenButtonsVector.add(touchFeatureFactory.AUTO_HIDE_SHOW_SCREEN_BUTTONS);
-            exclusiveScreenButtonsVector.add(touchFeatureFactory.SHOW_SCREEN_BUTTONS);
-            exclusiveScreenButtonsVector.add(touchFeatureFactory.HIDE_SCREEN_BUTTONS);
+            exclusiveScreenButtonsVector.add(JBox.of(touchFeatureFactory.AUTO_HIDE_SHOW_SCREEN_BUTTONS));
+            exclusiveScreenButtonsVector.add(JBox.of(touchFeatureFactory.SHOW_SCREEN_BUTTONS));
+            exclusiveScreenButtonsVector.add(JBox.of(touchFeatureFactory.HIDE_SCREEN_BUTTONS));
             inGameFeatureChoiceGroups.add(LABEL, exclusiveScreenButtonsVector);
         }
     }
@@ -62,8 +62,8 @@ public class InGameFeatures : Init {
     private void addToInGameMenu() {
         OrientationData orientationData = OrientationData.getInstance();
         BasicArrayList inGameExclusiveOrientationSensorVector = new BasicArrayListD();
-        inGameExclusiveOrientationSensorVector.add(SensorFeatureFactory.getInstance().ORIENTATION_SENSORS);
-        inGameExclusiveOrientationSensorVector.add(SensorFeatureFactory.getInstance().NO_ORIENTATION);
+        inGameExclusiveOrientationSensorVector.add(JBox.of(SensorFeatureFactory.getInstance().ORIENTATION_SENSORS));
+        inGameExclusiveOrientationSensorVector.add(JBox.of(SensorFeatureFactory.getInstance().NO_ORIENTATION));
         InGameFeatureChoiceGroups.getExclusiveInstance().add(orientationData.ORIENTATION_SENSOR_INPUT, inGameExclusiveOrientationSensorVector);
     }
     

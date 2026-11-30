@@ -38,7 +38,7 @@ public class OpenGLESImageProperties : JObject {
     this.redf = 1.0f;
     this.greenf = 1.0f;
     this.bluef = 1.0f;
-    this.alphaf = 0.0;
+    this.alphaf = 0.0f;
     }
 
     public OpenGLESImageProperties() {

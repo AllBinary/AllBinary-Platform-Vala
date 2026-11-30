@@ -31,6 +31,10 @@ public class FormPaintable : Paintable {
         this.initFieldsFormPaintable();
         this.form = form;
     }
+
+    public FormPaintable.with1(PaintableForm form) {
+        this(form);
+    }
     
 
     public override void paint(Graphics graphics) {

@@ -31,6 +31,10 @@ public class MultiplayerBehavior : JObject {
     public MultiplayerBehavior(string username) {
         base();
     }
+
+    public MultiplayerBehavior.with1(string username) {
+        this(username);
+    }
     
 
     public virtual void startTick() {

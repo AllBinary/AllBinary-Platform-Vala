@@ -78,6 +78,10 @@ public class BasicPopupMenuPaintable : Paintable, UpdateMyFontInterface {
         }
         this.init(rectangle);
     }
+
+    public BasicPopupMenuPaintable.with3(Rectangle rectangle, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(rectangle, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {
@@ -94,7 +98,7 @@ public class BasicPopupMenuPaintable : Paintable, UpdateMyFontInterface {
             BORDER = MyFontProcessor.defaultCharWidth(font) * 2;
         }
         this.BORDER = BORDER;
-        this.heightOffset = this.rectangle.getHeight() - (font.getHeight() * BasicPopupMenuPaintable.NAME.length());
+        this.heightOffset = this.rectangle.getHeight() - (font.getHeight() * JString.length(BasicPopupMenuPaintable.NAME));
         if (OpenGLFeatureUtil.getInstance().isAnyThreed()) {
             this.heightOffset -= font.getHeight() + 2;
             if (AndroidUtil.isAndroid()) {

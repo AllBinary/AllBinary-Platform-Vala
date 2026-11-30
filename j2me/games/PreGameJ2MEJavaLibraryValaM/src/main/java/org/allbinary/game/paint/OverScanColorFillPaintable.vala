@@ -23,6 +23,10 @@ public class OverScanColorFillPaintable : ColorFillPaintable {
     public OverScanColorFillPaintable(BasicColor basicColor) {
         base(basicColor);
     }
+
+    public OverScanColorFillPaintable.with1(BasicColor basicColor) {
+        this(basicColor);
+    }
     
 
     public override void paint(Graphics graphics) {

@@ -22,6 +22,10 @@ public class CollidableNeverCollideBehavior : CollidableBaseBehavior {
     public CollidableNeverCollideBehavior(bool isCollidable) {
         base(isCollidable);
     }
+
+    public CollidableNeverCollideBehavior.with1(bool isCollidable) {
+        this(isCollidable);
+    }
     
 
     public override bool isCollision(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer allbinaryCollidableLayer) {

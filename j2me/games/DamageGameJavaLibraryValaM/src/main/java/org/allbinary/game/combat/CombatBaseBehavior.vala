@@ -45,6 +45,10 @@ public class CombatBaseBehavior : JObject {
         this.damageableBaseBehavior = damageableBaseBehavior;
         this.destroyableBaseBehavior = destroyableBaseBehavior;
     }
+
+    public CombatBaseBehavior.with2(DamageableBaseBehavior damageableBaseBehavior, DestroyableBaseBehavior destroyableBaseBehavior) {
+        this(damageableBaseBehavior, destroyableBaseBehavior);
+    }
     
 
     public virtual DamageableBaseBehavior getDamageableBaseBehavior() {

@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 // import javax.microedition.lcdui.Graphics
 // import org.allbinary.graphics.Rectangle
 // import org.allbinary.graphics.color.BasicColor
@@ -64,9 +64,13 @@ public class AllBinaryGameLayer : AllBinaryLayer, ViewPositionEventListenerInter
         base(name, layerInfo, viewPosition);
         this.initFieldsAllBinaryGameLayer();
     }
+
+    public AllBinaryGameLayer.with3(string name, Rectangle layerInfo, ViewPositionBase viewPosition) {
+        this(name, layerInfo, viewPosition);
+    }
     
 
-    public virtual void @set(GL gl) {
+    public virtual void @set(KhronosGL gl) {
         JSystem.fatal(new JException("Exception", this.commonStrings.NOT_IMPLEMENTED));
     }
     

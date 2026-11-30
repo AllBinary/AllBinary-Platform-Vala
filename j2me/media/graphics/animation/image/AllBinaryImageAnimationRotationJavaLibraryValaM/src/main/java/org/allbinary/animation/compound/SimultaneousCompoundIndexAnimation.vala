@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.animation.compound
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 // import javax.microedition.lcdui.Graphics
 // import org.allbinary.animation.AnimationBehavior
 // import org.allbinary.animation.IndexedAnimation
@@ -33,6 +33,10 @@ public class SimultaneousCompoundIndexAnimation : IndexedAnimation {
         base(animationBehavior);
         this.initFieldsSimultaneousCompoundIndexAnimation();
         this.animationInterfaceArray = animationInterfaceArray;
+    }
+
+    public SimultaneousCompoundIndexAnimation.with2(IndexedAnimation[] animationInterfaceArray, AnimationBehavior animationBehavior) {
+        this(animationInterfaceArray, animationBehavior);
     }
     
 
@@ -95,7 +99,7 @@ public class SimultaneousCompoundIndexAnimation : IndexedAnimation {
     }
     
 
-    public override void @set(GL gl) {
+    public override void @set(KhronosGL gl) {
         for (int32 index = this.animationInterfaceArray.length; --index >= 0; ) {
             this.animationInterfaceArray[index].@set(gl);
         }

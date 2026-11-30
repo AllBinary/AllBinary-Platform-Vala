@@ -22,5 +22,9 @@ public class AnalogControllerConfigurationEvent : AllBinaryEventObject {
     public AnalogControllerConfigurationEvent(JObject anyType) {
         base(anyType);
     }
+
+    public AnalogControllerConfigurationEvent.with1(JObject anyType) {
+        this(anyType);
+    }
 }
 

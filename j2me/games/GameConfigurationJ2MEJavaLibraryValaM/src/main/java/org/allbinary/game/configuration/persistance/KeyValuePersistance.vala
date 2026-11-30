@@ -43,6 +43,10 @@ public class KeyValuePersistance : BasicPersitance {
         base(recordId);
         this.initFieldsKeyValuePersistance();
     }
+
+    public KeyValuePersistance.with1(string recordId) {
+        this(recordId);
+    }
     
 
     public virtual void loadAll(AbeClientInformationInterface abeClientInformation) {
@@ -52,7 +56,7 @@ public class KeyValuePersistance : BasicPersitance {
 
     public virtual void loadAllSize(AbeClientInformationInterface abeClientInformation, int32 size) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             RecordEnumeration recordEnum = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
             ABHashtable hashtable = null;
@@ -79,11 +83,11 @@ public class KeyValuePersistance : BasicPersitance {
                         hashtable.put(JString.box(name), JString.box(value));
                     }
                     this.valueList.add(hashtable);
-                    this.idList.add(smallIntegerSingletonFactory.getAt(id));
+                    this.idList.add(JBox.of(smallIntegerSingletonFactory.getAt(id)));
                 }
             }
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.persistanceStrings.LOAD_ALL);
                 recordStore.closeRecordStore();
@@ -94,7 +98,7 @@ public class KeyValuePersistance : BasicPersitance {
 
     public virtual void save(AbeClientInformationInterface abeClientInformation, ABHashtable hashtable) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             this.logUtil.putF(new StringMaker().append(this.persistanceStrings.SAVING).append(StringUtil.getInstance().toString1(hashtable)).toString(), this, this.commonStrings.SAVE);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -115,7 +119,7 @@ public class KeyValuePersistance : BasicPersitance {
             int8[] savedGameBytes = tsUtil.getByteArray(byteArrayOutputStream.toString());
             recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             if (recordStore != null) {
                 PreLogUtil.put(this.persistanceStrings.CLOSING_RECORDSTORE, this, this.commonStrings.SAVE);
                 recordStore.closeRecordStore();

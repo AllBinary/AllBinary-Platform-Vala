@@ -36,6 +36,10 @@ public class ColorFillBasePaintable : Paintable, ColorCompositeInterface, BasicC
         this.initFieldsColorFillBasePaintable();
         this.setBasicColorP(basicColor);
     }
+
+    public ColorFillBasePaintable.with1(BasicColor basicColor) {
+        this(basicColor);
+    }
     
 
     public override void setBasicColorP(BasicColor basicColor) {

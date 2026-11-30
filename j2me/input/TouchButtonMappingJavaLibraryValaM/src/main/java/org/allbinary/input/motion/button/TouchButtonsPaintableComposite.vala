@@ -67,6 +67,10 @@ public class TouchButtonsPaintableComposite : ProcessPaintable, CompleteMotionGe
         CompleteMotionGestureInputEventHandler.getInstance().addListenerInterface(this);
         this.touchButtonsPaintable = new TouchButtonsMappingPaintable(basicColor);
     }
+
+    public TouchButtonsPaintableComposite.with2(InputMappingInterface inputMappingInterface, BasicColor basicColor) {
+        this(inputMappingInterface, basicColor);
+    }
     
 
     public virtual void onEvent(AllBinaryEventObject eventObject) {

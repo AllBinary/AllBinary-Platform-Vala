@@ -26,6 +26,10 @@ public class PCGameKey : Input {
             InputFactory.getInstance().add(id, this);
         }
     }
+
+    public PCGameKey.with2(int32 keyCode, string name) {
+        this(keyCode, name);
+    }
     
 
     public override string toString() {

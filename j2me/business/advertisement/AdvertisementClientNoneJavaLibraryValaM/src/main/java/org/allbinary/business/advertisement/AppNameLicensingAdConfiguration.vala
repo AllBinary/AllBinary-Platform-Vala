@@ -6,7 +6,7 @@ public class AppNameLicensingAdConfiguration : AdConfiguration {
     
 
     public AppNameLicensingAdConfiguration() {
-        base(new JObject[] {StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING});
+        base(new JObject[] {JString.box(StringUtil.getInstance().EMPTY_STRING), JString.box(StringUtil.getInstance().EMPTY_STRING), JString.box(StringUtil.getInstance().EMPTY_STRING)});
     }
 }
 

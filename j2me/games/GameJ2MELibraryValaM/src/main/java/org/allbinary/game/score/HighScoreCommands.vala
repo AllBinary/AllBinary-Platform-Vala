@@ -33,9 +33,9 @@ public class HighScoreCommands : JObject {
 
     // Java field initializers run after the base constructor
     private void initFieldsHighScoreCommands() {
-    this.DISPLAY = new Command("Scores", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.PERSONAL = new Command("Personal", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
-    this.WORLD = new Command("World", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.DISPLAY = new Command.with4("Scores", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.PERSONAL = new Command.with4("Personal", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+    this.WORLD = new Command.with4("World", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
     }
 
     public HighScoreCommands() {

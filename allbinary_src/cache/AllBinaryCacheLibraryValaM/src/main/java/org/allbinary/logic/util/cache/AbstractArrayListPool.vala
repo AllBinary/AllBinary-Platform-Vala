@@ -36,6 +36,10 @@ public class AbstractArrayListPool : JObject, PoolInterface, CacheInterface {
         this.initFieldsAbstractArrayListPool();
         this.cacheableInterfaceFactoryInterface = cacheableInterfaceFactoryInterface;
     }
+
+    public AbstractArrayListPool.with1(CacheableInterfaceFactoryInterface cacheableInterfaceFactoryInterface) {
+        this(cacheableInterfaceFactoryInterface);
+    }
     
 
     public virtual void clear() {

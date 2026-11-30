@@ -51,6 +51,10 @@ public class ScrollCurrentSelectionForm : ScrollSelectionForm, UpdateMyFontInter
         this.initFieldsScrollCurrentSelectionForm();
         this.moveForSmallScreen = moveForSmallScreen;
     }
+
+    public ScrollCurrentSelectionForm.with8(string title, ABCustomItem[] items, ItemPaintableFactory formPaintableFactory, int32 border, int32 adjustedExtraBorder, bool moveForSmallScreen, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public override void init(Rectangle rectangle, FormType formType) {

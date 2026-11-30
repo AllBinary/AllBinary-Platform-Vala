@@ -35,8 +35,8 @@ public class ScaleProperties : JObject {
 
     // Java field initializers run after the base constructor
     private void initFieldsScaleProperties() {
-    this.scaleX = 0.0;
-    this.scaleY = 0.0;
+    this.scaleX = 0.0f;
+    this.scaleY = 0.0f;
     this.scaleWidth = 0;
     this.scaleHeight = 0;
     this.shouldScale = false;

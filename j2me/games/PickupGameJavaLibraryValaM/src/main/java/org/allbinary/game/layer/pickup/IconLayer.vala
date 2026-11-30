@@ -46,6 +46,10 @@ public class IconLayer : AllBinaryLayer {
         this.initFieldsIconLayer();
         this.animationInterface = animationInterface;
     }
+
+    public IconLayer.with3(Animation animationInterface, int32 width, int32 height) {
+        this(animationInterface, width, height);
+    }
     
 
     public override void paint(Graphics graphics) {

@@ -38,6 +38,10 @@ public class MultiKeyPressesAI : KeyPressesAI {
         this.initFieldsMultiKeyPressesAI();
         this.update();
     }
+
+    public MultiKeyPressesAI.with3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(hashtable, ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {
@@ -50,14 +54,14 @@ public class MultiKeyPressesAI : KeyPressesAI {
         int32 size = keys.length;
         if (this.isOn()) {
             for (int32 index = 0; index < size; index++) {
-                int32 key = keys[index].intValue();
+                int32 key = ((int32) keys[index]);
                 if (key != -1) {
                     gameInput.add(this.gameKeyEventFactory.getInstanceForKey(this, key));
                 }
             }
         } else {
             for (int32 index = 0; index < size; index++) {
-                int32 key = keys[index].intValue();
+                int32 key = ((int32) keys[index]);
                 if (key != -1) {
                     gameInput.addForRemoval(this.gameKeyEventFactory.getInstanceForKey(this, key));
                 }

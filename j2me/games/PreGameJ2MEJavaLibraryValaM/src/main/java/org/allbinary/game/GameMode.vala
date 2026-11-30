@@ -57,6 +57,10 @@ public class GameMode : JObject {
         this.initFieldsGameMode();
         this.setName(name);
     }
+
+    public GameMode.with1(string name) {
+        this(name);
+    }
     
 
     private void setName(string name) {

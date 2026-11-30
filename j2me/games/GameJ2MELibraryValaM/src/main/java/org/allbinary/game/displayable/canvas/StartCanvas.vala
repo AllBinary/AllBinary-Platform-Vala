@@ -17,7 +17,7 @@
 // import javax.microedition.lcdui.Command
 // import javax.microedition.lcdui.CommandListener
 // import javax.microedition.lcdui.Graphics
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import org.allbinary.J2MEUtil
 // import org.allbinary.animation.Animation
 // import org.allbinary.animation.IndexedAnimationBehavior
@@ -196,9 +196,13 @@ public class StartCanvas : RunnableCanvas, GameCanvasRunnableInterface, MenuList
         }
         DisplayChangeEventHandler.getInstance().addListenerInterface(this);
     }
+
+    public StartCanvas.with7(AbeClientInformationInterface abeClientInformation, CommandListener commandListener, HighScoresFactoryInterface highScoresFactoryInterface, Paintable paintable, InitUpdatePaintable overlayPaintable, BasicBuildGameInitializerFactory gameInitializationInterfaceFactoryInterface, bool isContinue) {
+        this(abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue);
+    }
     
 
-    public override void onEvent(AllBinaryEventObject eventObject) {
+    public virtual void onEvent(AllBinaryEventObject eventObject) {
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this);
     }
     
@@ -223,26 +227,26 @@ public class StartCanvas : RunnableCanvas, GameCanvasRunnableInterface, MenuList
             return commandArray;
         } else {
             BasicArrayList commandList = new BasicArrayListD();
-            commandList.add(gameCommandsFactory.START_COMMAND);
+            commandList.add(JBox.of(gameCommandsFactory.START_COMMAND));
             InApplicationPurchaseFactory inApplicationPurchaseFactory = InApplicationPurchaseFactory.getInstance();
             if (inApplicationPurchaseFactory.isEnabled()) {
                 BasicArrayList list = LockableFeatureFactory.getInstance().getList();
                 if (list.size() > 0 && !inApplicationPurchaseFactory.isPurchased(((LockableFeature) list.@get(0)))) {
-                    commandList.add(gameCommandsFactory.BUY_COMMAND);
+                    commandList.add(JBox.of(gameCommandsFactory.BUY_COMMAND));
                 }
             }
-            commandList.add(HighScoreCommands.getInstance().DISPLAY);
+            commandList.add(JBox.of(HighScoreCommands.getInstance().DISPLAY));
             {
                 bool isOverScan = OperatingSystemFactory.getInstance().getOperatingSystemInstance().isOverScan();
                 if (SWTUtil.isSWT) {
-                    commandList.add(GameInputMappingCanvas.DISPLAY);
+                    commandList.add(JBox.of(GameInputMappingCanvas.DISPLAY));
                 } else if (!isOverScan) {
-                    commandList.add(gameCommandsFactory.DISPLAY_OPTIONS);
-                    commandList.add(gameCommandsFactory.DISPLAY_LOAD_FORM);
-                    commandList.add(GameInputMappingCanvas.DISPLAY);
+                    commandList.add(JBox.of(gameCommandsFactory.DISPLAY_OPTIONS));
+                    commandList.add(JBox.of(gameCommandsFactory.DISPLAY_LOAD_FORM));
+                    commandList.add(JBox.of(GameInputMappingCanvas.DISPLAY));
                 }
             } /* catch (Exception e): a thrown Java exception stops the program */
-            commandList.add(gameCommandsFactory.DISPLAY_ABOUT);
+            commandList.add(JBox.of(gameCommandsFactory.DISPLAY_ABOUT));
             JObject[] commandArray = commandList.toArray();
             return commandArray;
         }
@@ -270,7 +274,7 @@ public class StartCanvas : RunnableCanvas, GameCanvasRunnableInterface, MenuList
     }
     
 
-    public override void itemStateChanged(Item item) {
+    public virtual void itemStateChanged(LcduiItem item) {
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this);
     }
     
@@ -293,7 +297,7 @@ public class StartCanvas : RunnableCanvas, GameCanvasRunnableInterface, MenuList
     }
     
 
-    public override int32 getSourceId() {
+    public virtual int32 getSourceId() {
         return StartCanvas.id;
     }
     
@@ -414,7 +418,7 @@ public class StartCanvas : RunnableCanvas, GameCanvasRunnableInterface, MenuList
     }
     
 
-    public override void paintThreed(Graphics graphics) {
+    public virtual void paintThreed(Graphics graphics) {
         this.paintableInterface.paintThreed(graphics);
         this.paintedSpecialAnimationInterface.paintThreedXYZ(graphics, 0, 0, 0);
     }
@@ -441,13 +445,13 @@ public class StartCanvas : RunnableCanvas, GameCanvasRunnableInterface, MenuList
                 }
             }
         }
-        this.setState(JNumber.box(newState));
+        this.setState(newState);
         this.updateDemoState();
     }
     
 
     public virtual void updateDemoState() {
-        PreLogUtil.put(SmallIntegerSingletonFactory.getInstance().createInstance(this.state).toString(), this, this.SET_STATE);
+        PreLogUtil.put(((int32) SmallIntegerSingletonFactory.getInstance().createInstance(this.state)).to_string(), this, this.SET_STATE);
         this.getBasicGameDemoPaintable().setState(this.state);
         if (this.state == 0) {
             this.highScoresPaintable = NullPaintable.getInstance();
@@ -575,11 +579,11 @@ public class StartCanvas : RunnableCanvas, GameCanvasRunnableInterface, MenuList
     }
     
 
-    public override void setGameState(GameState gameState) {
+    public virtual void setGameState(GameState gameState) {
     }
     
 
-    public override GameState getGameState() {
+    public virtual GameState getGameState() {
         return this.gameStateFactory.PLAYING_GAME_STATE;
     }
     
@@ -712,7 +716,7 @@ public class StartCanvas : RunnableCanvas, GameCanvasRunnableInterface, MenuList
     }
     
 
-    public virtual string getTitle() {
+    public override string getTitle() {
         return base.getTitle();
     }
     

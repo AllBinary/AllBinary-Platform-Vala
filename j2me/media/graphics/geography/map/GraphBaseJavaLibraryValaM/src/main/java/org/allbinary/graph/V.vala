@@ -1,9 +1,9 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graph
 
-public class V : JObject {
+public class GraphV : JObject {
 
-    public V() {
+    public GraphV() {
         base();
     }
     

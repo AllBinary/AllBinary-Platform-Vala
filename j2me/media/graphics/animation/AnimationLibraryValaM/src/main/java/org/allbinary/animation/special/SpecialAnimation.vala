@@ -38,6 +38,10 @@ public class SpecialAnimation : IndexedAnimation, SpecialAnimationInterface, Ind
     public SpecialAnimation(AnimationBehavior animationBehavior) {
         base(animationBehavior);
     }
+
+    public SpecialAnimation.with1(AnimationBehavior animationBehavior) {
+        this(animationBehavior);
+    }
     
 
     public override void nextFrame() {

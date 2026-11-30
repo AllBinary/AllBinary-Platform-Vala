@@ -50,7 +50,7 @@ public class OpenGLImageSpecificFactory : JObject {
 
     public virtual void setImageFactory(OpenGLImageFactory imageFactory) {
         this.imageFactory = imageFactory;
-        PreLogUtil.put(new StringMaker().append("Selected Image Factory: ").append(StringUtil.getInstance().toString1(this.imageFactory)).toString(), this, "setImageFactory");
+        PreLogUtil.put(new StringMaker().append("Selected Image Factory: ").append(StringUtil.getInstance().toString1(JBox.of(this.imageFactory))).toString(), this, "setImageFactory");
     }
     
 

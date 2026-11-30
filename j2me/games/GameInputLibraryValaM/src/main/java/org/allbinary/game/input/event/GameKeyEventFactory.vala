@@ -65,7 +65,7 @@ public class GameKeyEventFactory : JObject {
         int32 size = InputFactory.getInstance().MAX_;
         for (int32 index = this.MAX_SOURCES; --index >= 0; ) {
             for (int32 index2 = size; --index2 >= 0; ) {
-                this.ARRAY[index, index2] = GameKeyEvent.createEvent(nullUtil.NULL_OBJECT, index, index2);
+                this.ARRAY[index, index2] = GameKeyEvent.createEvent(JBox.of(nullUtil.NULL_OBJECT), index, index2);
             }
         }
     }

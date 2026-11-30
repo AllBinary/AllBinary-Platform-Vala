@@ -110,14 +110,14 @@ public class LicenseInitInfoUtil : JObject {
                 AbDataInputStream iData = new AbDataInputStream(iFile);
                 LicenseInitInfo initInfo = new LicenseInitInfo();
                 int8[] decodedByteArray = DatabaseEncoder.decode(iData.readUTF());
-                string licenseIdDecoded = decodedByteArray;
+                string licenseIdDecoded = JString.fromBytes(decodedByteArray, 0, (decodedByteArray).length);
                 initInfo.setLicenseId(new WeakCrypt(1).decrypt(licenseIdDecoded));
                 int32 numberOfLicenseServers = iData.readInt();
                 string NEXT_FILE = new StringMaker().append(CommonLabels.getInstance().NEXT).append(" License Server From File: ").toString();
                 string licenseServerDecoded = null;
                 for (int32 index = 0; index < numberOfLicenseServers; index++) {
                     decodedByteArray = DatabaseEncoder.decode(iData.readUTF());
-                    licenseServerDecoded = decodedByteArray;
+                    licenseServerDecoded = JString.fromBytes(decodedByteArray, 0, (decodedByteArray).length);
                     initInfo.setServer(new WeakCrypt(3).decrypt(licenseServerDecoded), index);
                     this.logUtil.putF(JString.ofString(NEXT_FILE) + JString.ofString(initInfo.getServer(index)), this, METHOD_NAME);
                 }

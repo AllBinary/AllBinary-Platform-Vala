@@ -35,11 +35,11 @@ public class MyCommandsFactory : JObject {
 
     // Java field initializers run after the base constructor
     private void initFieldsMyCommandsFactory() {
-    this.NO_COMMAND = new Command(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, -1, -1);
-    this.GAUGE_CHANGE = new Command("GAUGE_CHANGE", StringUtil.getInstance().EMPTY_STRING, Command.ITEM, 1);
-    this.SET_DISPLAYABLE = new Command("Display", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
-    this.PAUSE_COMMAND = new Command("Pause", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 0);
-    this.RESUME_COMMAND = new Command("Resume", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 0);
+    this.NO_COMMAND = new Command.with4(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, -1, -1);
+    this.GAUGE_CHANGE = new Command.with4("GAUGE_CHANGE", StringUtil.getInstance().EMPTY_STRING, Command.ITEM, 1);
+    this.SET_DISPLAYABLE = new Command.with4("Display", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2);
+    this.PAUSE_COMMAND = new Command.with4("Pause", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 0);
+    this.RESUME_COMMAND = new Command.with4("Resume", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 0);
     }
     
 

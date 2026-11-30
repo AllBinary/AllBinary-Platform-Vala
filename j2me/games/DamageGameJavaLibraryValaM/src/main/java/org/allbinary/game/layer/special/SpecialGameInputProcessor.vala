@@ -30,5 +30,9 @@ public class SpecialGameInputProcessor : GameInputProcessor {
         this.initFieldsSpecialGameInputProcessor();
         this.collidableDestroyableDamageableLayer = collidableDestroyableDamageableLayer;
     }
+
+    public SpecialGameInputProcessor.with1(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer) {
+        this(collidableDestroyableDamageableLayer);
+    }
 }
 

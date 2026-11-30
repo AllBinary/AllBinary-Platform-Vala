@@ -30,6 +30,10 @@ public class ScrollSelectionFormHorizontalDx : ItemIndexDx {
         this.initFieldsScrollSelectionFormHorizontalDx();
         this.scrollSelectionForm = scrollSelectionForm;
     }
+
+    public ScrollSelectionFormHorizontalDx.with1(ScrollSelectionForm scrollSelectionForm) {
+        this(scrollSelectionForm);
+    }
     
 
     public override int32 getDx(int32 index, ABCustomItem item, int32 dx, int32 dy) {

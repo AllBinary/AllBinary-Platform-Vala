@@ -33,6 +33,10 @@ public class CollidableDestroyableDamageableBehavior : CollidableBaseBehavior {
         base(collidable);
         this.initFieldsCollidableDestroyableDamageableBehavior();
     }
+
+    public CollidableDestroyableDamageableBehavior.with1(bool collidable) {
+        this(collidable);
+    }
     
 
     public override bool isCollision(CollidableCompositeLayer ownerLayer, CollidableCompositeLayer collisionLayer) {

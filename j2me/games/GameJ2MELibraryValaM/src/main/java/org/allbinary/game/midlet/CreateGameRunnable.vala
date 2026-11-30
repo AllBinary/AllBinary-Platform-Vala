@@ -45,6 +45,10 @@ public class CreateGameRunnable : JObject, Runnable {
         this.hashtable = hashtable;
         this.startGameMidletEvent = new DemoGameMidletEvent(this, DemoGameMidletStateFactory.getInstance().START_GAME);
     }
+
+    public CreateGameRunnable.with2(DemoGameMidlet demoGameMidlet, ABHashtable hashtable) {
+        this(demoGameMidlet, hashtable);
+    }
     
 
     public virtual void run() {

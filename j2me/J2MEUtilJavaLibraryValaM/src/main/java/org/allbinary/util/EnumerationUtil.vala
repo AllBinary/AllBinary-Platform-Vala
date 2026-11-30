@@ -46,14 +46,14 @@ public class EnumerationUtil : JObject {
     
 
     public virtual JObject nextElement(Enumeration enumeration) {
-        return enumeration.nextElement();
+        return JBox.of(enumeration.nextElement());
     }
     
 
     public virtual JObject[] getAsArray(Enumeration enumeration) {
         BasicArrayList basicArrayList = new BasicArrayListD();
         while (this.hasMoreElements(enumeration)) {
-            basicArrayList.add(this.nextElement(enumeration));
+            basicArrayList.add(JBox.of(this.nextElement(enumeration)));
         }
         return basicArrayList.toArray();
     }

@@ -25,8 +25,5 @@ public class LicenseServerInitFileUtil : JObject {
     public virtual void init() {
     }
     
-
-    private void write() {
-    }
 }
 

@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.emulator.swt
-// import org.eclipse.swt.widgets.Display
+// import org.eclipse.swt.widgets.EclipseDisplay
 
 public class SWTRunnableProcessor : SWTProcessor {
     private static SWTRunnableProcessor? instanceR;
@@ -28,7 +28,7 @@ public class SWTRunnableProcessor : SWTProcessor {
     }
     
 
-    public static SWTRunnableProcessor getInstance() {
+    public new static SWTRunnableProcessor getInstance() {
         return SWTRunnableProcessor.staticGet_instanceR();
     }
     
@@ -38,7 +38,7 @@ public class SWTRunnableProcessor : SWTProcessor {
     }
     
 
-    public override void process(Display display) {
+    public override void process(EclipseDisplay display) {
         this.runnable.run();
     }
 }

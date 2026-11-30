@@ -120,7 +120,7 @@ public class AngleFactory : JObject {
     }
     
 
-    public static void main(string[] args) {
+    public static void jmain(string[] args) {
         StringMaker stringMaker = new StringMaker();
         AngleFactory angleFactory = AngleFactory.getInstance();
         for (int32 index = 0; index < 360; index++) {

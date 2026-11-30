@@ -83,6 +83,10 @@ public class ImageCaptionIndexedAnimationFactory : JObject, AnimationInterfaceFa
         this.soundInterface = soundInterface;
         this.animationBehaviorFactory = animationBehaviorFactory;
     }
+
+    public ImageCaptionIndexedAnimationFactory.with11(Image captionImage, Image spriteMovieImage, Sound soundInterface, int32 frameWidth, int32 frameHeight, int32 captionDx, int32 captionDy, int32 dx, int32 dy, int32 time, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

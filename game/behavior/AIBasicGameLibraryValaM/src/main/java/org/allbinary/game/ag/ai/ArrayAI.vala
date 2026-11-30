@@ -34,6 +34,10 @@ public class ArrayAI : BasicAI {
         this.initFieldsArrayAI();
         this.artificialIntelligenceInterfaceArray = artificialIntelligenceInterface;
     }
+
+    public ArrayAI.with3(ArtificialIntelligenceInterface[] artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
+    }
     
 
     public override void processAI(AllBinaryLayerManager allBinaryLayerManager) {

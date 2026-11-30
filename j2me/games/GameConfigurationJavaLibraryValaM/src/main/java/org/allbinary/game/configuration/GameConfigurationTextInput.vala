@@ -62,7 +62,11 @@ public class GameConfigurationTextInput : JObject {
         this.initFieldsGameConfigurationTextInput();
         this.setText(text);
         this.setLabel(label);
-        GameConfigurationTextInput.staticGet_hashtable().put(this.getLabel(), this);
+        GameConfigurationTextInput.staticGet_hashtable().put(JBox.of(this.getLabel()), this);
+    }
+
+    public GameConfigurationTextInput.with2(string label, string text) {
+        this(label, text);
     }
     
 

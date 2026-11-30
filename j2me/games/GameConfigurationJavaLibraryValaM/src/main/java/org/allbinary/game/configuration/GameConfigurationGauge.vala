@@ -20,7 +20,11 @@ public class GameConfigurationGauge : Gauge {
     
 
     public GameConfigurationGauge(GameConfiguration gameConfiguration) {
-        base(gameConfiguration.getName(), gameConfiguration.isModifiable().booleanValue(), gameConfiguration.getMaxValue().intValue() - gameConfiguration.getMinValue().intValue(), gameConfiguration.getValue().intValue() - gameConfiguration.getMinValue().intValue());
+        base(gameConfiguration.getName(), ((bool) gameConfiguration.isModifiable()), ((int32) gameConfiguration.getMaxValue()) - ((int32) gameConfiguration.getMinValue()), ((int32) gameConfiguration.getValue()) - ((int32) gameConfiguration.getMinValue()));
+    }
+
+    public GameConfigurationGauge.with1(GameConfiguration gameConfiguration) {
+        this(gameConfiguration);
     }
 }
 

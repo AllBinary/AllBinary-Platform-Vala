@@ -20,7 +20,7 @@
 // import java.nio.IntBuffer
 // import org.allbinary.logic.string.StringUtil
 
-public class NullGL10 : JObject, GL10, GL {
+public class NullGL10 : JObject, GL10, KhronosGL {
     public static NullGL10? NULL_GL10;
     private static bool staticSet_NULL_GL10 = false;
     public static NullGL10 staticGet_NULL_GL10() {

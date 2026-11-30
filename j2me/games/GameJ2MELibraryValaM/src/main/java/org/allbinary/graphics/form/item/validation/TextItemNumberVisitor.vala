@@ -41,15 +41,15 @@ public class TextItemNumberVisitor : Visitor {
         if (JString.length(value) < 2) {
             StringValidationUtil stringValidationUtil = StringValidationUtil.getInstance();
             if (stringValidationUtil.isNumber(value)) {
-                return BooleanFactory.getInstance().TRUE_;
+                return JBox.of(BooleanFactory.getInstance().TRUE_);
             } else {
                 {
                     TextNotificationUtil.getInstance().fireError("Numbers Only");
                 } /* catch (Exception e): a thrown Java exception stops the program */
-                return BooleanFactory.getInstance().FALSE_;
+                return JBox.of(BooleanFactory.getInstance().FALSE_);
             }
         } else {
-            return BooleanFactory.getInstance().FALSE_;
+            return JBox.of(BooleanFactory.getInstance().FALSE_);
         }
     }
 }

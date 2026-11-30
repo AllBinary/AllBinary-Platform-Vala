@@ -30,6 +30,10 @@ public class TempHorizontalFormProcessor : Processor {
         this.initFieldsTempHorizontalFormProcessor();
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm;
     }
+
+    public TempHorizontalFormProcessor.with1(ScrollCurrentSelectionForm scrollCurrentSelectionForm) {
+        this(scrollCurrentSelectionForm);
+    }
     
 
     public override void process() {

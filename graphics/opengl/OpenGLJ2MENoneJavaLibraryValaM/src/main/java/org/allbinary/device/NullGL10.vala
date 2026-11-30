@@ -16,7 +16,7 @@
 // package org.allbinary.device
 // import javax.microedition.khronos.opengles.GL10
 
-public class NullGL10 : JObject, GL10, GL {
+public class NullGL10 : JObject, GL10, KhronosGL {
     public static NullGL10? NULL_GL10;
     private static bool staticSet_NULL_GL10 = false;
     public static NullGL10 staticGet_NULL_GL10() {

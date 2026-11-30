@@ -38,6 +38,10 @@ public class AdjustedSpriteIndexedAnimation : SpriteIndexedAnimation {
         this.dx = dx;
         this.dy = dy;
     }
+
+    public AdjustedSpriteIndexedAnimation.with6(Sprite sprite, Image image, BasicColor[] basicColorArray, int32 dx, int32 dy, AnimationBehavior animationBehavior) {
+        this(sprite, image, basicColorArray, dx, dy, animationBehavior);
+    }
     
 
     public override void paintFrame(Graphics graphics, int32 frame, int32 x, int32 y) {

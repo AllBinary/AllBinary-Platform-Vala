@@ -1,24 +1,24 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graph
 
-public class E : JObject {
-    private static E? e;
+public class GraphE : JObject {
+    private static GraphE? e;
     private static bool staticSet_e = false;
-    private static E staticGet_e() {
-        if (!E.staticSet_e) {
-            E.staticSet_e = true;
-            E.e = new E();
+    private static GraphE staticGet_e() {
+        if (!GraphE.staticSet_e) {
+            GraphE.staticSet_e = true;
+            GraphE.e = new GraphE();
         }
-        return E.e;
+        return GraphE.e;
     }
 
-    public E() {
+    public GraphE() {
         base();
     }
     
 
-    public virtual E newInstance() {
-        return E.staticGet_e();
+    public virtual GraphE newInstance() {
+        return GraphE.staticGet_e();
     }
 }
 

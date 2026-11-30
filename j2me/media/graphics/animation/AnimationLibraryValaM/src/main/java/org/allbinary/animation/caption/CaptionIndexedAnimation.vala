@@ -68,6 +68,10 @@ public class CaptionIndexedAnimation : IndexedAnimation {
         this.player = player;
         this.player.start();
     }
+
+    public CaptionIndexedAnimation.with9(Animation animationInterface, IndexedAnimation movieIndexedAnimationInterface, Player player, int32 captionDx, int32 captionDy, int32 dx, int32 dy, int32 time, AnimationBehavior animationBehavior) {
+        this(animationInterface, movieIndexedAnimationInterface, player, captionDx, captionDy, dx, dy, time, animationBehavior);
+    }
     
 
     public override void nextFrame() {

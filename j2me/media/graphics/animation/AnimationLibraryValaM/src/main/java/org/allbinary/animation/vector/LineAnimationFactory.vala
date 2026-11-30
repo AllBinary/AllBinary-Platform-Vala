@@ -33,6 +33,10 @@ public class LineAnimationFactory : JObject, AnimationInterfaceFactoryInterface,
         this.initFieldsLineAnimationFactory();
         this.basicColor = basicColor;
     }
+
+    public LineAnimationFactory.with1(BasicColor basicColor) {
+        this(basicColor);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

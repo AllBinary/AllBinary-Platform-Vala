@@ -62,7 +62,7 @@ public class ImageCache : ImageCacheBase {
         string[] resourceStringArray = gdResources.resourceStringArray;
         int32 size = resourceStringArray.length;
         for (int32 index = 0; index < size; index++) {
-            if (resourceStringArray[index] == key) {
+            if (resourceStringArray[index] == JString.unbox(key)) {
                 return index;
             }
         }

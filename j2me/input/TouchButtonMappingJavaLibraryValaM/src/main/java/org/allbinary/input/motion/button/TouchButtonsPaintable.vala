@@ -41,6 +41,10 @@ public class TouchButtonsPaintable : Paintable {
         this.foregroundBasicColor = basicColor;
         this.foregroundColor = basicColor.intValue();
     }
+
+    public TouchButtonsPaintable.with1(BasicColor basicColor) {
+        this(basicColor);
+    }
     
 
     public override void paint(Graphics graphics) {

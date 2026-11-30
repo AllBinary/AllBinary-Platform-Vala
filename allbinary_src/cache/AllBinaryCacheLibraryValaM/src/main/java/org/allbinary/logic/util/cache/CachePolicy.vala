@@ -35,6 +35,10 @@ public class CachePolicy : JObject {
         this.setMaxTime(maxTime);
         this.setMaxSize(maxSize);
     }
+
+    public CachePolicy.with3(string name, int64 maxTime, int64 maxSize) {
+        this(name, maxTime, maxSize);
+    }
     
 
     public virtual int64 getMaxTime() {

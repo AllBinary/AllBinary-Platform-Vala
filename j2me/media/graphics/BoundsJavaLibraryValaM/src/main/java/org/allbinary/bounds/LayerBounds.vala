@@ -38,6 +38,10 @@ public class LayerBounds : JObject, BoundsChangeEventListener, EventListenerInte
         this.initFieldsLayerBounds();
         this.rectangle = rectangle;
     }
+
+    public LayerBounds.with1(Rectangle rectangle) {
+        this(rectangle);
+    }
     
 
     public virtual Rectangle getRectangleP() {

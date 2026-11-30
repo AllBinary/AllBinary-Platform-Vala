@@ -38,6 +38,10 @@ public class GameInputProcessorComposite : PlayerGameInput {
         this.name = name;
         this.gameInputProcessorInterface = gameInputProcessorInterface;
     }
+
+    public GameInputProcessorComposite.with2(string name, GameInputProcessorInterface gameInputProcessorInterface) {
+        this(name, gameInputProcessorInterface);
+    }
     
 
     public override void update() {

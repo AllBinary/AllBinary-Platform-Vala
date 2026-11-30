@@ -42,6 +42,10 @@ public class CompleteMotionGestureInputEvent : AllBinaryEventObject, CompleteMot
             this.setMotionGestureInput(motionGestureInput);
         } /* catch (Exception e): a thrown Java exception stops the program */
     }
+
+    public CompleteMotionGestureInputEvent.with2(string name, MotionGestureInput motionGestureInput) {
+        this(name, motionGestureInput);
+    }
     
 
     public virtual void setName(string name) {

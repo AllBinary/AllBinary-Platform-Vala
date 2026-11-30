@@ -34,6 +34,10 @@ public class AdjustCustomTextAnimation : CustomTextAnimation {
         this.dx = dx;
         this.dy = dy;
     }
+
+    public AdjustCustomTextAnimation.with5(string text, int32 fontSize, int32 dx, int32 dy, AnimationBehavior animationBehavior) {
+        this(text, fontSize, dx, dy, animationBehavior);
+    }
     
 
     public override int32 getDx() {

@@ -28,9 +28,9 @@ public class TextItemVisitor : Visitor {
     public override JObject visit(JObject anyType) {
         string value = JString.unbox(anyType);
         if (JString.length(value) < 2) {
-            return BooleanFactory.getInstance().TRUE_;
+            return JBox.of(BooleanFactory.getInstance().TRUE_);
         } else {
-            return BooleanFactory.getInstance().FALSE_;
+            return JBox.of(BooleanFactory.getInstance().FALSE_);
         }
     }
 }

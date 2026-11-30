@@ -30,7 +30,7 @@ public class InGameOptionsForm : CommandForm {
     public static Command staticGet_DISPLAY() {
         if (!InGameOptionsForm.staticSet_DISPLAY) {
             InGameOptionsForm.staticSet_DISPLAY = true;
-            InGameOptionsForm.DISPLAY = new Command("Options In Game", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+            InGameOptionsForm.DISPLAY = new Command.with4("Options In Game", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
         }
         return InGameOptionsForm.DISPLAY;
     }
@@ -39,7 +39,7 @@ public class InGameOptionsForm : CommandForm {
     public static Command staticGet_SAVE() {
         if (!InGameOptionsForm.staticSet_SAVE) {
             InGameOptionsForm.staticSet_SAVE = true;
-            InGameOptionsForm.SAVE = new Command("Save", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+            InGameOptionsForm.SAVE = new Command.with4("Save", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
         }
         return InGameOptionsForm.SAVE;
     }
@@ -48,7 +48,7 @@ public class InGameOptionsForm : CommandForm {
     public static Command staticGet_DEFAULT() {
         if (!InGameOptionsForm.staticSet_DEFAULT) {
             InGameOptionsForm.staticSet_DEFAULT = true;
-            InGameOptionsForm.DEFAULT = new Command("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+            InGameOptionsForm.DEFAULT = new Command.with4("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
         }
         return InGameOptionsForm.DEFAULT;
     }
@@ -61,6 +61,10 @@ public class InGameOptionsForm : CommandForm {
         gameFeatureFormUtil.addChoiceGroup(this, InGameFeatureChoiceGroups.getExclusiveInstance().@get(), Choice.EXCLUSIVE);
         gameFeatureFormUtil.addChoiceGroup(this, InGameFeatureChoiceGroups.getMultipleInstance().@get(), Choice.MULTIPLE);
         this.initCommands(commandListener);
+    }
+
+    public InGameOptionsForm.with4(CommandListener commandListener, string title, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor) {
+        this(commandListener, title, backgrounBasicColor, foregroundBasicColor);
     }
     
 

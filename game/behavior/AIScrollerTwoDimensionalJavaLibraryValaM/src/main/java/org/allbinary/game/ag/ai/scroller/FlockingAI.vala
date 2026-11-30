@@ -38,8 +38,12 @@ public class FlockingAI : BasicAI {
     public FlockingAI(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
         base(ownerLayerInterface, gameInput);
         this.initFieldsFlockingAI();
-        int32? allowedDistance = JNumber.unboxInt(hashtable.@get(BasePatrolAI.MAX_DISTANCE));
+        int32? allowedDistance = JNumber.unboxInt(hashtable.@get(JBox.of(BasePatrolAI.MAX_DISTANCE)));
         this.allowedDistance = ((int32) allowedDistance);
+    }
+
+    public FlockingAI.with3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(hashtable, ownerLayerInterface, gameInput);
     }
     
 

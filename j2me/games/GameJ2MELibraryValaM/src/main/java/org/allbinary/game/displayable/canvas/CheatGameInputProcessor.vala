@@ -52,6 +52,10 @@ public class CheatGameInputProcessor : PlayerGameInput {
         this.initFieldsCheatGameInputProcessor();
         this.gameCanvas = gameCanvas;
     }
+
+    public CheatGameInputProcessor.with1(AllBinaryGameCanvas gameCanvas) {
+        this(gameCanvas);
+    }
     
 
     public override void update() {

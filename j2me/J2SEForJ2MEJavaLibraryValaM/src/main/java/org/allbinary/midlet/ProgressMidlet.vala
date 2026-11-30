@@ -36,6 +36,10 @@ public class ProgressMidlet : AllBinaryMidlet {
         this.preInit();
         this.abeClientInformation = clientInformationFactory.getInstance();
     }
+
+    public ProgressMidlet.with1(ClientInformationFactory clientInformationFactory) {
+        this(clientInformationFactory);
+    }
     
 
     public virtual void preInit() {

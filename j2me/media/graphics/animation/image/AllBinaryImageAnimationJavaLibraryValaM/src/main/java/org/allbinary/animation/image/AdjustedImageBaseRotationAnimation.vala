@@ -35,6 +35,10 @@ public class AdjustedImageBaseRotationAnimation : ImageBaseRotationAnimation {
         this.initFieldsAdjustedImageBaseRotationAnimation();
         this.init(dx, dy);
     }
+
+    public AdjustedImageBaseRotationAnimation.with6(Image image, AngleInfo angleInfo, int16 totalAngle, int32 dx, int32 dy, AnimationBehavior animationBehavior) {
+        this(image, angleInfo, totalAngle, dx, dy, animationBehavior);
+    }
     
 
     public virtual void init(int32 dx, int32 dy) {

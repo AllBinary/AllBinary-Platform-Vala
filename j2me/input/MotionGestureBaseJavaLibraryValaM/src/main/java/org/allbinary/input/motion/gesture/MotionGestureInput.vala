@@ -25,5 +25,9 @@ public class MotionGestureInput : Input {
         InputFactory inputFactory = InputFactory.getInstance();
         inputFactory.add(this.getId(), this);
     }
+
+    public MotionGestureInput.with2(int32 id, string name) {
+        this(id, name);
+    }
 }
 

@@ -31,6 +31,10 @@ public class ScrollSelectionFormTempHorizontalPaintable : ItemIndexPaintable {
         this.initFieldsScrollSelectionFormTempHorizontalPaintable();
         this.scrollSelectionForm = scrollSelectionForm;
     }
+
+    public ScrollSelectionFormTempHorizontalPaintable.with1(ScrollSelectionForm scrollSelectionForm) {
+        this(scrollSelectionForm);
+    }
     
 
     public override int32 paint(Graphics graphics, int32 index, ABCustomItem item, int32 dx, int32 dy) {

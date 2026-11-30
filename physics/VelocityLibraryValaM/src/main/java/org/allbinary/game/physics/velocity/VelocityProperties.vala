@@ -41,6 +41,10 @@ public class VelocityProperties : BasicVelocityProperties, VelocityInterface, Ba
         this.setMaxForwardVelocity(maxForwardVelocity);
         this.setMaxReverseVelocity(maxReverseVelocity);
     }
+
+    public VelocityProperties.with2(int32 maxForwardVelocity, int32 maxReverseVelocity) {
+        this(maxForwardVelocity, maxReverseVelocity);
+    }
     
 
     public virtual int32 getMaxForwardVelocity() {

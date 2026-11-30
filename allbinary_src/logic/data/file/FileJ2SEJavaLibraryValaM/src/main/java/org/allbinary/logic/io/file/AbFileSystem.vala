@@ -82,15 +82,15 @@ public class AbFileSystem : JObject {
 
     public virtual string readAsString_2(string fileName, int8[] bytes) {
         JObject closeable = NullUtil.getInstance().NULL_OBJECT;
-        {
+        try {
             InputStream idFile = new FileInputStream(fileName);
             closeable = idFile;
             int32 size = idFile.readBytes(bytes);
             if (size > 0) {
-                return JString.fromChars(bytes, 0, size);
+                return JString.fromBytes(bytes, 0, size);
             }
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             this.close(closeable);
         }
         return StringUtil.getInstance().EMPTY_STRING;

@@ -28,7 +28,7 @@ public class PreLogUtil : JObject {
     
 
     public static void put(string specialMessage, JObject anyType, string functionName) {
-        PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance().NULL_OBJECT);
+        PreLogUtil.putOE(specialMessage, anyType, functionName, JBox.of(NullUtil.getInstance().NULL_OBJECT));
     }
     
 
@@ -44,7 +44,7 @@ public class PreLogUtil : JObject {
     
 
     public static void putS(string specialMessage, string className, string functionName) {
-        PreLogUtil.putSE(specialMessage, className, functionName, NullUtil.getInstance().NULL_OBJECT);
+        PreLogUtil.putSE(specialMessage, className, functionName, JBox.of(NullUtil.getInstance().NULL_OBJECT));
     }
     
 

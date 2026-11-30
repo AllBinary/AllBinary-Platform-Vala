@@ -40,6 +40,10 @@ public class ColorCompositeSpriteIndexedAnimationFactory : BaseImageAnimationFac
         this.initFieldsColorCompositeSpriteIndexedAnimationFactory();
         this.basicColorArray = basicColorArray;
     }
+
+    public ColorCompositeSpriteIndexedAnimationFactory.with5(Image image, BasicColor[] basicColorArray, int32 width, int32 height, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, basicColorArray, width, height, animationBehaviorFactory);
+    }
     
 
     public override Animation getInstance1(int32 instanceId) {

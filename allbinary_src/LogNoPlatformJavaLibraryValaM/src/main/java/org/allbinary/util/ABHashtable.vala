@@ -22,6 +22,10 @@ public class ABHashtable : Hashtable {
     public ABHashtable(int32 initialCapacity) {
         base(initialCapacity);
     }
+
+    public ABHashtable.with1(int32 initialCapacity) {
+        this(initialCapacity);
+    }
     
 
     public ABHashtable.with0() {

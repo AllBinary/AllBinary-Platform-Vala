@@ -29,6 +29,10 @@ public class GameState : JObject {
         this.initFieldsGameState();
         this.name = name;
     }
+
+    public GameState.with2(string name, int32 state) {
+        this(name, state);
+    }
     
 
     public override string toString() {

@@ -99,7 +99,7 @@ public class OrderedIntArrayPermutationUtil : JObject {
     }
     
 
-    public static void main(string[] args) {
+    public static void jmain(string[] args) {
         int32 TOTAL = 3;
         int32[] data = new int32[TOTAL];
         for (int32 i = 0; i < TOTAL; i++) {

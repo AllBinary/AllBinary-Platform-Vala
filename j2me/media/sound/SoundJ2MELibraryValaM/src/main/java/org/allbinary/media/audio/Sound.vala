@@ -34,6 +34,10 @@ public class Sound : JObject, SoundInterface, Runnable {
         this.initFieldsSound();
         this.resource = resource;
     }
+
+    public Sound.with1(string resource) {
+        this(resource);
+    }
     
 
     public virtual string getResource() {

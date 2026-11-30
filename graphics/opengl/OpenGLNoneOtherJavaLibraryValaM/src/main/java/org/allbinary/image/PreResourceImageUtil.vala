@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.image
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 // import javax.microedition.lcdui.Graphics
 // import javax.microedition.lcdui.Image
 
@@ -44,7 +44,7 @@ public class PreResourceImageUtil : JObject {
     }
     
 
-    public virtual void updateGL(GL gl, Image image) {
+    public virtual void updateGL(KhronosGL gl, Image image) {
     }
     
 

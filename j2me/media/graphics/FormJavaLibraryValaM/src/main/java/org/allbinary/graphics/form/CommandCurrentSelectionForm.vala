@@ -44,6 +44,10 @@ public class CommandCurrentSelectionForm : ScrollCurrentSelectionForm, UpdateMyF
         this.initAnimations();
         this.addAll(items);
     }
+
+    public CommandCurrentSelectionForm.with6(string title, ABCustomItem[] items, int32 border, bool moveForSmallScreen, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public override void updateMeasurement(Graphics graphics) {

@@ -45,6 +45,10 @@ public class CustomTextAnimation : TextAnimation, TextInterface {
         this.fontSize = fontSize;
         this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, fontSize);
     }
+
+    public CustomTextAnimation.with3(string text, int32 fontSize, AnimationBehavior animationBehavior) {
+        this(text, fontSize, animationBehavior);
+    }
     
 
     public override void paintXY(Graphics graphics, int32 x, int32 y) {

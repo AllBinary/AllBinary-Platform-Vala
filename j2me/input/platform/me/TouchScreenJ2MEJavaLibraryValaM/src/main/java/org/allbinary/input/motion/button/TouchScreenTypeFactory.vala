@@ -25,10 +25,6 @@ public class TouchScreenTypeFactory : JObject {
         }
         return TouchScreenTypeFactory.instance;
     }
-
-    public TouchScreenTypeFactory() {
-        base();
-    }
     
 
     public static TouchScreenTypeFactory getInstance() {
@@ -36,7 +32,8 @@ public class TouchScreenTypeFactory : JObject {
     }
     
 
-    public virtual void TouchScreenTypeFactory() {
+    public TouchScreenTypeFactory() {
+        base();
         TouchScreenFactory touchScreenFactory = TouchScreenFactory.getInstance();
         touchScreenFactory.setTouch(true);
     }

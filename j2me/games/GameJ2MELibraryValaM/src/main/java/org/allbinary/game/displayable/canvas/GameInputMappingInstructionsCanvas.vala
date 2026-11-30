@@ -30,7 +30,7 @@ public class GameInputMappingInstructionsCanvas : GameCommandCanvas {
     public static Command staticGet_DISPLAY() {
         if (!GameInputMappingInstructionsCanvas.staticSet_DISPLAY) {
             GameInputMappingInstructionsCanvas.staticSet_DISPLAY = true;
-            GameInputMappingInstructionsCanvas.DISPLAY = new Command("Help", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+            GameInputMappingInstructionsCanvas.DISPLAY = new Command.with4("Help", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
         }
         return GameInputMappingInstructionsCanvas.DISPLAY;
     }
@@ -39,7 +39,7 @@ public class GameInputMappingInstructionsCanvas : GameCommandCanvas {
     public static Command staticGet_CLOSE() {
         if (!GameInputMappingInstructionsCanvas.staticSet_CLOSE) {
             GameInputMappingInstructionsCanvas.staticSet_CLOSE = true;
-            GameInputMappingInstructionsCanvas.CLOSE = new Command("Close", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
+            GameInputMappingInstructionsCanvas.CLOSE = new Command.with4("Close", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1);
         }
         return GameInputMappingInstructionsCanvas.CLOSE;
     }
@@ -65,6 +65,10 @@ public class GameInputMappingInstructionsCanvas : GameCommandCanvas {
         this.initFieldsGameInputMappingInstructionsCanvas();
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance2(allBinaryGameLayerManager.getBackgroundBasicColor(), false);
+    }
+
+    public GameInputMappingInstructionsCanvas.with2(CommandListener commandListener, AllBinaryGameLayerManager allBinaryGameLayerManager) {
+        this(commandListener, allBinaryGameLayerManager);
     }
     
 

@@ -45,7 +45,7 @@ public class VectorUtil : JObject {
 
     public virtual JObject elementAt(JObject anyType, int32 index) {
         Vector vector = ((Vector) anyType);
-        return vector.elementAt(index);
+        return JBox.of(vector.elementAt(index));
     }
 }
 

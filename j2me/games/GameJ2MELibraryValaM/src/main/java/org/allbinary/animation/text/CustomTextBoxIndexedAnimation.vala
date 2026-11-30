@@ -44,6 +44,10 @@ public class CustomTextBoxIndexedAnimation : IndexedAnimation, RawKeyEventListen
         this.initFieldsCustomTextBoxIndexedAnimation();
         this.customTextBox = customTextBox;
     }
+
+    public CustomTextBoxIndexedAnimation.with1(CustomTextBox customTextBox) {
+        this(customTextBox);
+    }
     
 
     public override void setBasicColorP(BasicColor basicColor) {

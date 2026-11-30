@@ -70,6 +70,10 @@ public class AbPath : JObject {
             }
         }
     }
+
+    public AbPath.with2(string aPath, string name) {
+        this(aPath, name);
+    }
     
 
     private void init() {

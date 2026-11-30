@@ -28,7 +28,7 @@
 // import org.allbinary.string.CommonStrings
 
 public class BasicAI : ArtificialIntelligence, GameKeyEventSourceInterface {
-    public static int32?? AI_VISITOR;
+    public static int32? AI_VISITOR;
     private static bool staticSet_AI_VISITOR = false;
     public static int32? staticGet_AI_VISITOR() {
         if (!BasicAI.staticSet_AI_VISITOR) {
@@ -37,7 +37,7 @@ public class BasicAI : ArtificialIntelligence, GameKeyEventSourceInterface {
         }
         return BasicAI.AI_VISITOR;
     }
-    public static int32?? ID;
+    public static int32? ID;
     private static bool staticSet_ID = false;
     public static int32? staticGet_ID() {
         if (!BasicAI.staticSet_ID) {
@@ -69,6 +69,10 @@ public class BasicAI : ArtificialIntelligence, GameKeyEventSourceInterface {
         this.initFieldsBasicAI();
         this.ownerLayerInterface = ownerLayerInterface;
         this.gameInput = gameInput;
+    }
+
+    public BasicAI.with2(AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(ownerLayerInterface, gameInput);
     }
     
 

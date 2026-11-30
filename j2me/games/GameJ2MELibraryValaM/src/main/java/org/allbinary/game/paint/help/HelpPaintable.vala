@@ -59,6 +59,10 @@ public class HelpPaintable : Paintable, UpdateMyFontInterface {
         this.title = title;
         this.basicColor = basicColor;
     }
+
+    public HelpPaintable.with3(string title, BasicColor backgroundBasicColor, BasicColor basicColor) {
+        this(title, backgroundBasicColor, basicColor);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

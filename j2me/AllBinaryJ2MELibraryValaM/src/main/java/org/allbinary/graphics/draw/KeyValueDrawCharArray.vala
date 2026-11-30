@@ -45,6 +45,10 @@ public class KeyValueDrawCharArray : JObject, UpdateMyFontInterface {
         this.LABEL = label;
         this.labelX = x;
     }
+
+    public KeyValueDrawCharArray.with2(string label, int32 x) {
+        this(label, x);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

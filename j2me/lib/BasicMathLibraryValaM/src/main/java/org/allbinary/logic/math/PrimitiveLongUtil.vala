@@ -40,7 +40,7 @@ public class PrimitiveLongUtil : JObject {
     
 
     public static PrimitiveLongUtil createPowerOfTen(int32 powerOfTen) {
-        PrimitiveLongUtil primitiveLongUtil = new PrimitiveLongUtil(powerOfTen, NullUtil.getInstance().NULL_OBJECT);
+        PrimitiveLongUtil primitiveLongUtil = new PrimitiveLongUtil(powerOfTen, JBox.of(NullUtil.getInstance().NULL_OBJECT));
         if (powerOfTen % 10 != 0) {
             LogUtil logUtil = LogUtil.getInstance();
             CommonStrings commonStrings = CommonStrings.getInstance();
@@ -57,6 +57,10 @@ public class PrimitiveLongUtil : JObject {
         this.powerOfTen = powerOfTen;
         this.maxValue = (powerOfTen * 10) - 1;
         this.charArray = new uint16[this.maxDigits];
+    }
+
+    public PrimitiveLongUtil.with2(int32 powerOfTen, JObject unused) {
+        this(powerOfTen, unused);
     }
     
 

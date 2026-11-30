@@ -63,7 +63,7 @@ public class BasicCryptUtil : JObject {
             buffer.write(ch);
         }
         int8[] decrypted = cryptInterface.decrypt(buffer.toByteArray());
-        string decryptedString = decrypted;
+        string decryptedString = JString.fromBytes(decrypted, 0, (decrypted).length);
         int32 index = JString.indexOf(decryptedString, this.XML_START);
         if (index > 0) {
             decryptedString = JString.substring(decryptedString, index);

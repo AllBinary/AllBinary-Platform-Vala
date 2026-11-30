@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form.item
 // import javax.microedition.lcdui.Command
-// import javax.microedition.lcdui.ImageItem
+// import javax.microedition.lcdui.LcduiImageItem
 // import org.allbinary.graphics.color.BasicColor
 // import org.allbinary.graphics.displayable.DisplayInfoSingleton
 // import org.allbinary.graphics.form.ScreenInfo
@@ -41,6 +41,10 @@ public class CommandTextItemArrayFactory : JObject {
         this.initFieldsCommandTextItemArrayFactory();
         this.visitorInterface = visitorInterface;
     }
+
+    public CommandTextItemArrayFactory.with1(Visitor visitorInterface) {
+        this(visitorInterface);
+    }
     
 
     public virtual ABCustomItem[] getInstance3(JObject vector, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
@@ -60,7 +64,7 @@ public class CommandTextItemArrayFactory : JObject {
             if (command.getPriority() < priorityLimit) {
                 bool aBoolean = ((bool) this.visitorInterface.visit(command));
                 if (aBoolean) {
-                    textItem = new CommandTextItem(command, ImageItem.LAYOUT_DEFAULT, StringUtil.getInstance().EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
+                    textItem = new CommandTextItem(command, LcduiImageItem.LAYOUT_DEFAULT, StringUtil.getInstance().EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
                     this.list.add(textItem);
                 }
             }

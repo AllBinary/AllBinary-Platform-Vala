@@ -50,6 +50,10 @@ public class PopupMenuInputProcessor : BasicMenuInputProcessor {
         this.initFieldsPopupMenuInputProcessor();
         this.rectangle = rectangle;
     }
+
+    public PopupMenuInputProcessor.with4(BasicArrayList gameKeyEventList, int32 playerInputId, MyCanvas gameCanvas, Rectangle rectangle) {
+        this(gameKeyEventList, playerInputId, gameCanvas, rectangle);
+    }
     
 
     public virtual void init(Rectangle rectangle) {

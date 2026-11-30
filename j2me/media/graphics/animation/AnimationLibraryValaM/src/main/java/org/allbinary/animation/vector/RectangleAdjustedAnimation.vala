@@ -43,6 +43,10 @@ public class RectangleAdjustedAnimation : Animation, ColorCompositeInterface, Ba
         this.offsetY = offsetY;
         this.setBasicColorP(basicColor);
     }
+
+    public RectangleAdjustedAnimation.with5(int32 width, int32 height, int32 offsetX, int32 offsetY, BasicColor basicColor) {
+        this(width, height, offsetX, offsetY, basicColor);
+    }
     
 
     public override void nextFrame() {

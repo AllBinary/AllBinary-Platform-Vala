@@ -61,6 +61,10 @@ public class GameCanvasInputProcessor : InputProcessor {
         this.allBinaryGameCanvas = allBinaryGameCanvas;
         this.inputToGameKeyMapping.init(this.allBinaryGameCanvas);
     }
+
+    public GameCanvasInputProcessor.with1(AllBinaryGameCanvas allBinaryGameCanvas) {
+        this(allBinaryGameCanvas);
+    }
     
 
     public override void keyPressedByDevice(int32 keyCode, int32 deviceId) {

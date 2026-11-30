@@ -48,6 +48,10 @@ public class HighScoresCanvasLevelChangeInputProcessor : HighScoresCanvasInputPr
         base(highScoresCanvas);
         this.initFieldsHighScoresCanvasLevelChangeInputProcessor();
     }
+
+    public HighScoresCanvasLevelChangeInputProcessor.with1(HighScoresCanvas highScoresCanvas) {
+        this(highScoresCanvas);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

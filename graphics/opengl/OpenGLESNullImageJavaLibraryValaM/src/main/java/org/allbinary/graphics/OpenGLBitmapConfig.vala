@@ -29,5 +29,9 @@ public class OpenGLBitmapConfig : JObject {
         this.initFieldsOpenGLBitmapConfig();
         this.bitmapConfig = bitmapConfig;
     }
+
+    public OpenGLBitmapConfig.with1(JObject bitmapConfig) {
+        this(bitmapConfig);
+    }
 }
 

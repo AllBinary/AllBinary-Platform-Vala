@@ -35,6 +35,10 @@ public class HighScoresCanvasInputProcessor : PlayerGameInput {
         this.initFieldsHighScoresCanvasInputProcessor();
         this.highScoresCanvas = highScoresCanvas;
     }
+
+    public HighScoresCanvasInputProcessor.with1(HighScoresCanvas highScoresCanvas) {
+        this(highScoresCanvas);
+    }
     
 
     public virtual void open() {

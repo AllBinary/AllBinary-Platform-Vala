@@ -36,6 +36,10 @@ public class Group : JObject, GroupInterface {
         this.teamId = teamId;
         this.setName(teamName);
     }
+
+    public Group.with2(string teamName, int16 teamId) {
+        this(teamName, teamId);
+    }
     
 
     public virtual string getGroupName() {

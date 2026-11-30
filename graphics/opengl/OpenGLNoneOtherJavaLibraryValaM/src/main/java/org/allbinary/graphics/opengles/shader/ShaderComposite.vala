@@ -84,6 +84,10 @@ public class ShaderComposite : JObject {
         this.vertexOpenGLProcessor = vertexOpenGLProcessor;
         this.disableProgramShaderOpenGLProcessor = disableProgramShaderOpenGLProcessor;
     }
+
+    public ShaderComposite.with8(string requiresOpenGLVersion, Shader[] shaderArray, CompositeShaderUpdater compositeShaderUpdater, ShaderInitializer shaderInitializer, ModelViewProjection modelViewProjection, OpenGLProcessor colorOpenGLProcessor, OpenGLProcessor vertexOpenGLProcessor, OpenGLProcessor disableProgramShaderOpenGLProcessor) {
+        this(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor);
+    }
     
 
     public virtual void init(GL10 gl) {

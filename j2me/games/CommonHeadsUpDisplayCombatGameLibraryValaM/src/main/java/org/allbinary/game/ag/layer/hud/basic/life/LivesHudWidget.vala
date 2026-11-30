@@ -45,6 +45,10 @@ public class LivesHudWidget : BasicHud, PaintableInterface {
         this.updateMaxWidth = ((int32) (this.lifeInterface.getMaxlives())) * 16;
         this.updateMaxHeight = 16;
     }
+
+    public LivesHudWidget.with4(Animation animationInterface, Life lifeInterface, int32 location, int32 direction) {
+        this(animationInterface, lifeInterface, location, direction);
+    }
     
 
     public override void updateMeasurement(Graphics graphics) {

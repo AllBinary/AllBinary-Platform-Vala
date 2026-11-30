@@ -46,6 +46,10 @@ public class CustomTextBoxIndexedAnimationFactory : JObject, AnimationInterfaceF
         this.scaleProperties.scaleHeight = fontSize;
         this.maxLength = maxLength;
     }
+
+    public CustomTextBoxIndexedAnimationFactory.with2(int32 fontSize, int32 maxLength) {
+        this(fontSize, maxLength);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

@@ -37,7 +37,7 @@ public class NotificationUtil : JObject {
     }
     
 
-    public virtual void notify(Command command, string resource, string message) {
+    public new virtual void notify(Command command, string resource, string message) {
     }
 }
 

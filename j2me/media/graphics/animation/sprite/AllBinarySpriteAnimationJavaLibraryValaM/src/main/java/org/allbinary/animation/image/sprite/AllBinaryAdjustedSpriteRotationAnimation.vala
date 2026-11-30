@@ -36,6 +36,10 @@ public class AllBinaryAdjustedSpriteRotationAnimation : AllBinarySpriteRotationA
         this.dx = dx;
         this.dy = dy;
     }
+
+    public AllBinaryAdjustedSpriteRotationAnimation.with5(Sprite sprite, Image image, int32 dx, int32 dy, AnimationBehavior animationBehavior) {
+        this(sprite, image, dx, dy, animationBehavior);
+    }
     
 
     public override void paintXY(Graphics g, int32 x, int32 y) {

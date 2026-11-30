@@ -38,6 +38,10 @@ public class CompoundAnimationInterfaceFactory : JObject, AnimationInterfaceFact
         this.basicAnimationInterfaceFactoryInterfaceArrayP = basicAnimationInterfaceFactoryInterfaceArray;
         this.animationBehaviorFactory = animationBehaviorFactory;
     }
+
+    public CompoundAnimationInterfaceFactory.with2(AnimationInterfaceFactoryInterface[] basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

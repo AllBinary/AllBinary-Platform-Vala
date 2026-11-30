@@ -39,10 +39,14 @@ public class SaveHighScoreRunnable : JObject, Runnable {
         this.isLast = isLast;
         this.textBox = textBox;
     }
+
+    public SaveHighScoreRunnable.with2(bool isLast, HighScoreTextBox textBox) {
+        this(isLast, textBox);
+    }
     
 
     public virtual void run() {
-        LogUtil logUtil = LogUtil.getInstance();
+        LogUtil.getInstance();
         {
             if (this.isLast) {
                 this.textBox.submit();

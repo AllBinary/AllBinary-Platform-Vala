@@ -48,6 +48,10 @@ public class GameDifficultyOptions : CommandForm {
         GameDifficultyFactory gameDifficultyFactory = GameDifficultyFactory.getInstance();
         this.setSelectedId(gameDifficultyFactory.getLevel());
     }
+
+    public GameDifficultyOptions.with5(CommandListener commandListener, string title, BasicArrayList list, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor) {
+        this(commandListener, title, list, backgrounBasicColor, foregroundBasicColor);
+    }
     
 
     public override void open() {
@@ -94,7 +98,7 @@ public class GameDifficultyOptions : CommandForm {
     private ChoiceGroup getChoiceGroup(BasicArrayList list, string name, int32 option) {
         string METHOD_NAME = "addChoiceGroup";
         string NAME = "Adding Choice: ";
-        ChoiceGroup choiceGroup = new ChoiceGroup(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);
+        ChoiceGroup choiceGroup = new ChoiceGroup.with4(name, option, StringUtil.getInstance().getArrayInstance(), NullImage.NULL_IMAGE_ARRAY);
         int32 size = list.size();
         JObject anyType = null;
         for (int32 index = 0; index < size; index++) {
@@ -120,7 +124,7 @@ public class GameDifficultyOptions : CommandForm {
 
     public virtual int32 getSelectedText() {
         ChoiceGroup choiceGroup = ((ChoiceGroup) this.@get(0));
-        int32 value = (choiceGroup.getString(choiceGroup.getSelectedIndex())).to_string().intValue();
+        int32 value = ((int32) ((int32?) (int32) int.parse(choiceGroup.getString(choiceGroup.getSelectedIndex()))));
         return value;
     }
 }

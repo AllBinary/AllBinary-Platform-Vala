@@ -43,6 +43,10 @@ public class BasicInputMappingHelpPaintable : HelpPaintable {
         this.gameInputMappingArray = gameInputMappingArray;
         this.update(this.NONE, this.NONE);
     }
+
+    public BasicInputMappingHelpPaintable.with2(GameInputMapping[] gameInputMappingArray, BasicColor basicColor) {
+        this(gameInputMappingArray, basicColor);
+    }
     
 
     public virtual void update(GameKey selectedGameKey, Input selectedInput) {

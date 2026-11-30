@@ -70,6 +70,10 @@ public class CommandForm : Form, MyCommandInterface, MenuListener, GameKeyEventS
             this.repaintProcessor.process();
         } /* catch (Exception e): a thrown Java exception stops the program */
     }
+
+    public CommandForm.with4(CommandListener commandListener, string formTitle, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor) {
+        this(commandListener, formTitle, backgrounBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual void initCommands(CommandListener cmdListener) {
@@ -91,12 +95,12 @@ public class CommandForm : Form, MyCommandInterface, MenuListener, GameKeyEventS
     }
     
 
-    public override int32 getSourceId() {
+    public virtual int32 getSourceId() {
         return 0;
     }
     
 
-    public virtual void addCommand(Command command) {
+    public override void addCommand(Command command) {
         this.commandStack.push(command);
         base.addCommand(command);
     }

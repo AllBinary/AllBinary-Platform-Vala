@@ -28,7 +28,7 @@ public class LogFactory : JObject {
     public static Log getInstanceD() {
         StringUtil stringUtil = StringUtil.getInstance();
         NullUtil nullUtil = NullUtil.getInstance();
-        return new Log(stringUtil.EMPTY_STRING, nullUtil.NULL_OBJECT, stringUtil.EMPTY_STRING, nullUtil.NULL_OBJECT);
+        return new Log(stringUtil.EMPTY_STRING, JBox.of(nullUtil.NULL_OBJECT), stringUtil.EMPTY_STRING, JBox.of(nullUtil.NULL_OBJECT));
     }
     
 
@@ -44,7 +44,7 @@ public class LogFactory : JObject {
 
     public static Log getInstanceF(string specialMessage, JObject anyType, string functionName) {
         NullUtil nullUtil = NullUtil.getInstance();
-        return new Log(specialMessage, anyType, functionName, nullUtil.NULL_OBJECT);
+        return new Log(specialMessage, anyType, functionName, JBox.of(nullUtil.NULL_OBJECT));
     }
 }
 

@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.pickup
-// import javax.microedition.khronos.opengles.GL
+// import javax.microedition.khronos.opengles.KhronosGL
 // import javax.microedition.lcdui.Graphics
 // import org.allbinary.animation.Animation
 // import org.allbinary.animation.NullAnimationFactory
@@ -47,6 +47,10 @@ public class PickupLayer : MultiPlayerGameLayer, PickedUpLayerInterface, Pickupa
         this.setLayerWidth(10);
         this.setLayerHeight(10);
         this.init(pickedUpLayerInterfaceFactoryInterface, animationInterface);
+    }
+
+    public PickupLayer.with7(string name, RemoteInfo remoteInfo, int32 total, PickedUpLayerInterfaceFactoryInterface pickedUpLayerInterfaceFactoryInterface, Animation animationInterface, Rectangle rectangle, ViewPositionBase viewPosition) {
+        this(name, remoteInfo, total, pickedUpLayerInterfaceFactoryInterface, animationInterface, rectangle, viewPosition);
     }
     
 
@@ -110,7 +114,7 @@ public class PickupLayer : MultiPlayerGameLayer, PickedUpLayerInterface, Pickupa
     }
     
 
-    public override void @set(GL gl) {
+    public override void @set(KhronosGL gl) {
         OpenGLSurfaceChangedInterface openGLSurfaceChangedInterface = ((OpenGLSurfaceChangedInterface) this.animationInterface);
         openGLSurfaceChangedInterface.@set(gl);
     }

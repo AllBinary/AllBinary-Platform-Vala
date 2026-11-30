@@ -43,6 +43,10 @@ public class ExitRunnable : JObject, Runnable {
         this.isProgress = isProgress;
         this.processor = processor;
     }
+
+    public ExitRunnable.with3(AllBinaryMidlet midlet, Processor processor, bool isProgress) {
+        this(midlet, processor, isProgress);
+    }
     
 
     public virtual void run() {

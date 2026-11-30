@@ -42,6 +42,10 @@ public class RotationAnimationFactory : JObject, AnimationInterfaceFactoryInterf
         this.totalAngle = totalAngle;
         this.angleIncrement = angleIncrement;
     }
+
+    public RotationAnimationFactory.with2(int16 totalAngle, int16 angleIncrement) {
+        this(totalAngle, angleIncrement);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

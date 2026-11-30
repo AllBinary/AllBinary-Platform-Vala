@@ -20,7 +20,7 @@
 // import org.allbinary.util.ABHashtable
 
 public class InputProbability : JObject {
-    public static int32?? INPUT_PROBABILITY;
+    public static int32? INPUT_PROBABILITY;
     private static bool staticSet_INPUT_PROBABILITY = false;
     public static int32? staticGet_INPUT_PROBABILITY() {
         if (!InputProbability.staticSet_INPUT_PROBABILITY) {
@@ -51,6 +51,10 @@ public class InputProbability : JObject {
         this.max = max;
         this.timeDelayHelper = timeDelayHelper;
     }
+
+    public InputProbability.with4(int32?[,] likelyhoodIntegerArray, int32?[] repeatLikelyhoodIntegerArray, int32 max, TimeDelayHelper timeDelayHelper) {
+        this(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper);
+    }
     
 
     public virtual int32?[,] getLikelyhoodIntegerArray() {
@@ -75,7 +79,7 @@ public class InputProbability : JObject {
 
     public virtual ABHashtable toHashtable() {
         ABHashtable hashtable = StdUtil.getInstance().createHashtable();
-        hashtable.put(InputProbability.staticGet_INPUT_PROBABILITY(), this);
+        hashtable.put(JBox.of(InputProbability.staticGet_INPUT_PROBABILITY()), this);
         return hashtable;
     }
 }

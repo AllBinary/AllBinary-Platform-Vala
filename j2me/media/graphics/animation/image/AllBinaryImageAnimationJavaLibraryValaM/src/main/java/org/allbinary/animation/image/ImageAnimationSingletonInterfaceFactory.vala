@@ -25,5 +25,9 @@ public class ImageAnimationSingletonInterfaceFactory : SingletonAnimationInterfa
     public ImageAnimationSingletonInterfaceFactory(Animation animationInterface, int32 width, int32 height) {
         base(new ImageAnimation(AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, animationInterface), AnimationBehavior.getInstance()));
     }
+
+    public ImageAnimationSingletonInterfaceFactory.with3(Animation animationInterface, int32 width, int32 height) {
+        this(animationInterface, width, height);
+    }
 }
 

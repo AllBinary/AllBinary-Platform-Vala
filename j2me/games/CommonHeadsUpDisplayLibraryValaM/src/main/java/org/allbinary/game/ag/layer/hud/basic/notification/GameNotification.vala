@@ -29,7 +29,7 @@ public class GameNotification : JObject {
     public static GameNotificationEvent staticGet_NULL_GAME_NOTIFICATION_EVENT() {
         if (!GameNotification.staticSet_NULL_GAME_NOTIFICATION_EVENT) {
             GameNotification.staticSet_NULL_GAME_NOTIFICATION_EVENT = true;
-            GameNotification.NULL_GAME_NOTIFICATION_EVENT = new GameNotificationEvent(NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, 0, BasicColorFactory.getInstance().RED, BooleanFactory.getInstance().FALSE_);
+            GameNotification.NULL_GAME_NOTIFICATION_EVENT = new GameNotificationEvent(JBox.of(NullUtil.getInstance().NULL_OBJECT), StringUtil.getInstance().EMPTY_STRING, 0, BasicColorFactory.getInstance().RED, BooleanFactory.getInstance().FALSE_);
         }
         return GameNotification.NULL_GAME_NOTIFICATION_EVENT;
     }

@@ -56,7 +56,7 @@ public class FeaturedAnimationInterfaceFactoryInterfaceFactory : FeaturedResourc
     public virtual Rectangle getRectangleXY(string resource, int32 x, int32 y) {
         PointFactory pointFactory = PointFactory.getInstance();
         BasicArrayList list = this.getList();
-        int32 scale = GameConfigurationCentral.getInstance().SCALE.getValue().intValue();
+        int32 scale = ((int32) GameConfigurationCentral.getInstance().SCALE.getValue());
         int32 size = this.getList().size();
         for (int32 index = 0; index < size; index++) {
             FeatureResourceAnimationInterfaceFactoryInterface featureInterface = ((FeatureResourceAnimationInterfaceFactoryInterface) list.objectArray[index]);

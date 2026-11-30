@@ -33,6 +33,10 @@ public class PaintableLayerComposite : Paintable {
         this.initFieldsPaintableLayerComposite();
         this.paintableArray = paintableArray;
     }
+
+    public PaintableLayerComposite.with1(Layer[] paintableArray) {
+        this(paintableArray);
+    }
     
 
     public override void paint(Graphics graphics) {

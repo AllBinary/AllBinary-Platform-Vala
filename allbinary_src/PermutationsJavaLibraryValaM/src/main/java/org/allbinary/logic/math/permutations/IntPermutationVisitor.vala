@@ -21,12 +21,16 @@ public class IntPermutationVisitor : Visitor {
         this.initFieldsIntPermutationVisitor();
         this.data = data;
     }
+
+    public IntPermutationVisitor.with1(int32[] data) {
+        this(data);
+    }
     
 
     public override JObject visit(JObject anyType) {
         this.stringBuilder.@delete(0, this.stringBuilder.length());
         this.print_2(this.data, this.stringBuilder);
-        return NullUtil.getInstance().NULL_OBJECT;
+        return JBox.of(NullUtil.getInstance().NULL_OBJECT);
     }
     
 

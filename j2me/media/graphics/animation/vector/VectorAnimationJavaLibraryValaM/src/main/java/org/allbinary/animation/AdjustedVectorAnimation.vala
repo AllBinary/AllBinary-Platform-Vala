@@ -34,6 +34,10 @@ public class AdjustedVectorAnimation : VectorAnimation {
         this.dx = dx;
         this.dy = dy;
     }
+
+    public AdjustedVectorAnimation.with5(int32[,,] currentPoints, BasicColor basicColor, int32 dx, int32 dy, AnimationBehavior animationBehavior) {
+        this(currentPoints, basicColor, dx, dy, animationBehavior);
+    }
     
 
     public override void paintXY(Graphics graphics, int32 x, int32 y) {

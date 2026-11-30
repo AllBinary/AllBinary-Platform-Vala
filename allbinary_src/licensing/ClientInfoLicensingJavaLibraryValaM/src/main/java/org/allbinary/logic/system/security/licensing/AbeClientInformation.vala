@@ -37,6 +37,10 @@ public class AbeClientInformation : ClientInformation {
         base(name, version, specialName, shortName);
         this.initFieldsAbeClientInformation();
     }
+
+    public AbeClientInformation.with4(string name, string version, string specialName, string shortName) {
+        this(name, version, specialName, shortName);
+    }
     
 
     public override void init() {

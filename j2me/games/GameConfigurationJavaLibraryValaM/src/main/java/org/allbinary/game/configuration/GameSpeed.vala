@@ -33,13 +33,13 @@ public class GameSpeed : JObject {
 
     public virtual int32 getSpeed() {
         GameConfiguration speedGameConfiguration = GameConfigurationCentral.getInstance().SPEED;
-        return (speedGameConfiguration.getMaxValue().intValue() - speedGameConfiguration.getValue().intValue() + 1);
+        return (((int32) speedGameConfiguration.getMaxValue()) - ((int32) speedGameConfiguration.getValue()) + 1);
     }
     
 
     public virtual int32 getDelay() {
         GameConfiguration speedGameConfiguration = GameConfigurationCentral.getInstance().SPEED;
-        return 19 * (speedGameConfiguration.getMaxValue().intValue() - speedGameConfiguration.getValue().intValue());
+        return 19 * (((int32) speedGameConfiguration.getMaxValue()) - ((int32) speedGameConfiguration.getValue()));
     }
     
 

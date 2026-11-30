@@ -66,6 +66,10 @@ public class HealthHudWidget : BasicHud, PaintableInterface, HealthListenerInter
         this.xArray = new int32[30];
         this.update();
     }
+
+    public HealthHudWidget.with4(Animation animationInterface, Health healthInterface, int32 location, int32 direction) {
+        this(animationInterface, healthInterface, location, direction);
+    }
     
 
     private void update() {

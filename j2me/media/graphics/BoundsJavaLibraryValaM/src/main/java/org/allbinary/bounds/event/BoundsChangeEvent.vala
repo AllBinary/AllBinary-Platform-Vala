@@ -23,6 +23,10 @@ public class BoundsChangeEvent : AllBinaryEventObject {
     public BoundsChangeEvent(Rectangle rectangle) {
         base(rectangle);
     }
+
+    public BoundsChangeEvent.with1(Rectangle rectangle) {
+        this(rectangle);
+    }
     
 
     public virtual Rectangle getRectangle() {

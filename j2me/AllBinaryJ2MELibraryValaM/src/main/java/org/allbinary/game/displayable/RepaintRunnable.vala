@@ -34,6 +34,10 @@ public class RepaintRunnable : ARunnable {
         this.initFieldsRepaintRunnable();
         this.canvas = canvas;
     }
+
+    public RepaintRunnable.with1(Canvas canvas) {
+        this(canvas);
+    }
     
 
     public override void run() {

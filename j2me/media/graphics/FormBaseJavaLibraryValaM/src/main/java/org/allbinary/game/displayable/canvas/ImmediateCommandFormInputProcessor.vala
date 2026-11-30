@@ -36,6 +36,10 @@ public class ImmediateCommandFormInputProcessor : CommandFormInputProcessor {
         this.initFieldsImmediateCommandFormInputProcessor();
         this.gameCommandCanvas = gameCommandCanvas;
     }
+
+    public ImmediateCommandFormInputProcessor.with4(BasicArrayList gameKeyEventList, int32 playerInputId, GameCommandCanvas gameCommandCanvas, ScrollSelectionForm form) {
+        this(gameKeyEventList, playerInputId, gameCommandCanvas, form);
+    }
     
 
     public override void onPressGameKeyEvent(GameKeyEvent gameKeyEvent) {

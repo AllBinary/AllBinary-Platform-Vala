@@ -43,6 +43,10 @@ public class Sounds : JObject {
         this.initFieldsSounds();
         this.soundsFactoryInterface = soundsFactoryInterface;
     }
+
+    public Sounds.with1(SoundsFactoryInterface soundsFactoryInterface) {
+        this(soundsFactoryInterface);
+    }
     
 
     public virtual void init() {

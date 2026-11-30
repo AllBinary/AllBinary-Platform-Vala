@@ -55,6 +55,10 @@ public class AllBinaryArrayImageRotationAnimationFactory : BaseImageAnimationFac
         this.angleIncrement = angleIncrement;
         this.init();
     }
+
+    public AllBinaryArrayImageRotationAnimationFactory.with5(Image image, int32 width, int32 height, int32 angleIncrement, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(image, width, height, angleIncrement, animationBehaviorFactory);
+    }
     
 
     private void init() {

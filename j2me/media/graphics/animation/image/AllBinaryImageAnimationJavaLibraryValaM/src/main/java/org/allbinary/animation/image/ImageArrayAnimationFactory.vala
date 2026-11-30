@@ -45,6 +45,10 @@ public class ImageArrayAnimationFactory : JObject, AnimationInterfaceFactoryInte
         this.dx = dx;
         this.dy = dy;
     }
+
+    public ImageArrayAnimationFactory.with4(Image[] imageArray, int32 dx, int32 dy, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(imageArray, dx, dy, animationBehaviorFactory);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

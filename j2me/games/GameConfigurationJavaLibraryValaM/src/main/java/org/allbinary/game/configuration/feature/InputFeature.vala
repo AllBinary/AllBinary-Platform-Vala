@@ -21,5 +21,9 @@ public class InputFeature : Feature {
     public InputFeature(string name) {
         base(name);
     }
+
+    public InputFeature.with1(string name) {
+        this(name);
+    }
 }
 

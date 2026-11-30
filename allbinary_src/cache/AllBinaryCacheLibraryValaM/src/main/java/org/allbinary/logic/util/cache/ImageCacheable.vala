@@ -29,10 +29,14 @@ public class ImageCacheable : JObject {
         base();
         this.initFieldsImageCacheable();
     }
+
+    public ImageCacheable.with2(string name, JObject anyType) {
+        this(name, anyType);
+    }
     
 
     public virtual JObject getKey() {
-        return this.name;
+        return JString.box(this.name);
     }
     
 

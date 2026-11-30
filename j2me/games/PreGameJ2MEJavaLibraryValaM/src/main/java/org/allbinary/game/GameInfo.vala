@@ -68,6 +68,10 @@ public class GameInfo : JObject {
         this.currentLevel = currentLevel;
         this.playerType = playerType;
     }
+
+    public GameInfo.with5(GameType gameType, GameMode gameMode, PlayerType playerType, int32 highestLevel, int32 currentLevel) {
+        this(gameType, gameMode, playerType, highestLevel, currentLevel);
+    }
     
 
     public virtual GameType getGameType() {
@@ -154,7 +158,7 @@ public class GameInfo : JObject {
         stringBuffer.append(commonSeps.COMMA_SEP);
         stringBuffer.append(this.gameInfoData.PLAYER_TYPE);
         stringBuffer.append(commonSeps.EQUALS);
-        stringBuffer.append(StringUtil.getInstance().toString1(this.playerType));
+        stringBuffer.append(StringUtil.getInstance().toString1(JBox.of(this.playerType)));
         stringBuffer.append(commonSeps.COMMA_SEP);
         stringBuffer.append(this.gameInfoData.HIGHEST_LEVEL);
         stringBuffer.append(commonSeps.EQUALS);

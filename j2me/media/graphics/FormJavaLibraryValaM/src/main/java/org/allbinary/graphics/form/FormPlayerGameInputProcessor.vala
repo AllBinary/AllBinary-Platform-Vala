@@ -31,6 +31,10 @@ public class FormPlayerGameInputProcessor : Processor {
         this.initFieldsFormPlayerGameInputProcessor();
         this.playerGameInputCompositeInterface = playerGameInputCompositeInterface;
     }
+
+    public FormPlayerGameInputProcessor.with1(PlayerGameInputCompositeInterface playerGameInputCompositeInterface) {
+        this(playerGameInputCompositeInterface);
+    }
     
 
     public override void process() {

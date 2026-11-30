@@ -31,6 +31,10 @@ public class ImmutableBasicArrayList : BasicArrayListS {
         this.initFieldsImmutableBasicArrayList();
         this.name = name;
     }
+
+    public ImmutableBasicArrayList.with2(string name, int32 size) {
+        this(name, size);
+    }
     
 
     public override bool add(JObject e) {

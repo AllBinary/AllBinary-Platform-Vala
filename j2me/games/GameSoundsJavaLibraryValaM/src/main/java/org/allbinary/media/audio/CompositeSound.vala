@@ -21,6 +21,10 @@ public class CompositeSound : Sound {
     public CompositeSound(string resource) {
         base(resource);
     }
+
+    public CompositeSound.with1(string resource) {
+        this(resource);
+    }
     
 
     public override void init() {

@@ -40,6 +40,10 @@ public class ReverseVelocityBoundsVisitor : JObject, BoundsVisitorInterface {
         VelocityInterfaceCompositeInterface velocityInterfaceCompositeInterface = ((VelocityInterfaceCompositeInterface) layerInterface);
         this.velocityInterface = ((VelocityInterface) velocityInterfaceCompositeInterface.getVelocityProperties());
     }
+
+    public ReverseVelocityBoundsVisitor.with1(LayerInterface layerInterface) {
+        this(layerInterface);
+    }
     
 
     public virtual int32 getX() {

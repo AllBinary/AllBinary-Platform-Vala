@@ -23,6 +23,10 @@ public class HealthBarTwodAnimation : HealthBarAnimation {
     public HealthBarTwodAnimation(AllBinaryLayer layerInterface, int32 location) {
         base(layerInterface, location);
     }
+
+    public HealthBarTwodAnimation.with2(AllBinaryLayer layerInterface, int32 location) {
+        this(layerInterface, location);
+    }
     
 
     public override void paintXY(Graphics graphics, int32 x, int32 y) {

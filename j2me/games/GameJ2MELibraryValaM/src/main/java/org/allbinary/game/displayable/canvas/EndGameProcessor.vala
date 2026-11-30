@@ -39,6 +39,10 @@ public class EndGameProcessor : Processor {
         this.initFieldsEndGameProcessor();
         this.gameCanvas = gameCanvas;
     }
+
+    public EndGameProcessor.with1(AllBinaryGameCanvas gameCanvas) {
+        this(gameCanvas);
+    }
     
 
     public override void process() {

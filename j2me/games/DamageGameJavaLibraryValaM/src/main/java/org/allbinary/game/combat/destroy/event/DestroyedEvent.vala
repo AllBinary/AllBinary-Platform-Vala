@@ -37,6 +37,10 @@ public class DestroyedEvent : AllBinaryEventObject {
         this.initFieldsDestroyedEvent();
         this.setAllBinaryGameCanvas(combatGameCanvas);
     }
+
+    public DestroyedEvent.with1(AllBinaryGameCanvas combatGameCanvas) {
+        this(combatGameCanvas);
+    }
     
 
     public virtual AllBinaryGameCanvas getAllBinaryGameCanvas() {
@@ -65,7 +69,7 @@ public class DestroyedEvent : AllBinaryEventObject {
         stringBuffer.append("AllBinaryLayerInterface: ");
         stringBuffer.append(this.allBinaryLayerInterface.toString());
         stringBuffer.append("\nAllBinaryGameCanvas: ");
-        stringBuffer.append(StringUtil.getInstance().toString1(this.getAllBinaryGameCanvas()));
+        stringBuffer.append(StringUtil.getInstance().toString1(JBox.of(this.getAllBinaryGameCanvas())));
         return stringBuffer.toString();
     }
 }

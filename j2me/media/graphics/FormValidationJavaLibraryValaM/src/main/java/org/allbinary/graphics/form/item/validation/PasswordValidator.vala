@@ -22,5 +22,9 @@ public class PasswordValidator : TextFieldItemValidator {
     public PasswordValidator(ABTextFieldItem textFieldItem, int32 min, int32 max, bool allowOnEmpty) {
         base(textFieldItem, min, max, allowOnEmpty);
     }
+
+    public PasswordValidator.with4(ABTextFieldItem textFieldItem, int32 min, int32 max, bool allowOnEmpty) {
+        this(textFieldItem, min, max, allowOnEmpty);
+    }
 }
 

@@ -38,12 +38,16 @@ public class MotionEventCircularPool : JObject {
     public MotionEventCircularPool(int32 id) {
         base();
         this.initFieldsMotionEventCircularPool();
-        this.eventPool.initAllBinaryEventCircularPool(new MotionEventFactory(this.eventPool, id));
+        this.eventPool.initAllBinaryEventCircularPool(new MotionEventFactory(JBox.of(this.eventPool), id));
+    }
+
+    public MotionEventCircularPool.with1(int32 id) {
+        this(id);
     }
     
 
     public virtual MotionGestureEvent getInstance1(MotionGestureInput motionGestureInput) {
-        return ((MotionGestureEvent) this.eventPool.getInstance1(JNumber.box(motionGestureInput.getId() - this.MIN_)));
+        return ((MotionGestureEvent) this.eventPool.getInstance1(motionGestureInput.getId() - this.MIN_));
     }
 }
 

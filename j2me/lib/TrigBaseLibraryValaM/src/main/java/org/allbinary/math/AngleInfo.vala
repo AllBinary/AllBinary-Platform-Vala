@@ -45,6 +45,10 @@ public class AngleInfo : JObject {
         this.initFieldsAngleInfo();
         this.angleIncrementInfo = angleIncrementInfo;
     }
+
+    public AngleInfo.with1(AngleIncrementInfo angleIncrementInfo) {
+        this(angleIncrementInfo);
+    }
     
 
     public virtual void adjustAngle(int32 frame) {
@@ -73,7 +77,7 @@ public class AngleInfo : JObject {
         stringBuffer.append(AngleInfo.ANGLE);
         stringBuffer.appendshort(this.angle);
         stringBuffer.append(CommonSeps.getInstance().SPACE);
-        stringBuffer.append(StringUtil.getInstance().toString1(this.getAngleIncrementInfo()));
+        stringBuffer.append(StringUtil.getInstance().toString1(JBox.of(this.getAngleIncrementInfo())));
         return stringBuffer.toString();
     }
 }

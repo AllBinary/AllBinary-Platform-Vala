@@ -39,6 +39,10 @@ public class XYOscillateVelocityMovement : BasicConstantVelocityMovement {
         this.oscillateMin = oscillateMin;
         this.oscillateMax = oscillateMax;
     }
+
+    public XYOscillateVelocityMovement.with3(BasicDecimal speedBasicDecimal, int32 oscillateMin, int32 oscillateMax) {
+        this(speedBasicDecimal, oscillateMin, oscillateMax);
+    }
     
 
     public override void process(AllBinaryGameLayer layer) {

@@ -38,6 +38,10 @@ public class MusicThreadPool : ThreadPool {
     public MusicThreadPool(string poolName, int32 numThreads, int32 priority) {
         base(poolName, numThreads, priority);
     }
+
+    public MusicThreadPool.with3(string poolName, int32 numThreads, int32 priority) {
+        this(poolName, numThreads, priority);
+    }
     
 
     public override void runTask(Runnable task) {

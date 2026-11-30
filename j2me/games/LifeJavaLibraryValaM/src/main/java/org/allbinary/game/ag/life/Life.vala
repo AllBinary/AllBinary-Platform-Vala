@@ -54,6 +54,10 @@ public class Life : JObject, LifeInterface {
         this.lives = lives;
         this.startLives = lives;
     }
+
+    public Life.with2(int16 lives, int16 maxlives) {
+        this(lives, maxlives);
+    }
     
 
     public virtual int16 @get() {

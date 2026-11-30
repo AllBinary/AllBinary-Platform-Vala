@@ -72,11 +72,11 @@ public class VectorRotationGenerator : JObject {
             PointFactory pointFactory = PointFactory.getInstance();
             int32 size = points.length[0];
             for (int32 index = 0; index < size; index++) {
-                pointBasicArrayList.add(pointFactory.createXY(points[index, 0], points[index, 1]));
+                pointBasicArrayList.add(JBox.of(pointFactory.createXY(points[index, 0], points[index, 1])));
             }
             int32 index = 0;
             while (index < ((int32) (totalAngle))) {
-                pointsBasicArrayList.add(this.getListAtAngle(width, height, pointBasicArrayList, this.angleFactory.getAt(index)));
+                pointsBasicArrayList.add(JBox.of(this.getListAtAngle(width, height, pointBasicArrayList, this.angleFactory.getAt(index))));
                 index += angleIncrement;
             }
             int32[,,] newPoints = this.vectorAnimationUtil.toAnimationArrayFromListOfPointListWithPointsPerFrame(pointsBasicArrayList, pointBasicArrayList.size());

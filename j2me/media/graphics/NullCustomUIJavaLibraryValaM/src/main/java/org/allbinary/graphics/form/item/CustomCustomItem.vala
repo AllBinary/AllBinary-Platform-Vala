@@ -21,6 +21,10 @@ public class CustomCustomItem : ABCustomItem, UpdateMyFontInterface {
         base(label, backgroundBasicColor, foregroundBasicColor);
         this.initFieldsCustomCustomItem();
     }
+
+    public CustomCustomItem.with3(string label, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor) {
+        this(label, backgroundBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

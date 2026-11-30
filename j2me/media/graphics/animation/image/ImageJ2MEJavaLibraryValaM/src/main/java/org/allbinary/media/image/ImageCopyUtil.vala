@@ -88,8 +88,8 @@ public class ImageCopyUtil : JObject {
             this.logUtil.put(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR, new JException("Exception", ""));
             return originalImage;
         }
-        int32 newWidth = ((int32) ((originalImage.getWidth() * canvasScale)));
-        int32 newHeight = ((int32) ((originalImage.getHeight() * canvasScale)));
+        int32 newWidth = ((int32) JMath.toInt32((((float) (originalImage.getWidth())) * canvasScale)));
+        int32 newHeight = ((int32) JMath.toInt32((((float) (originalImage.getHeight())) * canvasScale)));
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;

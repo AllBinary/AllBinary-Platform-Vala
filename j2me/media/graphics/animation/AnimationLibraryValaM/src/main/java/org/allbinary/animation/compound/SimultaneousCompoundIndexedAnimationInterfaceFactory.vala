@@ -25,6 +25,10 @@ public class SimultaneousCompoundIndexedAnimationInterfaceFactory : CompoundAnim
     public SimultaneousCompoundIndexedAnimationInterfaceFactory(AnimationInterfaceFactoryInterface[] basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory) {
         base(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
     }
+
+    public SimultaneousCompoundIndexedAnimationInterfaceFactory.with2(AnimationInterfaceFactoryInterface[] basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory) {
+        this(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
+    }
     
 
     public override Animation[] createArray(int32 size) {

@@ -31,6 +31,10 @@ public class EndGamePaintable : Paintable {
         this.initFieldsEndGamePaintable();
         this.gameCanvas = gameCanvas;
     }
+
+    public EndGamePaintable.with1(AllBinaryGameCanvas gameCanvas) {
+        this(gameCanvas);
+    }
     
 
     public override void paint(Graphics graphics) {

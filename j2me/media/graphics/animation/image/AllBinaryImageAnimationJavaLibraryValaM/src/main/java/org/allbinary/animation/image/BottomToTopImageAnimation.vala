@@ -39,6 +39,10 @@ public class BottomToTopImageAnimation : ImageSegmentAnimation {
         this.initFieldsBottomToTopImageAnimation();
         this.setFrame(this.getSize() - 1);
     }
+
+    public BottomToTopImageAnimation.with2(Image image, AnimationBehavior animationBehavior) {
+        this(image, animationBehavior);
+    }
     
 
     public override void nextFrame() {

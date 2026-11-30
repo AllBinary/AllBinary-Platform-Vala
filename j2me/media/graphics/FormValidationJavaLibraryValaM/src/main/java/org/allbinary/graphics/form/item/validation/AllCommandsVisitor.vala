@@ -26,7 +26,7 @@ public class AllCommandsVisitor : Visitor {
     
 
     public override JObject visit(JObject anyType) {
-        return BooleanFactory.getInstance().TRUE_;
+        return JBox.of(BooleanFactory.getInstance().TRUE_);
     }
 }
 

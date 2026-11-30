@@ -24,5 +24,9 @@ public class TouchButtonResource : JObject {
         this.RESOURCE = resource;
         this.HINT = hint;
     }
+
+    public TouchButtonResource.with2(string resource, string hint) {
+        this(resource, hint);
+    }
 }
 

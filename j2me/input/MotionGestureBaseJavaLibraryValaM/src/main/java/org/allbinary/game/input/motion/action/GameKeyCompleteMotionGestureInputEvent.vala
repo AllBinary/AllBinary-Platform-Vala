@@ -47,6 +47,10 @@ public class GameKeyCompleteMotionGestureInputEvent : CompleteMotionGestureInput
         GameKeyCompleteMotionGestureInputEventFactory.getInstance().add(this);
         this.update();
     }
+
+    public GameKeyCompleteMotionGestureInputEvent.with3(string name, MotionGestureInput motionGestureInput, InputToGameKeyMapping inputToGameKeyMapping) {
+        this(name, motionGestureInput, inputToGameKeyMapping);
+    }
     
 
     public virtual int32 getSourceId() {

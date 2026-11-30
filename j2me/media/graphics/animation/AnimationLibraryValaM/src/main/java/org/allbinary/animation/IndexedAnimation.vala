@@ -36,6 +36,10 @@ public class IndexedAnimation : Animation, IndexedAnimationInterface, Sequential
         this.initFieldsIndexedAnimation();
         this.animationBehaviorP = animationBehavior;
     }
+
+    public IndexedAnimation.with1(AnimationBehavior animationBehavior) {
+        this(animationBehavior);
+    }
     
 
     public virtual AnimationBehavior getAnimationBehavior() {

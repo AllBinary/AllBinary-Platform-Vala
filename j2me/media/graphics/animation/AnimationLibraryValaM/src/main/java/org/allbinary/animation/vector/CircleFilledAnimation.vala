@@ -37,6 +37,10 @@ public class CircleFilledAnimation : Animation, ColorCompositeInterface, BasicCo
         this.height = height;
         this.setBasicColorP(basicColor);
     }
+
+    public CircleFilledAnimation.with3(int32 width, int32 height, BasicColor basicColor) {
+        this(width, height, basicColor);
+    }
     
 
     public override void nextFrame() {

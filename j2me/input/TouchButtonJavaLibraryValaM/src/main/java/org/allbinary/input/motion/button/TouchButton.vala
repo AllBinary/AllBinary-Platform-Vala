@@ -79,6 +79,10 @@ public class TouchButton : Paintable {
         this.updateRectangle();
         this.logUtil.putF(new StringMaker().append("Created: ").append(this.toString()).toString(), this, this.commonStrings.CONSTRUCTOR);
     }
+
+    public TouchButton.with7(TouchButtonInput touchButtonInput, Animation animationInterface, Animation hintAnimationInterface, Rectangle rawRectangle, CellPosition cellPosition, int32 xBorder, int32 yBorder) {
+        this(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder);
+    }
     
 
     public virtual void paintHint(Graphics graphics) {
@@ -124,9 +128,9 @@ public class TouchButton : Paintable {
         StringMaker stringBuffer = new StringMaker();
         StringUtil stringUtil = StringUtil.getInstance();
         stringBuffer.append("TouchButton: ");
-        stringBuffer.append(stringUtil.toString1(this.getRectangle()));
+        stringBuffer.append(stringUtil.toString1(JBox.of(this.getRectangle())));
         stringBuffer.append(" CellPosition: ");
-        stringBuffer.append(stringUtil.toString1(this.cellPositionP));
+        stringBuffer.append(stringUtil.toString1(JBox.of(this.cellPositionP)));
         stringBuffer.append(" xBorder: ");
         stringBuffer.appendint(this.xBorder);
         stringBuffer.append(" yBorder: ");

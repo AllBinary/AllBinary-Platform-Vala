@@ -25,7 +25,7 @@ public class BasicArrayListCacheable : BasicArrayListD, CacheableInterface {
     
 
     public virtual JObject getKey() {
-        return StringUtil.getInstance().EMPTY_STRING;
+        return JString.box(StringUtil.getInstance().EMPTY_STRING);
     }
 }
 

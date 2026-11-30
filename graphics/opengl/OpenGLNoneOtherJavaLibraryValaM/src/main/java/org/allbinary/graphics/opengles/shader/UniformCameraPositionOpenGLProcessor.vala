@@ -22,9 +22,13 @@ public class UniformCameraPositionOpenGLProcessor : OpenGLObject3dProcessor {
     public UniformCameraPositionOpenGLProcessor(ShaderComposite shaderComposite, int32 handleIndex) {
         base();
     }
+
+    public UniformCameraPositionOpenGLProcessor.with2(ShaderComposite shaderComposite, int32 handleIndex) {
+        this(shaderComposite, handleIndex);
+    }
     
 
-    public override void process(GL10 gl, JObject anyType) {
+    public override void process_2(GL10 gl, JObject anyType) {
     }
 }
 

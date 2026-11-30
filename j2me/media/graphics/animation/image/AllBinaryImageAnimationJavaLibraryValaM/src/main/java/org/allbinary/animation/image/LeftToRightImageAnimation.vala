@@ -39,6 +39,10 @@ public class LeftToRightImageAnimation : ImageSegmentAnimation {
             this.setFrame(this.getSize() - 1);
         }
     }
+
+    public LeftToRightImageAnimation.with3(Image image, int32[] sequenceArray, AnimationBehavior animationBehavior) {
+        this(image, sequenceArray, animationBehavior);
+    }
     
 
     public override void nextFrame() {

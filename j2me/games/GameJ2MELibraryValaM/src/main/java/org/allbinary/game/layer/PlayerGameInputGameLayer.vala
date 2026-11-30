@@ -41,6 +41,10 @@ public class PlayerGameInputGameLayer : AllBinaryGameLayer, PlayerGameInputCompo
         CanvasStrings canvasStrings = CanvasStrings.getInstance();
         this.logUtil.putF("Danger Danger Danger: Should Not Be Called Except For Testing Input", this, canvasStrings.PAINT);
     }
+
+    public PlayerGameInputGameLayer.with1(int32 playerInputId) {
+        this(playerInputId);
+    }
     
 
     public virtual PlayerGameInput getPlayerGameInput() {

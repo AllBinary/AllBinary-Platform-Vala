@@ -24,5 +24,9 @@ public class MiddleRelativeLayerRelationship : RelativeLayerRelationship {
     public MiddleRelativeLayerRelationship(AllBinaryLayer layer) {
         base(layer, PointFactory.getInstance().createXY(layer.getHalfWidth(), layer.getHalfHeight()), BasicArrayListUtil.getInstance().getImmutableInstance());
     }
+
+    public MiddleRelativeLayerRelationship.with1(AllBinaryLayer layer) {
+        this(layer);
+    }
 }
 

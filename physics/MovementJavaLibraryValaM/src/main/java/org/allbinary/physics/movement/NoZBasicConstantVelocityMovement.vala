@@ -41,6 +41,10 @@ public class NoZBasicConstantVelocityMovement : Movement, VelocityInterfaceCompo
         this.setSpeedBasicDecimal(basicDecimal);
         this.velocityProperties = velocityProperties;
     }
+
+    public NoZBasicConstantVelocityMovement.with2(BasicDecimal basicDecimal, BasicVelocityProperties velocityProperties) {
+        this(basicDecimal, velocityProperties);
+    }
     
 
     public override void init(BasicDecimal speedBasicDecimal, int32 angle, int32 otherAngle) {

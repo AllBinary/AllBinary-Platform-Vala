@@ -49,6 +49,10 @@ public class MotionGestureEvent : AllBinaryEventObject {
         this.id = id;
         this.setMotionGesture(motionGesture);
     }
+
+    public MotionGestureEvent.with3(JObject source, int32 id, MotionGestureInput motionGesture) {
+        this(source, id, motionGesture);
+    }
     
 
     public virtual MotionGestureInput getMotionGesture() {
@@ -84,11 +88,11 @@ public class MotionGestureEvent : AllBinaryEventObject {
     public override string toString() {
         StringMaker stringBuffer = new StringMaker();
         StringUtil stringUtil = StringUtil.getInstance();
-        stringBuffer.append(stringUtil.toString1(this.motionGesture));
+        stringBuffer.append(stringUtil.toString1(JBox.of(this.motionGesture)));
         stringBuffer.append(this.commonLabels.CURRENT);
-        stringBuffer.append(stringUtil.toString1(this.currentPoint));
+        stringBuffer.append(stringUtil.toString1(JBox.of(this.currentPoint)));
         stringBuffer.append(MotionGestureEvent.PREVIOUS);
-        stringBuffer.append(stringUtil.toString1(this.previousPoint));
+        stringBuffer.append(stringUtil.toString1(JBox.of(this.previousPoint)));
         stringBuffer.append(MotionGestureEvent.HASHCODE);
         stringBuffer.appendint(TsUtil.getInstance().hashCode1(this));
         return stringBuffer.toString();

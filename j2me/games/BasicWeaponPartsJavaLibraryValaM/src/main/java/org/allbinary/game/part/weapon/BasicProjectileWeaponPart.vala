@@ -43,6 +43,10 @@ public class BasicProjectileWeaponPart : BasicWeaponPart {
         this.initFieldsBasicProjectileWeaponPart();
         this.weaponLayerCircularStaticPool = weaponLayerCircularStaticPool;
     }
+
+    public BasicProjectileWeaponPart.with6(Animation animationInterface, AllBinaryLayer sourceLayerInterface, WeaponLayerCircularPool weaponLayerCircularStaticPool, WeaponProperties weaponProperties, ScoreableInterface scoreableInterface, RelativeRelationship relativeRelationship) {
+        this(animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, weaponProperties, scoreableInterface, relativeRelationship);
+    }
     
 
     public override void processScore(AllBinaryLayerManager allbinaryLayerManager, int16 angle, int16 otherAngle, WeaponProperties weaponProperties, ScoreableInterface scoreableInterface) {

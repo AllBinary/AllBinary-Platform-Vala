@@ -50,7 +50,7 @@ public class BasicGameResources : JObject {
 
     public virtual void init(string ROOT, string[] SIZE) {
         {
-            int32 scale = GameConfigurationCentral.getInstance().SCALE.getValue().intValue();
+            int32 scale = ((int32) GameConfigurationCentral.getInstance().SCALE.getValue());
             if (scale > 1 && scale - 1 < SIZE.length) {
                 this.append(ROOT, SIZE[scale - 1]);
             } else {

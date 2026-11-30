@@ -52,6 +52,10 @@ public class AngleIncrementInfo : JObject {
         this.LEFT_FRAME = smallIntegerSingletonFactory.getAt(angleFactory.LEFT.getValue() / this.angleIncrement);
         this.RIGHT_FRAME = smallIntegerSingletonFactory.getAt(angleFactory.RIGHT.getValue() / this.angleIncrement);
     }
+
+    public AngleIncrementInfo.with1(int16 angleIncrement) {
+        this(angleIncrement);
+    }
     
 
     public virtual int32 getFrameAngle(int32 frame) {

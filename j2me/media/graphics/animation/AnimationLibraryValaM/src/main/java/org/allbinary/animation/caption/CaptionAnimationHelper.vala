@@ -44,6 +44,10 @@ public class CaptionAnimationHelper : CaptionAnimationHelperBase {
         this.initFieldsCaptionAnimationHelper();
         this.captionAnimation = new CaptionAnimation(captionAnimation, this.textAnimation, captionDx, captionDy, dx, dy);
     }
+
+    public CaptionAnimationHelper.with5(Animation captionAnimation, int32 captionDx, int32 captionDy, int32 dx, int32 dy) {
+        this(captionAnimation, captionDx, captionDy, dx, dy);
+    }
     
 
     public override bool isShowing() {

@@ -92,6 +92,10 @@ public class HighScoresCanvas : GameCommandCanvas, HighScoresResultsListener {
         }
         SecondaryThreadPool.getInstance().runTask(new HighScoreRunnable(this));
     }
+
+    public HighScoresCanvas.with6(CommandListener commandListener, AllBinaryGameLayerManager allBinaryGameLayerManager, GameInfo gameInfo, HighScoresPaintable paintable, HighScoresFactoryInterface highScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface highScoresCanvasInputProcessorFactoryInterface) {
+        this(commandListener, allBinaryGameLayerManager, gameInfo, paintable, highScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface);
+    }
     
 
     public override void initCommands(CommandListener cmdListener) {

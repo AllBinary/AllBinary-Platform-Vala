@@ -32,6 +32,10 @@ public class SingleAnalogControllerVisitor : AnalogControllerVisitor {
         this.initFieldsSingleAnalogControllerVisitor();
         this.playerInputId = playerInputId;
     }
+
+    public SingleAnalogControllerVisitor.with1(int32 playerInputId) {
+        this(playerInputId);
+    }
     
 
     public override void process(AllBinaryLayerManager allbinaryLayerManager, AnalogLocationInputProcessor analogLocationInputProcessor) {

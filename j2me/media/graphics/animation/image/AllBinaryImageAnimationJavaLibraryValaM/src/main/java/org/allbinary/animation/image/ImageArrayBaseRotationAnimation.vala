@@ -52,6 +52,10 @@ public class ImageArrayBaseRotationAnimation : RotationAnimation {
         this.setImageArray(this.imageModifierUtil.getImageArray(originalImageArray));
         this.currentImage = this.imageArray[this.circularIndexUtil.getIndex()];
     }
+
+    public ImageArrayBaseRotationAnimation.with3(Image[] originalImageArray, AngleInfo angleInfo, AnimationBehavior animationBehavior) {
+        this(originalImageArray, angleInfo, animationBehavior);
+    }
     
 
     public override int32 getAnimationSize() {
@@ -128,7 +132,7 @@ public class ImageArrayBaseRotationAnimation : RotationAnimation {
     }
     
 
-    public virtual void finalize() {
+    public virtual void jfinalize() {
         DisposalUtil disposalUtil = DisposalUtil.getInstance();
         int32 size2 = this.imageArray.length;
         for (int32 index = 0; index < size2; index++) {

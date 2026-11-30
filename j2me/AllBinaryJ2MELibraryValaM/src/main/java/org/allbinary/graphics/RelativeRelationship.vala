@@ -49,6 +49,10 @@ public class RelativeRelationship : JObject {
         this.z = point.getZ();
         this.typesAllowedList = typesAllowedList;
     }
+
+    public RelativeRelationship.with2(GPoint point, BasicArrayList typesAllowedList) {
+        this(point, typesAllowedList);
+    }
     
 
     public virtual int32 getX() {

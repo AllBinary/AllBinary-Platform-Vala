@@ -32,6 +32,10 @@ public class Angle : JObject {
         this.initFieldsAngle();
         this.value = angle;
     }
+
+    public Angle.with1(int16 angle) {
+        this(angle);
+    }
     
 
     public virtual int16 getValue() {

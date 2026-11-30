@@ -34,6 +34,10 @@ public class GameTickTimeDelayHelper : JObject {
         this.startTime = startTime;
         this.lastStartTime = 0;
     }
+
+    public GameTickTimeDelayHelper.with1(int64 startTime) {
+        this(startTime);
+    }
     
 
     public virtual int64 setStartTime() {

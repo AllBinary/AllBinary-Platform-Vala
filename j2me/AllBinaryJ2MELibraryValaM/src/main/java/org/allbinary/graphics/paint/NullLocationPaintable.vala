@@ -31,7 +31,7 @@ public class NullLocationPaintable : LocationPaintable {
     }
     
 
-    public static NullLocationPaintable getInstance() {
+    public new static NullLocationPaintable getInstance() {
         return NullLocationPaintable.staticGet_instanceC();
     }
 }

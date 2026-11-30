@@ -87,6 +87,10 @@ public class BasicHud_1 : JObject, UpdateMyFontInterface {
         this.setBasicColorP(basicColor);
         this.color = basicColor.intValue();
     }
+
+    public BasicHud_1.with4(int32 location, int32 direction, int32 bufferZone, BasicColor basicColor) {
+        this(location, direction, bufferZone, basicColor);
+    }
     
 
     public virtual void updateMeasurement(Graphics graphics) {

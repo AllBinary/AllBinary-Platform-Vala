@@ -100,12 +100,12 @@ public class HighScoreNamePersistanceSingleton : JObject {
 
     public virtual void @delete(AbeClientInformationInterface abeClientInformation, GameInfo gameInfo, int32 deleteId) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             this.logUtil.putF(new StringMaker().append("Deleting: ").appendint(deleteId).toString(), this, this.commonStrings.@delete);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             recordStore.deleteRecord(deleteId);
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             if (recordStore != null) {
                 PreLogUtil.put("Closing RecordStore", this, this.commonStrings.@delete);
                 recordStore.closeRecordStore();
@@ -121,7 +121,7 @@ public class HighScoreNamePersistanceSingleton : JObject {
 
     public virtual string load(AbeClientInformationInterface abeClientInformation, GameInfo gameInfo) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             if (this.name == StringUtil.getInstance().EMPTY_STRING) {
                 string LOADING_ID = "Loading id: ";
                 recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
@@ -139,11 +139,11 @@ public class HighScoreNamePersistanceSingleton : JObject {
                     while (inputStream.available() > 0) {
                         this.name = inputStream.readUTF();
                     }
-                    this.nameBasicArrayList.add(smallIntegerSingletonFactory.getAt(id));
+                    this.nameBasicArrayList.add(JBox.of(smallIntegerSingletonFactory.getAt(id)));
                 }
             }
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             {
                 if (recordStore != null) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings.LOAD);
@@ -157,7 +157,7 @@ public class HighScoreNamePersistanceSingleton : JObject {
 
     public virtual void save(AbeClientInformationInterface abeClientInformation, GameInfo gameInfo, string name) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
-        {
+        try {
             this.logUtil.putF(new StringMaker().append("Saving: ").append(name).toString(), this, this.commonStrings.SAVE);
             recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -167,7 +167,7 @@ public class HighScoreNamePersistanceSingleton : JObject {
             recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
             this.name = name;
         } /* catch (Exception e): a thrown Java exception stops the program */
-        {
+        finally {
             {
                 if (recordStore != null) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings.SAVE);

@@ -31,6 +31,10 @@ public class AnimationCompositePaintable : InitUpdatePaintable {
         this.initFieldsAnimationCompositePaintable();
         this.animationInterface = animationInterface;
     }
+
+    public AnimationCompositePaintable.with1(Animation animationInterface) {
+        this(animationInterface);
+    }
     
 
     public override void paint(Graphics graphics) {

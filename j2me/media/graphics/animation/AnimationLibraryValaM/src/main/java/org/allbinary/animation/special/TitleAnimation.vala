@@ -43,9 +43,9 @@ public class TitleAnimation : SpecialAnimation {
     // Java field initializers run after the base constructor
     private void initFieldsTitleAnimation() {
     this.systemWrapper = ABSystemWrapper.getInstance();
-    this.deltaX = 0.0;
-    this.deltaY = 0.0;
-    this.deltaZ = 0.0;
+    this.deltaX = 0.0f;
+    this.deltaY = 0.0f;
+    this.deltaZ = 0.0f;
     
     
     
@@ -76,6 +76,10 @@ public class TitleAnimation : SpecialAnimation {
         this.y = y;
         this.widthP = width;
         this.reset();
+    }
+
+    public TitleAnimation.with7(IndexedAnimation[] animationInterfaceArray, BasicColor[] basicColorArray, int32[] dxArray, int32[] dyArray, int32 y, int32 width, AnimationBehavior animationBehavior) {
+        this(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior);
     }
     
 

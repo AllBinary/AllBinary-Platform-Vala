@@ -40,15 +40,19 @@ public class MotionEventFactory : JObject, AllBinaryEventObjectFactoryInterface 
         this.id = id;
         MotionEventFactory.index = TouchMotionGestureFactory.getInstance().LAST_MOTION.getId();
     }
+
+    public MotionEventFactory.with2(JObject source, int32 id) {
+        this(source, id);
+    }
     
 
     public virtual AllBinaryEventObject getInstance() {
         InputFactory inputFactory = InputFactory.getInstance();
         Input input = inputFactory.getInstanceById(MotionEventFactory.index++);
         if (input == inputFactory.NO_INPUT) {
-            return new MotionGestureEvent(this.source, this.id, ((MotionGestureInput) TouchMotionGestureFactory.getInstance().NO_MOTION));
+            return new MotionGestureEvent(JBox.of(this.source), this.id, ((MotionGestureInput) TouchMotionGestureFactory.getInstance().NO_MOTION));
         } else {
-            return new MotionGestureEvent(this.source, this.id, ((MotionGestureInput) input));
+            return new MotionGestureEvent(JBox.of(this.source), this.id, ((MotionGestureInput) input));
         }
     }
 }

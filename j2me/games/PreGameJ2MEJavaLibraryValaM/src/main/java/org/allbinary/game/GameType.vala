@@ -29,6 +29,10 @@ public class GameType : JObject {
         this.initFieldsGameType();
         this.name = name;
     }
+
+    public GameType.with1(string name) {
+        this(name);
+    }
     
 
     public override string toString() {

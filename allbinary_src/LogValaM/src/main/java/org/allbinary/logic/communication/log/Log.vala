@@ -42,6 +42,10 @@ public class Log : JObject {
         this.functionName = functionName;
         this.exception = exception;
     }
+
+    public Log.with4(string specialMessage, JObject anyType, string functionName, JObject exception) {
+        this(specialMessage, anyType, functionName, exception);
+    }
     
 
     public virtual string getSpecialMessage() {
@@ -50,7 +54,7 @@ public class Log : JObject {
     
 
     public virtual JObject getObject() {
-        return this.anyType;
+        return JBox.of(this.anyType);
     }
     
 
@@ -60,7 +64,7 @@ public class Log : JObject {
     
 
     public virtual JObject getThrowable() {
-        return this.exception;
+        return JBox.of(this.exception);
     }
     
 
@@ -70,7 +74,7 @@ public class Log : JObject {
         if (clazz != null) {
             className = clazz;
         }
-        return this.logFormatUtil.@get(className, this.functionName, this.specialMessage, this.exception);
+        return this.logFormatUtil.@get(className, this.functionName, this.specialMessage, JBox.of(this.exception));
     }
 }
 

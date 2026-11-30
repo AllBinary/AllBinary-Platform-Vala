@@ -34,6 +34,10 @@ public class ViewPosition : ViewPositionBase {
         base(x, y, z);
         this.initFieldsViewPosition();
     }
+
+    public ViewPosition.with3(int32 x, int32 y, int32 z) {
+        this(x, y, z);
+    }
     
 
     public override int32 getX() {

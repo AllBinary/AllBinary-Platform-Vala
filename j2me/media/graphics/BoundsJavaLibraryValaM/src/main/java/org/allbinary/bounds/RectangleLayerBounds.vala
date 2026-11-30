@@ -22,6 +22,10 @@ public class RectangleLayerBounds : LayerBounds {
     public RectangleLayerBounds(Rectangle rectangle) {
         base(rectangle);
     }
+
+    public RectangleLayerBounds.with1(Rectangle rectangle) {
+        this(rectangle);
+    }
     
 
     public override void visit(BoundsVisitorInterface boundsVisitorInterface) {

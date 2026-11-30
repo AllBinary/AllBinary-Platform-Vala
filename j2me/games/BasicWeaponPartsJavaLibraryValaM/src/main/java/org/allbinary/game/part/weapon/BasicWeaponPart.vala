@@ -64,6 +64,10 @@ public class BasicWeaponPart : JObject, PartInterface, SalvoInterface, Paintable
         this.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship);
         this.setAnimationInterface(animationInterface);
     }
+
+    public BasicWeaponPart.with5(Animation animationInterface, AllBinaryLayer sourceLayerInterface, WeaponProperties weaponProperties, ScoreableInterface scoreableInterface, RelativeRelationship relativeRelationship) {
+        this(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship);
+    }
     
 
     public virtual void init(AllBinaryLayer sourceLayerInterface, WeaponProperties weaponProperties, ScoreableInterface scoreableInterface, RelativeRelationship relativeRelationship) {

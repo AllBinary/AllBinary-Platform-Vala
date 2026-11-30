@@ -34,6 +34,10 @@ public class SimultaneousCompoundIndexedAnimation : IndexedAnimation {
         this.initFieldsSimultaneousCompoundIndexedAnimation();
         this.animationInterfaceArray = animationInterfaceArray;
     }
+
+    public SimultaneousCompoundIndexedAnimation.with2(Animation[] animationInterfaceArray, AnimationBehavior animationBehavior) {
+        this(animationInterfaceArray, animationBehavior);
+    }
     
 
     public override void setFrame(int32 frameIndex) {

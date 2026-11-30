@@ -30,6 +30,10 @@ public class BaseAnimationInterfaceFactoryInterfaceComposite : JObject, Animatio
         this.initFieldsBaseAnimationInterfaceFactoryInterfaceComposite();
         this.basicAnimationInterfaceFactoryInterfaceArray = basicAnimationInterfaceFactoryInterfaceArray;
     }
+
+    public BaseAnimationInterfaceFactoryInterfaceComposite.with1(BasicAnimationInterfaceFactoryInterface[] basicAnimationInterfaceFactoryInterfaceArray) {
+        this(basicAnimationInterfaceFactoryInterfaceArray);
+    }
     
 
     public virtual Animation getInstance1(int32 instanceId) {

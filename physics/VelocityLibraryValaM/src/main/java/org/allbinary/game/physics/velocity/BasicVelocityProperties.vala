@@ -152,13 +152,13 @@ public class BasicVelocityProperties : JObject, BasicVelocityInterface {
         StringUtil stringUtil = StringUtil.getInstance();
         stringBuffer.append("Velocity ");
         stringBuffer.append(positionStrings.X_LABEL);
-        stringBuffer.append(stringUtil.toString1(this.velocityXBasicDecimal));
+        stringBuffer.append(stringUtil.toString1(JBox.of(this.velocityXBasicDecimal)));
         stringBuffer.append(commonSeps.SPACE);
         stringBuffer.append(positionStrings.Y_LABEL);
-        stringBuffer.append(stringUtil.toString1(this.velocityYBasicDecimal));
+        stringBuffer.append(stringUtil.toString1(JBox.of(this.velocityYBasicDecimal)));
         stringBuffer.append(commonSeps.SPACE);
         stringBuffer.append(positionStrings.Z_LABEL);
-        stringBuffer.append(stringUtil.toString1(this.velocityZBasicDecimal));
+        stringBuffer.append(stringUtil.toString1(JBox.of(this.velocityZBasicDecimal)));
         return stringBuffer.toString();
     }
 }

@@ -17,7 +17,7 @@
 // import javax.microedition.lcdui.Choice
 // import javax.microedition.lcdui.Command
 // import javax.microedition.lcdui.CommandListener
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import javax.microedition.lcdui.TextField
 // import org.allbinary.MIDPUtil
 // import org.allbinary.game.commands.GameCommandsFactory
@@ -60,6 +60,10 @@ public class GameOptionsForm : CommandForm {
         this.setItemStateListener(new GameFeatureItemStateListener(this));
         this.addTextFieldsIfSimulated();
     }
+
+    public GameOptionsForm.with4(CommandListener commandListener, string title, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor) {
+        this(commandListener, title, backgrounBasicColor, foregroundBasicColor);
+    }
     
 
     public virtual void closeClientInformation(AbeClientInformationInterface abeClientInformation) {
@@ -72,10 +76,10 @@ public class GameOptionsForm : CommandForm {
         string key = OrientationData.getInstance().ORIENTATION_SENSOR_INPUT;
         ABHashtable hashtable = GameFeatureChoiceGroups.getExclusiveInstance().@get();
         if (hashtable != null) {
-            JObject listCanBeNull = hashtable.@get(key);
+            JObject listCanBeNull = hashtable.@get(JString.box(key));
             if (listCanBeNull != null) {
                 BasicArrayList list = ((BasicArrayList) listCanBeNull);
-                if (list.contains(SensorFeatureFactory.getInstance().SIMULATED_ORIENTATION_SENSORS)) {
+                if (list.contains(JBox.of(SensorFeatureFactory.getInstance().SIMULATED_ORIENTATION_SENSORS))) {
                     this.addTextFields();
                 }
             }
@@ -129,7 +133,7 @@ public class GameOptionsForm : CommandForm {
 
     public virtual void save(AbeClientInformationInterface abeClientInformation) {
         int32 size = this.size();
-        Item item = null;
+        LcduiItem item = null;
         for (int32 index = 0; index < size; index++) {
             item = this.@get(index);
             if ((item is GameConfigurationGauge)) {
@@ -141,7 +145,7 @@ public class GameOptionsForm : CommandForm {
         GameConfigurationUtil.getInstance().updateCompetitionValue();
         ABHashtable hashtable = StdUtil.getInstance().createHashtable();
         GameConfiguration SCALE = GameConfigurationCentral.getInstance().SCALE;
-        hashtable.put(JString.box(SCALE.getName()), JString.box((SCALE.getValue().intValue()).to_string()));
+        hashtable.put(JString.box(SCALE.getName()), JString.box((((int32) SCALE.getValue())).to_string()));
         KeyValuePersistance keyValuePersistance = GameConfigurationPersistanceSingleton.getInstance();
         keyValuePersistance.clear();
         keyValuePersistance.loadAll(abeClientInformation);

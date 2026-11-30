@@ -59,6 +59,10 @@ public class LevelHudWidget : BasicHud, PaintableInterface {
         this.update();
         this.updateMaxHeight = 14;
     }
+
+    public LevelHudWidget.with3(int32 maxlevel, int32 location, int32 direction) {
+        this(maxlevel, location, direction);
+    }
     
 
     public override void updateMeasurement(Graphics graphics) {

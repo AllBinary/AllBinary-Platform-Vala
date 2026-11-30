@@ -35,6 +35,10 @@ public class HighScoreRunnable : ARunnable {
         this.initFieldsHighScoreRunnable();
         this.highScoresCanvas = highScoresCanvas;
     }
+
+    public HighScoreRunnable.with1(HighScoresCanvas highScoresCanvas) {
+        this(highScoresCanvas);
+    }
     
 
     public override void run() {

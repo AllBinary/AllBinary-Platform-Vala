@@ -47,6 +47,10 @@ public class AdjustedCircleAnimation : CircleAnimation {
         base(width, height, basicColor);
         this.initFieldsAdjustedCircleAnimation();
     }
+
+    public AdjustedCircleAnimation.with3(int32 width, int32 height, BasicColor basicColor) {
+        this(width, height, basicColor);
+    }
     
 
     private void initXY(int32 xAdjustment, int32 yAdjustment) {

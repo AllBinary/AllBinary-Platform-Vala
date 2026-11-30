@@ -29,7 +29,7 @@ public class TerrainPatrolAIFactory : JObject, ArtificialIntelligenceInterfaceFa
     
 
     public virtual ArtificialIntelligenceInterface getInstance3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
-        hashtable.put(BasePatrolAI.MAX_DISTANCE, SmallIntegerSingletonFactory.getInstance().getAt(220));
+        hashtable.put(JBox.of(BasePatrolAI.MAX_DISTANCE), JBox.of(SmallIntegerSingletonFactory.getInstance().getAt(220)));
         return new TerrainPatrolAI(hashtable, ownerLayerInterface, gameInput);
     }
 }

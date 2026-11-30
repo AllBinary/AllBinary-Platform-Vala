@@ -60,6 +60,10 @@ public class NumberStringHud : BasicHud, PaintableInterface {
             JSystem.fatal(new JException("RuntimeException", BasicHudFactory.getInstance().DIRECTION_EXCEPTION));
         }
     }
+
+    public NumberStringHud.with6(string prependString, int32 max, int32 location, int32 direction, int32 bufferZone, BasicColor basicColor) {
+        this(prependString, max, location, direction, bufferZone, basicColor);
+    }
     
 
     public override void updateMeasurement(Graphics graphics) {

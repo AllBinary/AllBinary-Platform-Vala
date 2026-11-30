@@ -32,6 +32,10 @@ public class LogConfigType : JObject {
         this.name = name;
         this.description = description;
     }
+
+    public LogConfigType.with2(string name, string description) {
+        this(name, description);
+    }
     
 
     public virtual string getName() {

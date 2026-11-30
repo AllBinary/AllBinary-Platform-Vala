@@ -33,6 +33,10 @@ public class DelayedConstantVelocityMovement : BasicConstantVelocityMovement {
         base(basicDecimal, velocityProperties);
         this.initFieldsDelayedConstantVelocityMovement();
     }
+
+    public DelayedConstantVelocityMovement.with2(BasicDecimal basicDecimal, BasicVelocityProperties velocityProperties) {
+        this(basicDecimal, velocityProperties);
+    }
     
 
     public override void init(BasicDecimal speedBasicDecimal, int32 angle, int32 otherAngle) {

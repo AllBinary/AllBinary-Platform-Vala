@@ -42,6 +42,10 @@ public class BasicGameDemoPaintable : StatePaintable {
         this.ownershipPaintable = ownershipPaintable;
         this.helpPaintableInterface = helpPaintableInterface;
     }
+
+    public BasicGameDemoPaintable.with3(Paintable mainDemoStatePaintable, Paintable ownershipPaintable, Paintable helpPaintableInterface) {
+        this(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface);
+    }
     
 
     public override void setState(int32 state) {

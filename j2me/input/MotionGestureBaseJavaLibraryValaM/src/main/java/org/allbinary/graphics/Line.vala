@@ -38,6 +38,10 @@ public class Line : JObject {
         this.setP1(p1);
         this.setP2(p2);
     }
+
+    public Line.with2(GPoint p1, GPoint p2) {
+        this(p1, p2);
+    }
     
 
     public virtual double getGradient() {

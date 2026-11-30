@@ -30,6 +30,10 @@ public class VerticalItemIndexDx : ItemIndexDx {
         this.initFieldsVerticalItemIndexDx();
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm;
     }
+
+    public VerticalItemIndexDx.with1(ScrollCurrentSelectionForm scrollCurrentSelectionForm) {
+        this(scrollCurrentSelectionForm);
+    }
     
 
     public override int32 getDx(int32 index, ABCustomItem item, int32 dx, int32 dy) {

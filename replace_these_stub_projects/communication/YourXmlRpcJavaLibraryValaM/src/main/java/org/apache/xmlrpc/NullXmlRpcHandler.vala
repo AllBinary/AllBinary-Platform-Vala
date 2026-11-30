@@ -35,7 +35,7 @@ public class NullXmlRpcHandler : JObject, XmlRpcHandler {
     
 
     public virtual JObject execute(string method, BasicArrayList @params) {
-        return NullUtil.getInstance().NULL_OBJECT;
+        return JBox.of(NullUtil.getInstance().NULL_OBJECT);
     }
 }
 

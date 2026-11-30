@@ -31,6 +31,10 @@ public class MultipleScrollSelectionFormRectPaintable : Paintable {
         this.initFieldsMultipleScrollSelectionFormRectPaintable();
         this.multipleScrollSelectionForm = multipleScrollSelectionForm;
     }
+
+    public MultipleScrollSelectionFormRectPaintable.with1(MultipleScrollSelectionHorizontalForm multipleScrollSelectionForm) {
+        this(multipleScrollSelectionForm);
+    }
     
 
     public override void paint(Graphics graphics) {

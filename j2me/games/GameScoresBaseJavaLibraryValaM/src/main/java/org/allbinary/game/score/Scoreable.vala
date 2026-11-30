@@ -17,7 +17,7 @@
 // import org.allbinary.logic.math.SmallIntegerSingletonFactory
 
 public class Scoreable : JObject, ScoreableInterface {
-    public static int32?? ID;
+    public static int32? ID;
     private static bool staticSet_ID = false;
     public static int32? staticGet_ID() {
         if (!Scoreable.staticSet_ID) {
@@ -38,6 +38,10 @@ public class Scoreable : JObject, ScoreableInterface {
         base();
         this.initFieldsScoreable();
         this.points = points;
+    }
+
+    public Scoreable.with1(int32 points) {
+        this(points);
     }
     
 

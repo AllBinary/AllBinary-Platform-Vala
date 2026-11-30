@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration.feature
 // import javax.microedition.lcdui.Command
-// import javax.microedition.lcdui.Item
+// import javax.microedition.lcdui.LcduiItem
 // import javax.microedition.lcdui.ItemCommandListener
 // import org.allbinary.game.configuration.GameConfigurationGauge
 // import org.allbinary.game.configuration.GameConfigurationUtil
@@ -42,9 +42,13 @@ public class GameFeatureItemCommandListener : JObject, ItemCommandListener {
         this.initFieldsGameFeatureItemCommandListener();
         this.gameOptionsForm = gameOptionsForm;
     }
+
+    public GameFeatureItemCommandListener.with1(GameOptionsForm gameOptionsForm) {
+        this(gameOptionsForm);
+    }
     
 
-    public virtual void commandAction(Command command, Item item) {
+    public virtual void commandAction(Command command, LcduiItem item) {
         {
             string itemLabel = item.getLabel();
             this.logUtil.putF(new StringMaker().append(CommonLabels.getInstance().ITEM_LABEL).append(itemLabel).toString(), this, MidletStrings.getInstance().COMMAND_ACTION);

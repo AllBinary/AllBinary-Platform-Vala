@@ -35,10 +35,14 @@ public class RandomPatrolAI : BasePatrolAI {
         this.initFieldsRandomPatrolAI();
         this.updateRandomDistance();
     }
+
+    public RandomPatrolAI.with3(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput) {
+        this(hashtable, ownerLayerInterface, gameInput);
+    }
     
 
     private void updateRandomDistance() {
-        this.currentDistance = MyRandomFactory.getInstance().getAbsoluteNextInt(this.maxDistance.intValue());
+        this.currentDistance = MyRandomFactory.getInstance().getAbsoluteNextInt(((int32) this.maxDistance));
     }
     
 

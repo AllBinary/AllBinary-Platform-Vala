@@ -26,8 +26,12 @@ public class AllBinarySpriteRotationAnimation : HackRotationSpriteIndexedAnimati
     
 
     public AllBinarySpriteRotationAnimation(Sprite sprite, Image image, AnimationBehavior animationBehavior) {
-        base(sprite, image, AngleInfo.getInstance1(((int16) ((AngleFactory.getInstance().TOTAL_ANGLE / sprite.getRawFrameCount())))), animationBehavior);
+        base(sprite, image, AngleInfo.getInstance1(((int16) ((((int32) (AngleFactory.getInstance().TOTAL_ANGLE)) / sprite.getRawFrameCount())))), animationBehavior);
         this.angleInfo.adjustAngle(this.sprite.getFrame());
+    }
+
+    public AllBinarySpriteRotationAnimation.with3(Sprite sprite, Image image, AnimationBehavior animationBehavior) {
+        this(sprite, image, animationBehavior);
     }
     
 

@@ -46,9 +46,6 @@ public class RegistrationConfiguration : JObject {
         return RegistrationConfiguration.staticGet_SINGLETON();
     }
     
-
-    private void read() {
-    }
     
 
     public virtual void write() {
