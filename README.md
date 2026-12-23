@@ -26,3 +26,10 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/JurgBilleter_Vala.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/JurgBilleter_Vala.png" width="310" alt="Jürg Billeter — Vala"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/RaffaeleSandrini_Vala.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/RaffaeleSandrini_Vala.png" width="310" alt="Raffaele Sandrini — Vala"></a>
+<!-- /polyglot-cards -->
